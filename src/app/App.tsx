@@ -459,7 +459,7 @@ function HeroIllustration() {
       <div
         className="absolute glass-md rounded-2xl overflow-hidden"
         style={{
-          width: 220,
+          width: 500,
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
@@ -525,6 +525,7 @@ function HeroIllustration() {
             key={name}
             className="absolute glass rounded-full px-2.5 py-1 text-xs font-mono whitespace-nowrap font-semibold"
             style={{
+              zIndex: -1,
               left: `${leftPct}%`,
               top: `${topPct}%`,
               transform: "translate(-50%, -50%)",
