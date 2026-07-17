@@ -750,80 +750,41 @@ function AbstractOrb() {
     <div className="relative w-full aspect-square max-w-[460px] mx-auto select-none">
       <div
         className="absolute inset-0 rounded-full opacity-30 blur-3xl"
-        style={{ background: "radial-gradient(circle, #4F46E5 0%, #7C3AED 40%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #2563EB 0%, #4F46E5 32%, transparent 68%)" }}
       />
       <svg viewBox="0 0 480 480" className="w-full h-full relative z-10" style={{ animation: "floatY 7s ease-in-out infinite" }}>
         <defs>
-          <radialGradient id="sph" cx="36%" cy="30%" r="68%">
-            <stop offset="0%" stopColor="#818CF8" />
-            <stop offset="42%" stopColor="#4338CA" />
-            <stop offset="100%" stopColor="#1E1B4B" />
-          </radialGradient>
-          <radialGradient id="orb1" cx="38%" cy="32%" r="62%">
-            <stop offset="0%" stopColor="#C4B5FD" /><stop offset="100%" stopColor="#7C3AED" />
-          </radialGradient>
-          <radialGradient id="orb2" cx="38%" cy="32%" r="62%">
-            <stop offset="0%" stopColor="#93C5FD" /><stop offset="100%" stopColor="#2563EB" />
-          </radialGradient>
-          <radialGradient id="orb3" cx="38%" cy="32%" r="62%">
-            <stop offset="0%" stopColor="#F9A8D4" /><stop offset="100%" stopColor="#DB2777" />
-          </radialGradient>
-          <linearGradient id="rg1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#4F46E5" stopOpacity="0" />
-            <stop offset="30%" stopColor="#818CF8" stopOpacity="0.9" />
-            <stop offset="70%" stopColor="#7C3AED" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#4F46E5" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
-            <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="rg3" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#DB2777" stopOpacity="0" />
-            <stop offset="50%" stopColor="#F472B6" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#DB2777" stopOpacity="0" />
-          </linearGradient>
-          <filter id="fg">
+          <radialGradient id="nucleus" cx="32%" cy="28%" r="70%"><stop offset="0%" stopColor="#DBEAFE" /><stop offset="35%" stopColor="#60A5FA" /><stop offset="100%" stopColor="#4338CA" /></radialGradient>
+          <radialGradient id="electronBlue" cx="32%" cy="28%" r="70%"><stop offset="0%" stopColor="#E0F2FE" /><stop offset="45%" stopColor="#38BDF8" /><stop offset="100%" stopColor="#2563EB" /></radialGradient>
+          <radialGradient id="electronPurple" cx="32%" cy="28%" r="70%"><stop offset="0%" stopColor="#F3E8FF" /><stop offset="45%" stopColor="#A78BFA" /><stop offset="100%" stopColor="#7C3AED" /></radialGradient>
+          <radialGradient id="electronPink" cx="32%" cy="28%" r="70%"><stop offset="0%" stopColor="#FCE7F3" /><stop offset="45%" stopColor="#F472B6" /><stop offset="100%" stopColor="#DB2777" /></radialGradient>
+          <filter id="atomGlow">
             <feGaussianBlur stdDeviation="5" result="b" />
             <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
         </defs>
-        <circle cx="240" cy="240" r="215" fill="none" stroke="#4F46E5" strokeWidth="1" strokeOpacity="0.12" strokeDasharray="3 8" />
-        <circle cx="240" cy="240" r="140" fill="url(#sph)" />
-        <g style={{ transformOrigin: "240px 240px", animation: "spinSlow 22s linear infinite" }}>
-          <ellipse cx="240" cy="240" rx="200" ry="58" fill="none" stroke="url(#rg1)" strokeWidth="2.5" transform="rotate(-28 240 240)" />
-          <circle cx="426" cy="260" r="16" fill="url(#orb1)" filter="url(#fg)" transform="rotate(-28 240 240)" />
+        <circle cx="240" cy="240" r="205" fill="none" stroke="#60A5FA" strokeWidth="1" strokeOpacity="0.12" strokeDasharray="3 9" />
+        <circle cx="240" cy="240" r="148" fill="none" stroke="#818CF8" strokeWidth="1" strokeOpacity="0.1" />
+        <g style={{ transformOrigin: "240px 240px", animation: "spinSlow 18s linear infinite" }}>
+          <ellipse cx="240" cy="240" rx="192" ry="62" fill="none" stroke="#818CF8" strokeWidth="1.8" strokeOpacity="0.66" transform="rotate(-28 240 240)" />
+          <circle cx="432" cy="240" r="11" fill="url(#electronPurple)" filter="url(#atomGlow)" />
         </g>
-        <g style={{ transformOrigin: "240px 240px", animation: "spinSlow 17s linear infinite reverse" }}>
-          <ellipse cx="240" cy="240" rx="178" ry="50" fill="none" stroke="url(#rg2)" strokeWidth="2" transform="rotate(22 240 240)" />
-          <circle cx="65" cy="228" r="12" fill="url(#orb2)" filter="url(#fg)" transform="rotate(22 240 240)" />
+        <g style={{ transformOrigin: "240px 240px", animation: "spinSlow 14s linear infinite reverse" }}>
+          <ellipse cx="240" cy="240" rx="174" ry="52" fill="none" stroke="#38BDF8" strokeWidth="1.7" strokeOpacity="0.72" transform="rotate(28 240 240)" />
+          <circle cx="66" cy="240" r="10" fill="url(#electronBlue)" filter="url(#atomGlow)" />
         </g>
-        <g style={{ transformOrigin: "240px 240px", animation: "spinSlow 28s linear infinite" }}>
-          <ellipse cx="240" cy="240" rx="155" ry="44" fill="none" stroke="url(#rg3)" strokeWidth="1.5" transform="rotate(60 240 240)" />
-          <circle cx="240" cy="64" r="10" fill="url(#orb3)" filter="url(#fg)" transform="rotate(60 240 240)" />
+        <g style={{ transformOrigin: "240px 240px", animation: "spinSlow 24s linear infinite" }}>
+          <ellipse cx="240" cy="240" rx="154" ry="46" fill="none" stroke="#F472B6" strokeWidth="1.4" strokeOpacity="0.62" transform="rotate(68 240 240)" />
+          <circle cx="394" cy="240" r="9" fill="url(#electronPink)" filter="url(#atomGlow)" />
         </g>
-        <ellipse cx="200" cy="193" rx="42" ry="24" fill="white" fillOpacity="0.1" transform="rotate(-30 200 193)" />
-        <ellipse cx="210" cy="198" rx="16" ry="8" fill="white" fillOpacity="0.18" transform="rotate(-30 210 198)" />
-        {[
-          { cx: 205, cy: 268, r: 5, color: "#C4B5FD" },
-          { cx: 278, cy: 222, r: 4, color: "#93C5FD" },
-          { cx: 258, cy: 302, r: 6, color: "#A78BFA" },
-          { cx: 195, cy: 230, r: 3.5, color: "#F9A8D4" },
-          { cx: 285, cy: 272, r: 4, color: "#86EFAC" },
-        ].map((n, i) => (
-          <circle key={i} cx={n.cx} cy={n.cy} r={n.r} fill={n.color} fillOpacity="0.95" filter="url(#fg)" />
-        ))}
-        <line x1="205" y1="268" x2="278" y2="222" stroke="#818CF8" strokeWidth="1" strokeOpacity="0.3" />
-        <line x1="278" y1="222" x2="258" y2="302" stroke="#818CF8" strokeWidth="1" strokeOpacity="0.3" />
-        <line x1="258" y1="302" x2="205" y2="268" stroke="#818CF8" strokeWidth="1" strokeOpacity="0.3" />
-        <line x1="195" y1="230" x2="278" y2="222" stroke="#818CF8" strokeWidth="1" strokeOpacity="0.2" />
-        <line x1="285" y1="272" x2="258" y2="302" stroke="#818CF8" strokeWidth="1" strokeOpacity="0.2" />
-        {[
-          [108, 118, 3.5, "#818CF8"], [372, 145, 3, "#60A5FA"], [395, 355, 4, "#A78BFA"],
-          [88, 362, 3, "#F472B6"], [325, 78, 3.5, "#34D399"], [148, 405, 3, "#60A5FA"],
-        ].map(([cx, cy, r, color], i) => (
-          <circle key={i} cx={cx as number} cy={cy as number} r={r as number} fill={color as string} fillOpacity="0.5" filter="url(#fg)" />
+        <g filter="url(#atomGlow)">
+          <circle cx="224" cy="229" r="27" fill="url(#nucleus)" />
+          <circle cx="258" cy="228" r="25" fill="url(#electronPurple)" />
+          <circle cx="240" cy="258" r="26" fill="url(#electronBlue)" />
+        </g>
+        <circle cx="226" cy="226" r="8" fill="#F8FAFC" fillOpacity="0.55" />
+        {[[112, 126, 3, "#60A5FA"], [360, 100, 3, "#A78BFA"], [404, 335, 3, "#F472B6"], [120, 360, 2.5, "#34D399"], [330, 390, 2.5, "#60A5FA"]].map(([cx, cy, r, color], i) => (
+          <circle key={i} cx={cx as number} cy={cy as number} r={r as number} fill={color as string} fillOpacity="0.75" filter="url(#atomGlow)" />
         ))}
       </svg>
     </div>
