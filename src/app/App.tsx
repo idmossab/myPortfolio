@@ -4,6 +4,7 @@ import {
   Github, Linkedin, Mail, MapPin, Download,
   ChevronLeft, ChevronRight, Menu, X, Database, Cpu, Wrench,
   Server, Monitor, Send, Star, Globe, Terminal, ArrowUpRight,
+  UserRound, Braces, FolderKanban, BriefcaseBusiness,
 } from "lucide-react";
 
 // ─── TECH LOGO SVGS ───────────────────────────────────────────────────────────
@@ -833,6 +834,7 @@ function AbstractOrb() {
 function Navbar({ loaded }: { loaded: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState<string | null>(null);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 50);
@@ -840,7 +842,39 @@ function Navbar({ loaded }: { loaded: boolean }) {
     return () => window.removeEventListener("scroll", h);
   }, []);
 
-  const links = ["About", "Skills", "Projects", "Experience", "Contact"];
+  useEffect(() => {
+    const sectionIds = ["about", "skills", "projects", "experience", "contact"];
+
+    const updateActiveLink = () => {
+      const readingLine = window.innerHeight * 0.4;
+      let currentSection: string | null = null;
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= readingLine) {
+          currentSection = id;
+        }
+      });
+
+      setActiveLink(currentSection ? currentSection.charAt(0).toUpperCase() + currentSection.slice(1) : null);
+    };
+
+    updateActiveLink();
+    window.addEventListener("scroll", updateActiveLink, { passive: true });
+    window.addEventListener("resize", updateActiveLink);
+    return () => {
+      window.removeEventListener("scroll", updateActiveLink);
+      window.removeEventListener("resize", updateActiveLink);
+    };
+  }, []);
+
+  const links = [
+    { label: "About", icon: UserRound },
+    { label: "Skills", icon: Braces },
+    { label: "Projects", icon: FolderKanban },
+    { label: "Experience", icon: BriefcaseBusiness },
+    { label: "Contact", icon: Mail },
+  ];
 
   return (
     <motion.nav
@@ -857,11 +891,17 @@ function Navbar({ loaded }: { loaded: boolean }) {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
-            <a key={link} href={`#${link.toLowerCase()}`} className="text-sm text-white/50 hover:text-white transition-colors duration-200 relative group">
-              {link}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-blue-400 group-hover:w-full transition-all duration-300" />
+        <div className="hidden md:flex items-center gap-7">
+          {links.map(({ label, icon: Icon }) => (
+            <a
+              key={label}
+              href={`#${label.toLowerCase()}`}
+              onClick={() => setActiveLink(label)}
+              aria-current={activeLink === label ? "page" : undefined}
+              className={`flex items-center gap-1.5 text-sm transition-colors duration-200 ${activeLink === label ? "text-white" : "text-white/50 hover:text-white/80"}`}
+            >
+              <Icon size={14} strokeWidth={1.8} />
+              {label}
             </a>
           ))}
         </div>
@@ -881,9 +921,16 @@ function Navbar({ loaded }: { loaded: boolean }) {
 
       {menuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 border-b border-white/10 px-6 py-5 flex flex-col gap-4" style={{ background: "rgba(11,15,25,0.96)", backdropFilter: "blur(24px)" }}>
-          {links.map((link) => (
-            <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setMenuOpen(false)} className="text-white/70 hover:text-white transition-colors py-1 text-sm">
-              {link}
+          {links.map(({ label, icon: Icon }) => (
+            <a
+              key={label}
+              href={`#${label.toLowerCase()}`}
+              onClick={() => { setActiveLink(label); setMenuOpen(false); }}
+              aria-current={activeLink === label ? "page" : undefined}
+              className={`flex items-center gap-2 py-1 text-sm transition-colors ${activeLink === label ? "text-white" : "text-white/60 hover:text-white/80"}`}
+            >
+              <Icon size={15} strokeWidth={1.8} />
+              {label}
             </a>
           ))}
         </div>
