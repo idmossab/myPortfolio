@@ -4,7 +4,8 @@ import {
   Github, Linkedin, Mail, MapPin, Download,
   ChevronLeft, ChevronRight, Menu, X, Database, Cpu, Wrench,
   Server, Monitor, Send, Star, Globe, Terminal, ArrowUpRight,
-  UserRound, Braces, FolderKanban, BriefcaseBusiness,
+  UserRound, Braces, FolderKanban, BriefcaseBusiness, Camera,
+  BookOpen, Award, Languages,
 } from "lucide-react";
 
 // ─── TECH LOGO SVGS ───────────────────────────────────────────────────────────
@@ -1055,124 +1056,59 @@ function HeroSection({ loaded }: { loaded: boolean }) {
 
 // ─── ABOUT ────────────────────────────────────────────────────────────────────
 
-function AnimatedBar({ pct, gradient }: { pct: number; gradient: string }) {
-  return (
-    <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
-      <motion.div
-        className="h-full rounded-full"
-        initial={{ width: "0%" }}
-        whileInView={{ width: `${pct}%` }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        viewport={{ once: true }}
-        style={{ backgroundImage: gradient }}
-      />
-    </div>
-  );
-}
-
 function AboutSection() {
+  const detailCards = [
+    { icon: <BookOpen size={16} />, title: "Education", primary: "B.Sc. Computer Science", secondary: "Universite Mohammed V, Rabat - 2016" },
+    { icon: <BriefcaseBusiness size={16} />, title: "Experience", primary: "Software Developer & AI Automation Engineer", secondary: "8+ years building production systems" },
+    { icon: <Award size={16} />, title: "Certifications", primary: "AI & ML Specialization", secondary: "DeepLearning.AI - 2021" },
+    { icon: <Languages size={16} />, title: "Languages", primary: "Arabic, French & English", secondary: "Native, fluent & professional" },
+  ];
+
   return (
     <section id="about" className="py-28 relative">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="text-center mb-16">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="text-center mb-12">
           <SectionLabel>About Me</SectionLabel>
-          <h2 className="text-4xl sm:text-5xl font-black">The story <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg, #60A5FA, #A78BFA)" }}>behind the code</span></h2>
+          <h2 className="text-4xl sm:text-5xl font-black">Who <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg, #60A5FA, #A78BFA)" }}>I Am</span></h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="lg:col-span-2 flex flex-col gap-5">
-            <div className="relative w-full aspect-square rounded-[24px] overflow-hidden" style={{ background: "linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4C1D95 100%)" }}>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-8xl font-black bg-clip-text text-transparent select-none" style={{ backgroundImage: "linear-gradient(135deg, #60A5FA, #A78BFA, #F472B6)" }}>M</span>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <motion.aside initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }} viewport={{ once: true }} className="flex flex-col gap-5">
+            <div className="border border-blue-400/25 p-7 sm:p-8 rounded-lg" style={{ background: "rgba(13,20,38,0.54)", backdropFilter: "blur(18px)" }}>
+              <div className="mx-auto grid size-32 place-items-center rounded-lg border border-dashed border-blue-400/40 bg-blue-400/[0.06] text-blue-300">
+                <div className="flex flex-col items-center gap-2"><Camera size={25} /><span className="text-[10px] uppercase tracking-widest text-blue-200/65">Profile</span></div>
               </div>
-              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 30% 70%, rgba(96,165,250,0.3) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(167,139,250,0.3) 0%, transparent 50%)" }} />
-              <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-blue-400/35 rounded-tl-xl" />
-              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-purple-400/35 rounded-br-xl" />
-            </div>
-
-            <div className="rounded-[20px] border border-white/10 p-5" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)" }}>
-              <div className="flex flex-col gap-3.5">
-                {[
-                  { icon: <MapPin size={14} />, label: "Morocco — Remote Worldwide" },
-                  { icon: <Mail size={14} />, label: "mossab@example.com" },
-                  { icon: <Globe size={14} />, label: "mossab.dev" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-white/60">
-                    <span className="text-blue-400 shrink-0">{item.icon}</span>
-                    <span>{item.label}</span>
-                  </div>
+              <div className="mt-5 text-center">
+                <p className="font-semibold text-white">Mossab</p>
+                <p className="mt-1 text-xs text-white/45">Software Developer & AI Engineer</p>
+                <div className="mt-4 flex items-center justify-center gap-2 text-xs text-white/45"><MapPin size={14} className="text-blue-400" /> Morocco - Remote worldwide</div>
+              </div>
+              <div className="my-7 border-t border-white/10" />
+              <div className="grid grid-cols-2 gap-y-6 text-center">
+                {[{ value: "8+", label: "Years exp." }, { value: "50+", label: "Projects" }, { value: "30+", label: "Clients" }, { value: "24/7", label: "Availability" }].map((stat) => (
+                  <div key={stat.label}><p className="text-2xl font-black text-blue-300">{stat.value}</p><p className="mt-1 text-xs text-white/40">{stat.label}</p></div>
                 ))}
               </div>
             </div>
+            <a href="#contact" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-400">Let&apos;s work together <ArrowUpRight size={16} /></a>
+          </motion.aside>
 
-            <div className="rounded-[20px] border border-white/10 p-5" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)" }}>
-              <p className="text-xs text-white/35 uppercase tracking-widest mb-4" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Languages</p>
-              <div className="flex flex-col gap-3.5">
-                {[
-                  { lang: "Arabic", level: "Native", pct: 100, g: "linear-gradient(90deg, #4F46E5, #7C3AED)" },
-                  { lang: "French", level: "Fluent", pct: 88, g: "linear-gradient(90deg, #3B82F6, #22D3EE)" },
-                  { lang: "English", level: "Professional", pct: 82, g: "linear-gradient(90deg, #8B5CF6, #A78BFA)" },
-                ].map((l) => (
-                  <div key={l.lang}>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-sm text-white/80">{l.lang}</span>
-                      <span className="text-xs text-blue-400" style={{ fontFamily: "'JetBrains Mono', monospace" }}>{l.level}</span>
-                    </div>
-                    <AnimatedBar pct={l.pct} gradient={l.g} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }} viewport={{ once: true }} className="flex flex-col gap-5">
+            <article className="border border-blue-400/25 p-6 sm:p-7 rounded-lg" style={{ background: "rgba(13,20,38,0.54)", backdropFilter: "blur(18px)" }}>
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/60"><Braces size={16} className="text-blue-400" /> Bio</div>
+              <p className="max-w-3xl text-base leading-relaxed text-white/65">I&apos;m a Software Developer and AI Automation Engineer building production-grade web applications and intelligent systems. I work with teams worldwide to ship fast, automate smarter, and scale with confidence.</p>
+              <div className="mt-6 h-px w-full bg-white/10" />
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/45"><span>Full-stack web development</span><span>AI automation</span><span>Cloud infrastructure</span></div>
+            </article>
 
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="lg:col-span-3 flex flex-col gap-8">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-bold mb-4 leading-snug">Building the future,<br />one commit at a time.</h3>
-              <p className="text-white/58 leading-relaxed mb-4">
-                I&apos;m a Software Developer and AI Automation Engineer with over 8 years of experience building production-grade web applications and intelligent automation systems. My work sits at the intersection of clean software engineering and cutting-edge AI.
-              </p>
-              <p className="text-white/58 leading-relaxed">
-                Based in Morocco, I work with clients globally — from early-stage startups to established companies — helping them build faster, automate smarter, and scale with confidence.
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs text-white/35 uppercase tracking-widest mb-4" style={{ fontFamily: "'JetBrains Mono', monospace" }}>Education</p>
-              <div className="flex flex-col gap-4">
-                {[
-                  { degree: "B.Sc. Computer Science", school: "Université Mohammed V, Rabat", year: "2016" },
-                  { degree: "AI & ML Specialization", school: "Coursera / DeepLearning.AI", year: "2021" },
-                ].map((edu) => (
-                  <div key={edu.degree} className="flex items-start gap-4">
-                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 shrink-0" style={{ boxShadow: "0 0 8px rgba(96,165,250,0.6)" }} />
-                    <div>
-                      <p className="font-semibold text-sm text-white/90">{edu.degree}</p>
-                      <p className="text-xs text-white/45 mt-0.5">{edu.school} · {edu.year}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { title: "Web Development", desc: "Full-stack apps with modern frameworks" },
-                { title: "AI Automation", desc: "Intelligent workflows & LLM integrations" },
-                { title: "API Design", desc: "RESTful & GraphQL scalable backends" },
-                { title: "DevOps & Infra", desc: "Docker, CI/CD & cloud deployments" },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  viewport={{ once: true }}
-                  className="rounded-[20px] border border-white/10 p-4 transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5"
-                  style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)" }}
-                >
-                  <p className="font-semibold text-sm text-white/90 mb-1">{item.title}</p>
-                  <p className="text-xs text-white/45 leading-relaxed">{item.desc}</p>
-                </motion.div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {detailCards.map((card, index) => (
+                <motion.article key={card.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.07 }} viewport={{ once: true }} className="min-h-40 border border-white/10 p-5 rounded-lg transition-colors hover:border-blue-400/35" style={{ background: "rgba(13,20,38,0.42)", backdropFilter: "blur(18px)" }}>
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/60"><span className="text-blue-400">{card.icon}</span>{card.title}</div>
+                  <p className="mt-6 text-sm font-medium leading-relaxed text-white/85">{card.primary}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-white/40">{card.secondary}</p>
+                  <div className="mt-5 h-px bg-gradient-to-r from-blue-400/50 to-transparent" />
+                </motion.article>
               ))}
             </div>
           </motion.div>
