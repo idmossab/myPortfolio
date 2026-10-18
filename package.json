@@ -1,11 +1,13 @@
 {
-  "name": "@figma/my-make-file",
+  "name": "mossab-portfolio",
   "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "preview": "vite preview",
+    "check:browser": "node scripts/check-portfolio.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

@@ -21,3 +21,10 @@ pnpm-debug.log*
 .idea/
 .vscode/
 *.swp
+
+# Local design-audit screenshots and browser reports
+.taste-skill/inspect/
+.taste-skill/audit/
+.taste-skill/inspect-*/
+.taste-skill/review/
+.taste-skill/qa/
