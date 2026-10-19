@@ -1,58 +1,106 @@
-# Decision / Result
+# Approved charcoal / orange portfolio
 
-Chosen by Mossab on 18 October 2026. A light portfolio about digital products and
-the thinking behind them, serving employment, freelance work, and collaborations.
+The user’s three attached reference images and implementation brief dated
+19 October 2026 supersede the earlier Decision / Result visual direction.
+This implementation follows that fixed specification; no new design draw or
+alternative theme was introduced. Employment, freelance work, and collaborations
+remain equally welcome.
 
-**Idea:** Mossab's browser errors, German vocabulary, and language-practice questions
-become a product on one side and a reasoned next step on the other.
+## Identity and tokens
 
-## Composition
+| Role | Value |
+| --- | --- |
+| Main ground | `#151515` |
+| Warm-white text / cream surfaces | `#F4F1EB` |
+| Orange accent | `#FF5B35` |
+| Secondary text | `#B8B6B0` |
+| Supporting charcoal | `#191919` |
+| Neutral dividers | warm white at 25% opacity |
+| Body on cream | `#50504E` |
+| Small orange numbers on cream | `#C73616`, darkened for readability |
 
-- Desktop: a 48/52 split. A scrolling introduction and project index sit beside
-  a sticky interactive product study. The examples explain observe → decide → test.
-- The analysis example breaks the split into a full-width field, followed by an
-  About letter and a dark contact section. No repeated feature-card grid.
-- Tablet and phone: introduction, interactive study, project index. Project links
-  return to the selected preview. Navigation becomes a labelled disclosure menu.
-- Real screenshots retain their full aspect ratio and can be enlarged. Illustrative
-  interfaces are explicitly separated from the published product screenshots.
+CSS custom properties live at the top of `src/styles/portfolio.css`. Orange is
+reserved for the second display line, arrows, selected filters, process numbers,
+and the ribbon. Buttons on orange use dark ink for contrast.
 
-## Type, color, and motion
+Satoshi is the sole loaded family, from the original unmodified Fontshare variable
+WOFF2. Regular copy uses weight 400, navigation and smaller controls 500, buttons
+and subheadings 700, and display headings 900. The font is obtained directly for
+this website by `scripts/prepare-fonts.mjs`, then served locally. Its binary is
+excluded from Git; the original license is retained. Arial is only a failure
+fallback. There are no serif headings or stretched text.
 
-- Self-hosted Hanken Grotesk, one family. Large role, modest project titles, readable
-  running text. White, charcoal, grey surfaces, and a single blue action color.
-- CSS custom properties in src/styles/portfolio.css are the design tokens.
-- Signature: a user-controlled move from repeated messages to grouped messages and
-  a proposed test. No autoplay, forced entry sequence, or scroll interception.
-- Motion supports entry, state changes, and button feedback. Content is always
-  visible; reduced motion keeps the final composition without travel.
+## Composition and spacing
 
-## Content rules
+- Desktop margins: 4.5% on each side, content capped at 1600px. Stable 92px sticky
+  header with MI identity, centered cream capsule, dark moving selection, and
+  orange contact arrow. Anchor offsets place the section’s opening text beneath
+  the header. The header becomes 82px on smaller desktop/tablet and 76px on phone.
+- Home: large two-line white/orange heading on the left, generated isolated ribbon
+  on the right. The illustration is a decorative object, never a screenshot of
+  the whole reference. People, Purpose, and Product are real HTML labels. Only
+  the sculpture appears in Home; all project media lives in Projects.
+- The warm-white process band uses three equal columns and neutral separators.
+  It stacks into three full-width steps on phone.
+- Projects: large two-line heading, supporting sentence, rounded All / Products /
+  Content controls. Two alternating rows use a roughly 2:1 media/text ratio with
+  44px gaps and subtle horizontal rules. The remaining work uses compact entries.
+  The first screenshot is visibly captioned as cropped; full original screenshots
+  remain available in project details. Wortsuche’s cover is labelled artwork.
+- About: compact 300px cream identity card beside a larger biography and two
+  supporting charcoal blocks. Understand / Decide / Improve forms the lower row.
+  No unverified CV dates, qualifications, or job titles are introduced.
+- Contact: two-line heading, large cream email action, GitHub/LinkedIn, location,
+  and a large subdued MI with an orange corner at the bottom right. The motif
+  sits behind the content and cannot intercept a pointer.
+- At 800px and below the hero and project rows stack. At 700px and below the
+  navigation becomes a labelled disclosure. Phone margins are 20px, or 16px at
+  380px and below. About blocks stack to preserve body readability. Headings retain
+  deliberate two-line breaks at the five tested widths, including 320px.
 
-- Digital Product Builder remains the umbrella position; analysis is demonstrated
-  through questions and limitations, not an invented analyst qualification.
-- Product descriptions use supplied facts or linked public sources. Decision notes
-  and analysis data are editable examples, clearly labelled.
-- No fabricated clients, testimonials, growth figures, credentials, or live releases.
-- AI-assisted implementation is explicit. Proposed tests are not reported outcomes.
-- Email and LinkedIn derive from matching public product/profile sources. No form
-  simulates delivery. CV is omitted until the correct file is available.
+## Motion and interaction
 
-## Skill decisions and exceptions
+- Hero text rises 15px with opacity over 600ms; the lines, introduction, controls,
+  and process have a small stagger. There is no loading screen.
+- The raster ribbon drifts 7px and oscillates by about one degree over ten seconds.
+  Its parent responds to pointer position by at most one additional degree. It
+  does not simulate full 3D rotation. A 44px pause control actually suspends motion.
+- IntersectionObserver suspends offscreen animation. `visibilitychange` suspends
+  it while the document is hidden. Pending pointer frames are cancelled on cleanup.
+- Motion animates the navigation selection with a 280ms layout transition.
+  Buttons have small arrow feedback. Section entrances move 15px over 600ms once.
+  Content has no permanently hidden default state.
+- `prefers-reduced-motion` disables CSS motion and transitions and uses Motion’s
+  user preference setting. The sculpture remains visible and the pause control
+  explains that motion is disabled by preference.
+- Filters use pressed-state buttons. Project details and screenshot enlargement
+  use native modal dialogs, with Escape, focus restoration, and scroll locking.
+  Nested screenshot closing is kept separate from closing the project.
 
-The design-taste-frontend draw selected split-stage, seed **516290237**.
-Its initial serif/blush treatment conflicts with Mossab's approved light,
-sans-serif, blue direction, so the approved direction takes precedence.
-Hanken Grotesk replaces the initially considered Switzer because Fontshare could
-not resolve here. No other font was installed as a project dependency.
+## Applying design-taste-frontend
 
-Two section redraws: contact-sentence-portrait-links replaces a newsletter/photo
-strip because this portfolio needs direct contact and has no newsletter backend;
-footer-single-quiet-line replaces a photographic footer because no appropriate
-portrait or personal photograph was provided. The contact sentence and direct
-links omit the unavailable portrait. The hero adapts the sticky photograph into
-the explicitly approved interactive product study. No stock atmosphere is used.
+The skill was read and its real-browser inspector and screenshot critique were
+used. Its generic bans are subordinate to the approved images. The following
+patterns are intentional and must not be removed to satisfy a stylistic meter:
+rounded navigation, orange/cream palette, eyebrow labels, process numbering,
+small tracked category labels, subtle rules, the About blocks’ outlines, and
+reference-sized captions. The sculpture’s small cast shadow is part of its material
+presentation; the mobile menu shadow belongs to a real overlay.
 
-The original skill sheet and its supporting library/scripts remain intact in
-.agents/skills/design-taste-frontend/ and .taste-skill/direction.json. This document
-records the approved overrides rather than rewriting the installed skill.
+The image-count floor and request for footage cannot justify adding unrelated
+pictures or invented app screens. No verified recording has been provided.
+The inspector’s contrast finding for the active navigation text is a measurement
+limitation: the dark moving capsule is an absolutely positioned sibling behind
+that text, so its background is missed by the ancestor-color heuristic. The
+rendered colors are warm white on charcoal, independently checked in browser QA.
+Raw findings remain recorded; exceptions are documented rather than editing the
+installed inspector or disguising the approved visual patterns.
+
+## Fidelity limits
+
+The sculpture is a faithful new isolated render, not the original source model.
+Satoshi approximates the supplied raster reference’s grotesk typography. Real
+Smart Error Inspector media replaces the generated concept interface. Wortsuche’s
+actual interface is unavailable, so its labelled cover preserves the presentation
+container without pretending to be product evidence. Exact pixel equivalence is
+not claimed. Current media/release gaps are listed in `docs/discovery.md`.

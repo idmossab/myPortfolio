@@ -1,53 +1,214 @@
 export const profile = {
-  name: 'Mossab Id', role: 'Digital Product Builder', location: 'Oujda, Morocco',
-  github: 'https://github.com/idmossab', linkedin: 'https://www.linkedin.com/in/mossab-idbenkellal/',
-  email: 'idmossab@gmail.com', cv: null as string | null,
+  name: "Mossab Id",
+  role: "Digital Product Builder",
+  location: "Oujda, Morocco",
+  email: "idmossab@gmail.com",
+  github: "https://github.com/idmossab",
+  linkedin: "https://www.linkedin.com/in/mossab-idbenkellal/",
+  cv: null as string | null,
 };
+
+export const home = {
+  label: "Product thinking. Practical making.",
+  introduction:
+    "I’m Mossab. I connect technology, user experience, and marketing to build useful digital products.",
+  process: ["Understand", "Prioritize", "Build", "Improve"],
+  steps: [
+    {
+      title: "Understand the need",
+      description:
+        "I start by listening, exploring context, and real user problems.",
+    },
+    {
+      title: "Choose what matters",
+      description:
+        "I focus on the biggest opportunities and make clear, pragmatic decisions.",
+    },
+    {
+      title: "Build and improve",
+      description:
+        "I turn ideas into real products and iterate based on what’s real, not guesswork.",
+    },
+  ],
+};
+
 export type Project = {
-  id: 'inspector' | 'wortsuche' | 'language'; title: string; category: string;
-  description: string; question: string; status: string;
-  source: { label: string; href: string } | null;
-  facts: string; exampleDecision: string; proposedTest: string; limitation: string;
+  id: string;
+  title: string;
+  category: string;
+  group: "products" | "content";
+  description: string;
+  featured?: boolean;
+  media?: { src: string; alt: string; width: number; height: number };
+  status: string;
+  overview: string;
+  contribution: string;
+  limitation?: string;
+  links: { label: string; href: string }[];
 };
+
+// Facts and links, not invented outcomes. Add current screenshots through media.
 export const projects: Project[] = [
   {
-    id: 'inspector', title: 'Smart Error Inspector', category: 'Browser tool',
-    description: 'A browser extension for inspecting console messages, runtime exceptions, and observable network failures in local development.',
-    question: 'How do you find a useful error in a noisy stream of messages?', status: 'Published extension · local development',
-    source: { label: 'View on Chrome Web Store', href: 'https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod' },
-    facts: 'The store listing and published screenshots show console messages, runtime exceptions, and some observable network failures. The published version is restricted to local development URLs. The public README also describes repeated-error grouping, occurrence counts, and copying.',
-    exampleDecision: 'Keep repeated messages together while retaining their occurrence count. The example beside this project illustrates the idea with sample errors.',
-    proposedTest: 'Ask a developer to identify and share one recurring error, then observe where they hesitate. Compare raw and grouped views without assuming which is faster.',
-    limitation: 'The interactive walkthrough is illustrative. The separate gallery contains real store screenshots. Browser restrictions limit network visibility, and current behavior still needs a fresh functional walkthrough.',
+    id: "inspector",
+    title: "Smart Error Inspector",
+    category: "Chrome extension",
+    group: "products",
+    description: "Inspect browser errors with more context.",
+    featured: true,
+    media: {
+      src: "/media/inspector-console.png",
+      alt: "Smart Error Inspector showing a runtime exception on a local test page",
+      width: 1280,
+      height: 800,
+    },
+    status: "Published extension",
+    overview:
+      "A practical browser tool for inspecting console messages, runtime exceptions, and observable network failures. The public description also documents repeated-error grouping, occurrence counts, and copying.",
+    contribution:
+      "Independent product development with AI-assisted implementation, interface decisions, testing, and iteration. My focus is making noisy browser information easier to inspect and share.",
+    limitation:
+      "The published screenshots show local development URLs. Browser restrictions limit which network failures the extension can observe.",
+    links: [
+      {
+        label: "Chrome Web Store",
+        href: "https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/idmossab/Smart-Error-Inspector",
+      },
+    ],
   },
   {
-    id: 'wortsuche', title: 'Wortsuche', category: 'Language-learning game',
-    description: 'A German word-search project exploring vocabulary learning through a familiar, playful task.',
-    question: 'Can finding a word become a useful moment for learning it?', status: 'Android app in development',
-    source: { label: 'Public project information', href: 'https://github.com/idmossab/wortsuche-privacy' },
-    facts: 'The current public privacy policy describes offline vocabulary, translations, examples, and local game progress. Release status and the complete implemented feature set remain unconfirmed.',
-    exampleDecision: 'Offer meaning directly after finding a word, close to the action. The preview explores this interaction using one German word and its Arabic meaning.',
-    proposedTest: 'Observe whether learners notice the meaning, understand the selection gesture, and can recall the word afterward. This is a proposed test, not a reported learning result.',
-    limitation: 'The preview is a portfolio illustration. Its visual design and interaction are not presented as the current app interface.',
+    id: "wortsuche",
+    title: "Wortsuche",
+    category: "Flutter app",
+    group: "products",
+    featured: true,
+    description: "German vocabulary practice through word search.",
+    status: "Flutter app project",
+    overview:
+      "An Android Flutter project exploring German vocabulary through word search. Its public privacy information describes offline vocabulary and locally stored progress.",
+    contribution:
+      "Product exploration, interface and learning-flow decisions, and AI-assisted development. The intended connection is between finding a German word and understanding its meaning.",
+    limitation:
+      "The cover is project artwork. Current app screenshots and a public release link are not available in this portfolio.",
+    links: [
+      {
+        label: "Public project information",
+        href: "https://github.com/idmossab/wortsuche-privacy",
+      },
+    ],
   },
   {
-    id: 'language', title: 'Language practice', category: 'Web platform',
-    description: 'A React and NestJS project exploring language practice and exam preparation, with feedback and progress as product questions.',
-    question: 'What should a learner do after receiving writing feedback?', status: 'Platform in development', source: null,
-    facts: 'This is an independent language-learning project. Writing feedback, scoring, practice exams, and progress tracking are directions under exploration; their implementation status is not yet verified.',
-    exampleDecision: 'Turn a broad feedback paragraph into one concrete next action. The illustrative preview shows a short German writing exercise and an example suggestion.',
-    proposedTest: 'Give a learner the feedback and ask them to revise one sentence. Observe whether the next action is clear before building a broader scoring system.',
-    limitation: 'Language practice is a descriptive label, not a confirmed public product name. This project has no Goethe-Institut affiliation. The preview is illustrative.',
+    id: "prayer",
+    title: "Prayer Timer",
+    category: "Chrome extension",
+    group: "products",
+    description: "Prayer times, city selection, and notifications.",
+    status: "Independent extension project",
+    overview:
+      "An extension project involving prayer times, automatic location detection, manual city selection, and notifications.",
+    contribution:
+      "Independent product thinking and AI-assisted development around an everyday information need.",
+    limitation:
+      "This overview describes the project’s scope. A current release is not linked.",
+    links: [
+      {
+        label: "Public project information",
+        href: "https://github.com/idmossab/prayer-timer-privacy",
+      },
+    ],
+  },
+  {
+    id: "radio",
+    title: "Auto Radio Button",
+    category: "Chrome extension",
+    group: "products",
+    description: "Less repetitive YES/NO form selection.",
+    status: "Published extension",
+    media: {
+      src: "/media/auto-radio.png",
+      alt: "Auto Radio Button store screenshot with YES and NO controls beside a sample form",
+      width: 640,
+      height: 400,
+    },
+    overview:
+      "A browser utility for detecting and selecting YES/NO radio options on the current page, designed around repetitive form work.",
+    contribution:
+      "A focused independent tool with AI-assisted implementation and iteration around a repetitive browser task.",
+    limitation:
+      "Selection depends on the page structure and detectable labels. The published listing screenshot uses the interface name AutoConfirm.",
+    links: [
+      {
+        label: "Chrome Web Store",
+        href: "https://chromewebstore.google.com/detail/auto-radio-button/mgcpdmfbjnfhaglmghdehpdlndcihkjo",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/idmossab/Auto-Radio-Button",
+      },
+    ],
+  },
+  {
+    id: "language",
+    title: "Language practice platform",
+    category: "NestJS / React",
+    group: "products",
+    description: "An independent language-learning platform.",
+    status: "In development",
+    overview:
+      "An independent NestJS and React project exploring language learning and exam preparation.",
+    contribution:
+      "Product exploration, user-journey decisions, and AI-assisted development across the frontend and backend.",
+    limitation:
+      "An independent project in development, with no Goethe-Institut affiliation.",
+    links: [],
+  },
+  {
+    id: "content",
+    title: "Content experiments",
+    category: "Video / music / social",
+    group: "content",
+    description: "AI-assisted video, music, and social content.",
+    status: "Independent creative work",
+    overview:
+      "My content work includes ideas, scripts, visuals, editing, titles, thumbnails, and publishing. I also examine performance to decide what to explore next.",
+    contribution:
+      "Connecting the creative work with questions about topics, formats, click-through, audience attention, and traffic sources.",
+    links: [],
   },
 ];
-export const walkthrough = [
-  { id: 'observe', label: 'Observe', title: 'One error. Four interruptions.', text: 'In this sample, the same error appears four times. Counting messages alone would hide that repetition.' },
-  { id: 'decide', label: 'Decide', title: 'Group the noise. Keep the detail.', text: 'Bring repeated messages together and keep a visible count. The original context still matters.' },
-  { id: 'test', label: 'Test', title: 'A clearer view is a hypothesis.', text: 'Ask someone to find and share the recurring error. Observe hesitation and missed context before calling the change an improvement.' },
-] as const;
-// Illustrative dataset, not connected to a real channel or a claimed reporting period.
-export const analysisData = [
-  { title: 'A practical tutorial', impressions: 8000, views: 480, averageViewed: 42 },
-  { title: 'A short story', impressions: 12000, views: 480, averageViewed: 58 },
-  { title: 'An instrumental piece', impressions: 6000, views: 300, averageViewed: 67 },
-];
+
+export const about = {
+  biography:
+    "I combine a technical background with email marketing and digital content. I use AI-assisted development to build, test, and improve useful digital experiences.",
+  background: [
+    {
+      title: "Technical foundation",
+      description:
+        "I build and experiment with digital products using modern tools and AI-assisted development.",
+    },
+    {
+      title: "Marketing experience",
+      description:
+        "I work with email marketing and digital content to reach audiences and support growth.",
+    },
+  ],
+  process: [
+    {
+      title: "Understand",
+      description:
+        "Explore the problem, clarify goals, and identify opportunities.",
+    },
+    {
+      title: "Decide",
+      description: "Choose a focused solution and plan the next steps.",
+    },
+    {
+      title: "Improve",
+      description: "Build, test, and iterate to create more value over time.",
+    },
+  ],
+};

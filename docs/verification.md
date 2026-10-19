@@ -1,139 +1,121 @@
 # Verification and visual review
 
-18 October 2026. Local implementation only; no commit, push, or deployment.
+19 October 2026. Existing checkout, local implementation. No commit, push,
+deployment, or publication was performed.
 
-## Checks run
+## Checks actually run
 
-- Production build: `pnpm build`, passed.
-- Production preview: Vite preview at 127.0.0.1:4173.
-- `pnpm check:browser`: **77 checks passed** against the production build.
-  Viewports: 1440×900, 1280×720, 768×1024, 390×844, and 320×740.
-- Browser checks cover metadata, local font availability, internal destinations,
-  horizontal overflow, two-line headlines, the raw/grouped/test walkthrough,
-  word reveal/reset, writing suggestion, expandable notes, screenshot modal,
-  Escape/focus restoration, metric changes, mobile navigation, email destinations,
-  runtime exceptions, and reduced motion. Contact checks inspect mailto behavior;
-  they do not send an email or verify email receipt.
-- Design source lint on the used application components, content, styles, and
-  metadata: **0 FAIL, 0 WARN**.
-- Real-Chrome design inspector at 1440, 768, and 390px: **0 FAIL, 1 WARN**.
-  Warning: no video. No verified product recording is available, and unrelated
-  footage would add atmosphere instead of evidence. The warning is retained.
-- `git diff --check`: passed. The existing pnpm lockfile is unchanged.
-- Confirmed zero tracked dependency files after untracking node_modules. Installed
-  files and the pre-existing Vite cache were retained on disk.
-- Additional review of short-desktop product-preview states after a viewport-height
-  problem was found. The compact view removes repeated source-location lines from
-  the illustrative console and recomposes the word grid.
+- The existing application was started and inspected before edits. The checkout
+  was clean at the start; no applicable AGENTS.md was found.
+- `pnpm build`: passed with the original React/Vite stack. No new runtime
+  dependency was added. The existing pnpm lockfile is unchanged.
+- `pnpm check:browser`: **166 checks passed** against the production preview at
+  `http://127.0.0.1:4173/`.
+- Five viewports: 1440×900, 1280×720, 768×1024, 390×844, and 320×740. Screenshots of
+  Home, Projects, About, and Contact were captured. Desktop, tablet, and phone
+  screenshots were opened and compared with the user’s three approved references.
+- Checked actual Satoshi loading, exact charcoal/orange identity, heading breaks,
+  real section anchors, current-section navigation, header clearance, first-screen
+  primary actions, filter results, all project-detail dialogs, real screenshot
+  enlargement, nested Escape behavior, focus restoration, body scroll restoration,
+  pause/resume, offscreen suspension, reduced motion, and runtime exceptions.
+- Added native keyboard input checks: visible skip link, menu focus order, Enter
+  activation, access to navigation links, Escape restoration, Contact activation,
+  and Tab/Shift-Tab containment in project dialogs. Enter events include their
+  character event, which native buttons require in the CDP fixture.
+- Reduced motion produced no active animation and retained visible content.
+  Document-hidden suspension is implemented with `visibilitychange`; a real
+  background-tab lifecycle was not separately automated. Offscreen suspension and
+  the user pause/resume control were tested directly.
+- A clean font preparation was tested by temporarily moving the local font aside,
+  obtaining the original WOFF2 from Fontshare, and comparing it with the original
+  archive file. The bytes matched. The font binary remains ignored by Git.
+- `git diff --check`: passed. Zero files under `node_modules` are tracked.
 
-The first keyboard test omitted the native Escape virtual-key code in CDP. A
-separate native-dialog check confirmed Escape and focus restoration with a complete
-keyboard event, and the regression script was corrected. The 320px headline check
-also caught a long analysis title; it was shortened before the passing run.
+The Vite build performs TSX transformation; there is no separate configured
+TypeScript type-check command in this project. No Lighthouse/performance score,
+WCAG certification, email delivery, or functional installation test of the actual
+extensions is claimed. External project/store links were checked as source URLs;
+the portfolio does not execute the products themselves.
 
-QA output is ignored by Git under .taste-skill/qa/, including checks.json and
-screenshots of Home, Projects, analysis, About, and Contact at each tested width.
-Inspector screenshots/report are under .taste-skill/inspect-final/. Additional
-state captures are under .taste-skill/review/.
+## Design-skill measurements
 
-Build output before gzip is approximately 170 kB JavaScript and 22 kB CSS. These
-are bundle sizes, not performance or Lighthouse scores. Fonts and four product
-screenshots are self-hosted. No browser performance audit, comprehensive WCAG
-audit, external product functional test, or new TypeScript check is claimed.
+The installed scripts were not modified. Raw reports are retained locally under
+`.taste-skill/inspect-approved-round1/` and `inspect-approved-round2/`. The final
+production inspector report is `inspect-approved-final/report.json`.
 
-## Visual critique
+Final inspector: **0 FAIL, 3 WARN with eight explicit allowances**. The allowances
+are `eyebrow`, `numbering`, `micro-label`, `hairline`, `outlined-box`, `contrast`,
+`few-pictures`, and `small-text`.
 
-The baseline critique is in discovery.md. Scores below are subjective self-review,
-using the requested skill rubric, not an independent award or accessibility rating.
+The first five plus small reference captions match explicit user styling. The
+image floor is waived because no honest additional app media is available. The
+contrast allowance addresses the moving navigation capsule: its absolutely
+positioned dark background is missed by the inspector’s ancestor-background
+heuristic. A separate browser assertion verifies the actual capsule is
+`rgb(21, 21, 21)` and its text `rgb(244, 241, 235)`. The raw finding is preserved;
+it is not a declaration that every color automatically passes accessibility tests.
+
+The three retained warnings are the approved cream palette, the reference’s
+range of text sizes, and absence of verified video footage. Unrelated footage
+and invented app screens would contradict the brief. The inspector observed
+23 moving elements at each of its three widths.
+
+Raw source lint: **21 FAIL, 10 WARN**, exclusively the approved eyebrows,
+numbering, dividers, outlined surfaces, the sculpture’s cast shadow, and the real
+mobile menu overlay shadow. The original findings are preserved under
+`.taste-skill/review/approved-lint.json`; no clean raw-lint result is claimed.
+These are documented reference-driven stylistic exceptions, not undisclosed
+functional failures.
+
+The inspector’s initial desktop fold can capture an entrance partway through its
+animation because headless Chrome defers its first compositor frame. The browser
+regression script explicitly triggers that frame and waits before its Home
+screenshots, then asserts full opacity. Use `.taste-skill/qa/1440-home.jpg` for
+the settled composition. No screenshot was retouched.
+
+## Screenshot critique
+
+These are internal judgments, not external ratings. The skill’s default decorative
+caps conflict with the explicit approved design. The cap is reported rather than
+redesigning the page to inflate its rubric score.
 
 ROUND 1
-
-Seen in one second: a product-builder role beside an error-inspection study.
-
-Idea (one sentence): practical product details sit beside the decisions they raise.
-
-Live thing: examine repeated messages, a possible grouping decision, and a proposed test.
-
-Layout words by section: hero=split / projects=index / analysis=comparison /
-about=letter / contact=invitation / footer=line.
-
-Scores: design 7 · usability 7 · creativity 7 · content 6.5 → overall 6.0 after caps.
-
-Caps applied: inspector failures remained in this round.
-
-Top three problems (most visible first), each with screenshot and fix:
-
-1. inspect-static/tablet-fold.jpg: the contact title wraps beyond two lines at
-   tablet width. Recompose the contact section and consolidate its type roles.
-2. inspect-round1/desktop-page-01.jpg: the source link above the next project reads
-   like a label for that project. Increase the gap between independent project entries.
-3. review/1280-home.jpg: the sidebar's explanation falls below a short laptop
-   viewport. Add a compact height composition, preserving controls and the disclaimer.
+Seen in one second: bold orange/white product-builder introduction and a substantial ribbon.
+Idea (one sentence): the approved interwoven form brings people, purpose, and product together.
+Live thing: real work filters and readable project details; the sculpture has a real pause control.
+Layout words by section: hero=split sculpture / process=cream strip / projects=alternating media / about=identity and biography / contact=email and monogram.
+Scores: design 7.5 · usability 7.5 · creativity 7 · content 7.5 → overall 7.4 before caps.
+Caps applied: raw findings cap 6.0; requested decorative patterns and limited supplied imagery cap 6.5.
+Top three problems (most visible first), each with the screenshot it shows in and the fix:
+1. The real screenshot occupies too little of its wide container (round1 desktop-page-01): use an honest labelled crop, with full originals in the detail dialog.
+2. Compact project titles run into their descriptions (round1 mobile-page-01): separate title and description into block-level text with explicit spacing.
+3. The phone About blocks are too narrow for comfortable prose (round1 mobile-page-01): stack the supporting blocks.
 
 ROUND 2
-
-Seen in one second: role and interactive evidence on two contrasting flat surfaces.
-
-Idea (one sentence): a noisy vocabulary-related browser session becomes an observation,
-decision, and test beside Mossab's product work.
-
-Live thing: switch the reasoning stage and inspect the grouped messages.
-
-Layout words by section: hero=split / projects=index / analysis=comparison /
-about=letter / contact=invitation / footer=line.
-
-Scores: design 7.5 · usability 7.5 · creativity 7.3 · content 7 → overall 6.0 after caps.
-
-Caps applied: one inspector failure, caused by headings in closed project notes.
-
-Top three problems (most visible first), each with screenshot and fix:
-
-1. inspect-round2/mobile-page-01.jpg: role and main copy had too many neighboring
-   text sizes. Consolidate to five tokenized roles with stronger running text.
-2. inspect-round2/desktop-page-01.jpg and inspector report: closed notes introduce
-   small headings that compete with the project outline. Set the short note
-   paragraphs as labelled prose within their native disclosure.
-3. QA 320px check: the analysis headline does not survive the narrowest viewport.
-   Change it to “Look beyond the first number.” and retain the full explanation below.
+Seen in one second: the intended identity now carries into the work and profile sections.
+Idea (one sentence): the same fixed reference composition, filled with actual project information.
+Live thing: five product entries and one content entry filter correctly and open distinct details.
+Layout words by section: hero=split sculpture / process=cream strip / projects=alternating media / about=identity and biography / contact=email and monogram.
+Scores: design 8 · usability 8 · creativity 7 · content 7.5 → overall 7.75 before caps.
+Caps applied: the same requested styling and imagery caps; raw findings remain until explicit allowances.
+Top three problems (most visible first), each with the screenshot it shows in and the fix:
+1. The project anchor leaves too much space below the header (QA 1440-projects): adjust section padding and anchor scroll margins.
+2. The decorative curve crosses the Wortsuche lettering (round2 tablet-page-01): put the curve behind the paper surfaces so it does not intersect their text.
+3. The Home entrance is unfinished in the inspector’s initial still (round2 desktop-fold): capture a rendered first frame before waiting in the regression screenshot fixture, then verify full opacity.
 
 ROUND 3
+Seen in one second: a coherent charcoal/orange portfolio matching the approved composition.
+Idea (one sentence): people, purpose, and product remain the single hero motif, with the real work below.
+Live thing: filters, project dialogs, enlarged screenshots, navigation, and pause/resume are functional.
+Layout words by section: hero=split sculpture / process=cream strip / projects=alternating media / about=identity and biography / contact=email and monogram.
+Scores: design 8 · usability 8 · creativity 7 · content 7.5 → overall 7.75 before caps, **6.5 with the skill’s default caps**.
+Caps applied: the explicit numbered/ruled/eyebrow design and fewer than four inline real pictures. These are retained per the user’s specification.
+Top three problems (most visible first), each with the screenshot it shows in and the fix:
+1. Wortsuche remains artwork rather than a real app image (QA 1440-projects / final tablet-page-01): replace it through the central media field when the owner supplies current materials.
+2. The actual extension screenshot differs from the reference’s generated concept interface (QA 1440-projects): preserve the real evidence; no fabricated replacement is appropriate.
+3. The source sculpture and exact reference font file were not provided (QA 1440-home): the isolated generated sculpture and Satoshi approximate their silhouette and typography; pixel equivalence is not claimed.
 
-Seen in one second: Digital Product Builder and a concrete message-inspection example.
-
-Idea (one sentence): Mossab's error inspection, vocabulary, and language-practice
-questions become an artifact on one side and an accountable next step on the other.
-
-Live thing: move from raw messages to grouping and a proposed test; additional
-project and analysis controls demonstrate the same habit in different contexts.
-
-Layout words by section: hero=split / projects=index / analysis=comparison /
-about=letter / contact=invitation / footer=line.
-
-Scores: design 7.5 · usability 8 · creativity 7.3 · content 7 → overall 7.6.
-
-Caps applied: none in the final standard-width inspector run. The no-video warning
-is explicitly defended above.
-
-Remaining limitations (no invented evidence fills these gaps):
-
-1. inspect-final/mobile-page-01.jpg: Wortsuche and the language platform have less
-   direct visual evidence than Smart Error Inspector. They use labelled studies
-   until current media and release/feature facts are supplied.
-2. inspect-final/desktop-page-01.jpg: full store screenshots include large areas of
-   surrounding browser content. They remain uncropped at least once; a native
-   modal allows inspection at a useful size.
-3. inspect-final/mobile-page-01.jpg: the analysis comparison is an educational
-   example, not a dated case-study result. It needs real exports, a question,
-   reporting context, and an observed change before being presented as actual work.
-
-## Sources and design decisions
-
-The selected split-stage direction uses seed 516290237. The approved light/sans/blue
-overrides, two section redraws, font-provider issue, and signature interaction are
-recorded in ../DESIGN.md. The four authentic store screenshots, their exact media
-IDs, and their source pages are recorded in ../public/media/README.md and linked
-beside the images. The Hanken Grotesk font license is retained in ../public/fonts/.
-
-No stock photographs, generated product screenshots, invented customers,
-testimonials, growth figures, credentials, or delivery outcomes have been added.
-The user explicitly authorized editable examples during discovery.
+The final capped rubric score remains below 7.5 for the reasons above. No further
+visual direction changes were made. Missing materials are detailed in
+`docs/discovery.md` and were requested in one batch while work continued.

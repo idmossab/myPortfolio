@@ -1,101 +1,556 @@
-import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { Browser, sleep } from '../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs';
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import {
+  Browser,
+  sleep,
+} from "../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs";
 
-const url = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4173/';
-const output = '.taste-skill/qa';
+const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:4173/";
+const output = ".taste-skill/qa";
 mkdirSync(output, { recursive: true });
 const browser = await Browser.launch();
 const checks = [];
-function check(condition, message) { assert.ok(condition, message); checks.push(message); }
-async function clickText(page, selector, text) {
-  const found = await page.eval(({ selector, text }) => {
-    const target = [...document.querySelectorAll(selector)].find(element => element.textContent.includes(text));
-    if (!target) return false;
-    target.click(); return true;
-  }, { selector, text });
-  assert.ok(found, `Control exists: ${text}`);
-  await sleep(80);
+function check(condition, message) {
+  assert.ok(condition, message);
+  checks.push(message);
+}
+async function click(page, selector) {
+  check(
+    await page.eval((selector) => {
+      const target = document.querySelector(selector);
+      if (!target) return false;
+      target.click();
+      return true;
+    }, selector),
+    `Control exists: ${selector}`,
+  );
+  await sleep(120);
+}
+async function press(page, key, code, windowsVirtualKeyCode, modifiers = 0) {
+  await page.send("Input.dispatchKeyEvent", {
+    type: "rawKeyDown",
+    key,
+    code,
+    windowsVirtualKeyCode,
+    modifiers,
+  });
+  if (key === "Enter")
+    await page.send("Input.dispatchKeyEvent", {
+      type: "char",
+      key,
+      code,
+      windowsVirtualKeyCode,
+      text: "\r",
+      modifiers,
+    });
+  await page.send("Input.dispatchKeyEvent", {
+    type: "keyUp",
+    key,
+    code,
+    windowsVirtualKeyCode,
+    modifiers,
+  });
+  await sleep(150);
+}
+async function escape(page) {
+  for (const type of ["keyDown", "keyUp"])
+    await page.send("Input.dispatchKeyEvent", {
+      type,
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+  await sleep(150);
+}
+async function section(page, id) {
+  await page.eval(
+    (id) => document.getElementById(id).scrollIntoView({ behavior: "instant" }),
+    id,
+  );
+  await sleep(850);
 }
 try {
-  for (const [width, height] of [[1440,900],[1280,720],[768,1024],[390,844],[320,740]]) {
+  for (const [width, height] of [
+    [1440, 900],
+    [1280, 720],
+    [768, 1024],
+    [390, 844],
+    [320, 740],
+  ]) {
     const page = await browser.newPage({ width, height, mobile: width < 600 });
-    await page.goto(url, { settleMs: 800 });
+    await page.goto(url, { settleMs: 1300 });
     await page.eval(() => document.fonts.ready);
+    // Trigger the first compositor frame before waiting for entrance animations.
+    await page.screenshot();
     const initial = await page.eval(() => ({
-      title: document.title, width: innerWidth, pageWidth: document.documentElement.scrollWidth,
-      font: document.fonts.check('18px "Hanken Grotesk"'),
-      email: document.querySelector('.contact-button').getAttribute('href'),
-      placeholderLinks: [...document.querySelectorAll('a')].filter(a => a.getAttribute('href') === '#').length,
-      brokenAnchors: [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.getAttribute('href').slice(1))).length,
-      longHeadings: [...document.querySelectorAll('h1,h2')].filter(e => e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 2.15).map(e => e.textContent),
+      title: document.title,
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      font:
+        document.fonts.check("900 90px Satoshi") &&
+        getComputedStyle(document.querySelector("h1")).fontFamily.startsWith(
+          "Satoshi",
+        ),
+      background: getComputedStyle(document.body).backgroundColor,
+      tokens: getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent")
+        .trim(),
+      email: document.querySelector(".email-action").getAttribute("href"),
+      invalidLinks: [...document.querySelectorAll("a")].filter(
+        (a) => !a.getAttribute("href") || a.getAttribute("href") === "#",
+      ).length,
+      brokenAnchors: [...document.querySelectorAll('a[href^="#"]')].filter(
+        (a) => !document.getElementById(a.hash.slice(1)),
+      ).length,
+      longHeadings: [...document.querySelectorAll("h1,h2")]
+        .filter(
+          (e) =>
+            e.getBoundingClientRect().height >
+            parseFloat(getComputedStyle(e).lineHeight) * 2.15,
+        )
+        .map((e) => e.textContent),
+      images: [...document.querySelectorAll("#home img")].map((i) => i.src),
+      visibleAction:
+        document.querySelector(".hero-actions a").getBoundingClientRect()
+          .bottom <= innerHeight,
+      homeLines: [...document.querySelectorAll(".hero-line")].map(
+        (e) => e.textContent,
+      ),
     }));
-    check(initial.pageWidth <= width, `No horizontal overflow at ${width}px`);
-    check(initial.title === 'Mossab Id — Digital Product Builder', `Metadata at ${width}px`);
-    check(initial.font, `Local font available at ${width}px`);
-    check(initial.email.startsWith('mailto:idmossab@gmail.com'), `Real email action at ${width}px`);
-    check(initial.placeholderLinks === 0, `No placeholder destinations at ${width}px`);
-    check(initial.brokenAnchors === 0, `Internal navigation destinations exist at ${width}px`);
-    check(initial.longHeadings.length === 0, `Headlines fit two lines at ${width}px: ${initial.longHeadings.join('; ')}`);
+    check(
+      initial.background === "rgb(21, 21, 21)",
+      `Approved charcoal background at ${width}px`,
+    );
+    check(!initial.overflow, `No initial overflow at ${width}px`);
+    check(initial.font, `Satoshi loaded at ${width}px`);
+    check(
+      initial.tokens.toLowerCase() === "#ff5b35",
+      `Approved orange token at ${width}px`,
+    );
+    check(
+      initial.title === "Mossab Id — Digital Product Builder",
+      `Metadata at ${width}px`,
+    );
+    check(
+      initial.email === "mailto:idmossab@gmail.com",
+      `Real contact action at ${width}px`,
+    );
+    check(
+      initial.invalidLinks === 0 && initial.brokenAnchors === 0,
+      `All link destinations exist at ${width}px`,
+    );
+    check(
+      initial.longHeadings.length === 0,
+      `Headings fit two lines at ${width}px: ${initial.longHeadings.join("; ")}`,
+    );
+    check(
+      initial.images.length === 1 &&
+        initial.images[0].includes("ribbon-sculpture"),
+      `Only the sculpture appears in Home at ${width}px`,
+    );
+    check(
+      initial.visibleAction,
+      `Primary action visible on first screen at ${width}px`,
+    );
+    check(
+      initial.homeLines.join("|") === "Good questions.|Better products.",
+      `Approved headline at ${width}px`,
+    );
+    await sleep(1100);
+    if (width === 1440)
+      check(
+        await page.eval(
+          () =>
+            getComputedStyle(document.querySelector(".hero-actions"))
+              .opacity === "1" &&
+            getComputedStyle(document.querySelector(".hero-process"))
+              .opacity === "1",
+        ),
+        "Hero entrances finish at full opacity",
+      );
     await page.screenshot({ path: `${output}/${width}-home.jpg` });
-    for (const selector of ['#projects','.analysis-section','#about','#contact']) {
-      await page.eval(selector => { document.querySelector(selector).scrollIntoView({ behavior: 'instant' }); }, selector);
-      await sleep(750);
-      const overflow = await page.eval(() => document.documentElement.scrollWidth > innerWidth);
-      check(!overflow, `No overflow in ${selector} at ${width}px`);
-      await page.screenshot({ path: `${output}/${width}-${selector.replace(/[^a-z]/g,'')}.jpg` });
+    for (const id of ["projects", "about", "contact"]) {
+      await section(page, id);
+      const state = await page.eval(
+        (id) => ({
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          current: document
+            .querySelector("nav a[aria-current]")
+            ?.getAttribute("href"),
+          target: document
+            .querySelector(`#${id} .section-overline, #${id} .contact-title`)
+            .getBoundingClientRect().top,
+          header: document.querySelector("header").getBoundingClientRect()
+            .bottom,
+          brokenImages: [...document.querySelectorAll("img")]
+            .filter(
+              (i) =>
+                !i.closest("dialog") &&
+                i.loading !== "lazy" &&
+                (!i.complete || !i.naturalWidth),
+            )
+            .map((i) => i.src),
+        }),
+        id,
+      );
+      check(!state.overflow, `No overflow in ${id} at ${width}px`);
+      check(
+        state.current === `#${id}`,
+        `Scrolling activates ${id} at ${width}px`,
+      );
+      check(
+        state.target >= state.header - 1,
+        `Anchor ${id} clears sticky header at ${width}px`,
+      );
+      check(
+        state.brokenImages.length === 0,
+        `Visible image assets load in ${id} at ${width}px`,
+      );
+      await page.screenshot({ path: `${output}/${width}-${id}.jpg` });
     }
-    check(page.consoleErrors.length === 0, `No runtime exceptions at ${width}px`);
-    await page.send('Target.closeTarget', { targetId: page.targetId }).catch(() => {});
+    check(page.consoleErrors.length === 0, `No runtime errors at ${width}px`);
+    await page
+      .send("Target.closeTarget", { targetId: page.targetId })
+      .catch(() => {});
   }
-  const page = await browser.newPage({ width:1440, height:900 });
-  await page.goto(url, { settleMs:800 });
-  check(await page.eval(() => document.querySelectorAll('.console-row').length === 6), 'Initial walkthrough shows six messages');
-  await clickText(page, '.walkthrough-controls button', 'Decide');
-  check(await page.eval(() => document.querySelectorAll('.console-row').length === 3 && document.querySelector('.occurrence-count').textContent === '×4'), 'Grouping keeps all four repeated occurrences');
-  await clickText(page, '.walkthrough-controls button', 'Test');
-  check(await page.eval(() => document.querySelector('.walkthrough-copy').textContent.includes('hypothesis')), 'Test stage reports a hypothesis, not an outcome');
-  await clickText(page, '.next-step', 'Back');
-  check(await page.eval(() => document.querySelectorAll('.console-row').length === 6), 'Walkthrough resets to the raw view');
-  await clickText(page, '.project-select', 'Wortsuche');
-  await clickText(page, '.word-action', 'Reveal');
-  check(await page.eval(() => document.querySelectorAll('.letter-grid .found').length === 4 && document.querySelector('.word-meaning').textContent.includes('الكلمة')), 'Word example reveals the matching word and meaning');
-  await clickText(page, '.word-action', 'Reset');
-  check(await page.eval(() => document.querySelectorAll('.letter-grid .found').length === 0), 'Word example resets');
-  await clickText(page, '.project-select', 'Language practice');
-  await clickText(page, '.word-action', 'Show');
-  check(await page.eval(() => document.querySelector('.feedback-area').textContent.includes('time and place')), 'Language example reveals a concrete next action');
-  await clickText(page, '.project-select', 'Smart Error');
-  await clickText(page, '.project-notes summary', 'Read project notes');
-  check(await page.eval(() => document.querySelector('.project-notes').open && document.querySelector('.notes-body').textContent.toLowerCase().includes('proposed test')), 'Project notes expose scope, sample decision, and limitations');
-  await page.eval(() => document.querySelector('.screenshot-gallery button').click());
-  await sleep(100);
-  check(await page.eval(() => document.querySelector('dialog').open && document.querySelector('dialog img').complete), 'Real screenshot opens in a native modal dialog');
-  await page.send('Input.dispatchKeyEvent', { type:'keyDown', key:'Escape', code:'Escape', windowsVirtualKeyCode:27 });
-  await page.send('Input.dispatchKeyEvent', { type:'keyUp', key:'Escape', code:'Escape', windowsVirtualKeyCode:27 });
-  await sleep(100);
-  check(await page.eval(() => !document.querySelector('dialog').open && document.activeElement === document.querySelector('.screenshot-gallery button')), 'Escape closes the dialog and restores focus');
-  await clickText(page, '.metric-controls button', 'Click-through');
-  check(await page.eval(() => [...document.querySelectorAll('.bar-label strong')].map(e => e.textContent).join(',') === '6%,4%,5%'), 'Sample click-through rates are computed consistently');
-  await clickText(page, '.metric-controls button', 'Average viewed');
-  check(await page.eval(() => [...document.querySelectorAll('.bar-label strong')].map(e => e.textContent).join(',') === '42%,58%,67%'), 'Retention view uses the separate illustrative metric');
-  await page.setViewport({ width:390, height:844, mobile:true });
-  await page.eval(() => scrollTo({top:0,behavior:'instant'}));
-  await clickText(page, '.menu-toggle', 'Menu');
-  check(await page.eval(() => document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'true' && getComputedStyle(document.querySelector('nav')).display !== 'none'), 'Mobile menu exposes its expanded state');
-  await page.send('Input.dispatchKeyEvent', { type:'keyDown', key:'Escape', code:'Escape', windowsVirtualKeyCode:27 });
-  await page.send('Input.dispatchKeyEvent', { type:'keyUp', key:'Escape', code:'Escape', windowsVirtualKeyCode:27 });
-  await sleep(100);
-  check(await page.eval(() => document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'false' && document.activeElement === document.querySelector('.menu-toggle')), 'Escape closes mobile navigation and restores focus');
-  await clickText(page, '.menu-toggle', 'Menu');
-  await clickText(page, 'nav a', 'Contact');
+  const page = await browser.newPage({ width: 1440, height: 900 });
+  await page.goto(url, { settleMs: 1400 });
+  check(
+    await page.eval(
+      () =>
+        getComputedStyle(document.querySelector(".nav-active"))
+          .backgroundColor === "rgb(21, 21, 21)" &&
+        getComputedStyle(document.querySelector("nav [aria-current] .nav-text"))
+          .color === "rgb(244, 241, 235)",
+    ),
+    "Active navigation has warm-white text on the actual dark capsule",
+  );
+  check(
+    await page.eval(() =>
+      document.querySelector(".ribbon-scene").classList.contains("is-running"),
+    ),
+    "Sculpture animation starts",
+  );
+  await click(page, ".motion-control");
+  check(
+    await page.eval(
+      () =>
+        document
+          .querySelector(".motion-control")
+          .getAttribute("aria-pressed") === "true" &&
+        getComputedStyle(document.querySelector(".ribbon-float"))
+          .animationPlayState === "paused",
+    ),
+    "Pause control stops continuous animation",
+  );
+  await click(page, ".motion-control");
+  check(
+    await page.eval(
+      () =>
+        document
+          .querySelector(".motion-control")
+          .getAttribute("aria-pressed") === "false" &&
+        getComputedStyle(document.querySelector(".ribbon-float"))
+          .animationPlayState === "running",
+    ),
+    "Resume control restarts animation",
+  );
+  await section(page, "projects");
+  check(
+    await page.eval(
+      () =>
+        getComputedStyle(document.querySelector(".ribbon-float"))
+          .animationPlayState === "paused",
+    ),
+    "Offscreen sculpture pauses",
+  );
+  check(
+    await page.eval(
+      () =>
+        document.querySelectorAll(".featured-project").length === 2 &&
+        document.querySelectorAll(".additional-project").length === 4,
+    ),
+    "All filter contains both featured products and four additional entries",
+  );
+  await click(page, ".project-filters button:nth-child(2)");
+  check(
+    await page.eval(
+      () =>
+        document.querySelectorAll(".featured-project").length === 2 &&
+        document.querySelectorAll(".additional-project").length === 3 &&
+        !document.querySelector(".content-project"),
+    ),
+    "Products filter contains five products",
+  );
+  await click(page, ".project-filters button:nth-child(3)");
+  check(
+    await page.eval(
+      () =>
+        document.querySelectorAll(".featured-project").length === 0 &&
+        document.querySelectorAll(".additional-project").length === 1 &&
+        document
+          .querySelector(".content-project")
+          .textContent.includes("Content experiments"),
+    ),
+    "Content filter shows the real content-work entry",
+  );
+  await click(page, ".content-project");
+  check(
+    await page.eval(
+      () =>
+        document.querySelector(".project-dialog").open &&
+        document.querySelector("#project-dialog-title").textContent ===
+          "Content experiments" &&
+        document
+          .querySelector(".project-detail-copy")
+          .textContent.includes("titles, thumbnails"),
+    ),
+    "Content detail exposes honest current scope",
+  );
+  await escape(page);
+  check(
+    await page.eval(() => !document.querySelector(".project-dialog").open),
+    "Escape closes project details",
+  );
+  await click(page, ".project-filters button:first-child");
+  await page.eval(() => document.querySelector(".project-action").focus());
+  await click(page, ".project-action");
+  check(
+    await page.eval(
+      () =>
+        document.querySelector(".project-dialog").open &&
+        document.querySelector("#project-dialog-title").textContent ===
+          "Smart Error Inspector",
+    ),
+    "Featured action opens the correct project",
+  );
+  check(
+    await page.eval(
+      () =>
+        document.querySelectorAll(".screenshot-gallery img").length === 3 &&
+        [...document.querySelectorAll(".screenshot-gallery img")].every((i) =>
+          i.getAttribute("src").includes("inspector-"),
+        ),
+    ),
+    "Inspector detail uses three real store screenshots",
+  );
+  await press(page, "Tab", "Tab", 9, 8);
+  check(
+    await page.eval(
+      () =>
+        document.activeElement.closest(".project-dialog") &&
+        document.activeElement.textContent.includes("GitHub"),
+    ),
+    "Shift-Tab remains inside the project dialog",
+  );
+  await press(page, "Tab", "Tab", 9);
+  check(
+    await page.eval(() =>
+      document.activeElement.classList.contains("dialog-close"),
+    ),
+    "Tab wraps to the project close button",
+  );
+  await page.screenshot({ path: `${output}/1440-project-dialog.jpg` });
+  await click(page, ".screenshot-gallery button");
+  await sleep(300);
+  check(
+    await page.eval(
+      () =>
+        document.querySelector(".image-dialog").open &&
+        document.querySelector(".image-dialog>img").naturalWidth === 1280,
+    ),
+    "Screenshot opens at its original resolution",
+  );
+  await escape(page);
+  check(
+    await page.eval(
+      () =>
+        !document.querySelector(".image-dialog").open &&
+        document.activeElement ===
+          document.querySelector(".screenshot-gallery button"),
+    ),
+    "Screenshot Escape restores gallery focus",
+  );
+  await escape(page);
+  check(
+    await page.eval(
+      () =>
+        !document.querySelector(".project-dialog").open &&
+        document.activeElement === document.querySelector(".project-action") &&
+        document.body.style.overflow !== "hidden",
+    ),
+    "Project Escape restores trigger focus and page scrolling",
+  );
+  await click(page, ".is-reversed .project-action");
+  check(
+    await page.eval(
+      () =>
+        document.querySelector("#project-dialog-title").textContent ===
+          "Wortsuche" &&
+        !document.querySelector(".project-dialog img") &&
+        document
+          .querySelector(".project-detail-copy")
+          .textContent.includes("screenshot"),
+    ),
+    "Wortsuche does not invent app screenshot evidence",
+  );
+  await escape(page);
+  for (const title of [
+    "Prayer Timer",
+    "Auto Radio Button",
+    "Language practice platform",
+  ]) {
+    await page.eval(
+      (title) =>
+        [...document.querySelectorAll(".additional-project")]
+          .find((e) => e.textContent.includes(title))
+          .click(),
+      title,
+    );
+    await sleep(100);
+    check(
+      await page.eval(
+        (title) =>
+          document.querySelector(".project-dialog").open &&
+          document.querySelector("#project-dialog-title").textContent === title,
+        title,
+      ),
+      `${title} opens its own details`,
+    );
+    await escape(page);
+  }
+  await page.setViewport({ width: 390, height: 844, mobile: true });
+  await page.eval(() => scrollTo({ top: 0, behavior: "instant" }));
+  await click(page, ".menu-toggle");
+  check(
+    await page.eval(
+      () =>
+        document.querySelector(".menu-toggle").getAttribute("aria-expanded") ===
+          "true" &&
+        getComputedStyle(document.querySelector("nav")).display !== "none",
+    ),
+    "Mobile menu opens accessibly",
+  );
+  check(
+    await page.eval(() =>
+      [...document.querySelectorAll("nav a")].every(
+        (a) => a.getBoundingClientRect().height >= 44,
+      ),
+    ),
+    "Mobile navigation has 44px touch targets",
+  );
+  await escape(page);
+  check(
+    await page.eval(
+      () =>
+        document.querySelector(".menu-toggle").getAttribute("aria-expanded") ===
+          "false" &&
+        document.activeElement === document.querySelector(".menu-toggle"),
+    ),
+    "Mobile Escape closes menu and restores focus",
+  );
+  await click(page, ".menu-toggle");
+  await click(page, 'nav a[href="#contact"]');
+  await sleep(1200);
+  check(
+    await page.eval(
+      () =>
+        location.hash === "#contact" &&
+        document.querySelector(".menu-toggle").getAttribute("aria-expanded") ===
+          "false" &&
+        document.querySelector("nav a[aria-current]").getAttribute("href") ===
+          "#contact",
+    ),
+    "Mobile link navigates to Contact and closes the menu",
+  );
+  const calm = await browser.newPage({
+    width: 390,
+    height: 844,
+    mobile: true,
+    reducedMotion: true,
+  });
+  await calm.goto(url, { settleMs: 800 });
+  check(
+    await calm.eval(
+      () =>
+        matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        document.getAnimations().length === 0 &&
+        getComputedStyle(document.querySelector("h1")).opacity === "1" &&
+        document.querySelector(".motion-control").disabled,
+    ),
+    "Reduced motion keeps all content visible with no running animations",
+  );
+  await calm.screenshot({ path: `${output}/390-reduced-motion.jpg` });
+  check(
+    page.consoleErrors.length === 0 && calm.consoleErrors.length === 0,
+    "Interactions and reduced motion produce no runtime errors",
+  );
+  const keyboard = await browser.newPage({
+    width: 390,
+    height: 844,
+    mobile: true,
+  });
+  await keyboard.goto(url, { settleMs: 300 });
+  await press(keyboard, "Tab", "Tab", 9);
+  check(
+    await keyboard.eval(
+      () =>
+        document.activeElement.classList.contains("skip-link") &&
+        document.activeElement.getBoundingClientRect().top >= 0,
+    ),
+    "First keyboard stop exposes Skip to content",
+  );
+  await press(keyboard, "Tab", "Tab", 9);
+  await press(keyboard, "Tab", "Tab", 9);
+  check(
+    await keyboard.eval(() =>
+      document.activeElement.classList.contains("menu-toggle"),
+    ),
+    "Mobile menu is in the natural keyboard order",
+  );
+  await press(keyboard, "Enter", "Enter", 13);
+  check(
+    await keyboard.eval(
+      () =>
+        document.querySelector(".menu-toggle").getAttribute("aria-expanded") ===
+        "true",
+    ),
+    "Keyboard Enter opens mobile navigation",
+  );
+  await press(keyboard, "Tab", "Tab", 9, 8);
+  check(
+    await keyboard.eval(
+      () => document.activeElement.getAttribute("href") === "#contact",
+    ),
+    "Expanded navigation links are reachable by keyboard",
+  );
+  await escape(keyboard);
+  check(
+    await keyboard.eval(
+      () =>
+        document.activeElement.classList.contains("menu-toggle") &&
+        document.querySelector(".menu-toggle").getAttribute("aria-expanded") ===
+          "false",
+    ),
+    "Keyboard Escape returns to the menu control",
+  );
+  await press(keyboard, "Enter", "Enter", 13);
+  await press(keyboard, "Tab", "Tab", 9, 8);
+  await press(keyboard, "Enter", "Enter", 13);
   await sleep(1000);
-  check(await page.eval(() => location.hash === '#contact' && document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'false'), 'Mobile navigation follows the target and closes');
-  check(page.consoleErrors.length === 0, 'Interactive controls produce no runtime exceptions');
-  const calm = await browser.newPage({ width:390, height:844, mobile:true, reducedMotion:true });
-  await calm.goto(url, {settleMs:100});
-  check(await calm.eval(() => matchMedia('(prefers-reduced-motion: reduce)').matches && document.getAnimations().length === 0 && getComputedStyle(document.querySelector('h1')).opacity === '1'), 'Reduced motion preserves visible content without active animations');
-  await calm.screenshot({path:`${output}/390-reduced-motion.jpg`});
-  writeFileSync(`${output}/checks.json`, JSON.stringify({url,checks},null,2));
+  check(
+    await keyboard.eval(
+      () =>
+        location.hash === "#contact" &&
+        document.querySelector(".menu-toggle").getAttribute("aria-expanded") ===
+          "false",
+    ),
+    "Keyboard activation follows Contact and closes the menu",
+  );
+  writeFileSync(
+    `${output}/checks.json`,
+    JSON.stringify({ url, at: new Date().toISOString(), checks }, null, 2),
+  );
   console.log(`PASS: ${checks.length} browser checks. Screenshots: ${output}`);
-} finally { await browser.close(); }
+} finally {
+  await browser.close();
+}

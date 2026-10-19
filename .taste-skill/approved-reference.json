@@ -1,0 +1,9 @@
+{
+  "source": "User-provided approved reference images and implementation brief, 19 October 2026",
+  "direction": "Charcoal / orange portfolio with an isolated interwoven ribbon sculpture",
+  "replaces": "docs/archive/direction-2026-10-18.json",
+  "tokens": { "background": "#151515", "foreground": "#F4F1EB", "accent": "#FF5B35", "secondary": "#B8B6B0" },
+  "font": "Satoshi",
+  "discovery": "No new draw: the user explicitly fixed the design.",
+  "notes": "See DESIGN.md for the visual specification and evidence-based inspector exceptions. Raw reports are retained under .taste-skill/inspect-approved-round*/."
+}

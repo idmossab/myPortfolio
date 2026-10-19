@@ -1,37 +1,115 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { profile } from '../../content/portfolio';
-const links = ['Home', 'Projects', 'About', 'Contact'];
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { BrandMark } from "./BrandMark";
+const links = ["Home", "Projects", "About", "Contact"];
+
 export function Navigation() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('home');
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState("home");
+  const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    let scheduled = false;
     const update = () => {
-      let current = 'home';
-      for (const name of links) {
-        const id = name.toLowerCase(); const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= 160) current = id;
+      let current = "home";
+      for (const label of links) {
+        const id = label.toLowerCase();
+        if (
+          (document.getElementById(id)?.getBoundingClientRect().top ??
+            Infinity) <= 180
+        )
+          current = id;
       }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 12) current = 'contact';
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 8)
+        current = "contact";
       setActive(current);
+      scheduled = false;
     };
-    update(); addEventListener('scroll', update, { passive: true }); addEventListener('resize', update);
-    return () => { removeEventListener('scroll', update); removeEventListener('resize', update); };
+    const schedule = () => {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    return () => {
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+    };
   }, []);
   useEffect(() => {
     if (!open) return;
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); menuButton.current?.focus(); } };
-    const resize = () => { if (innerWidth > 700) setOpen(false); };
-    addEventListener('keydown', key); addEventListener('resize', resize);
-    return () => { removeEventListener('keydown', key); removeEventListener('resize', resize); };
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    const resize = () => {
+      if (innerWidth > 700) setOpen(false);
+    };
+    addEventListener("keydown", key);
+    addEventListener("resize", resize);
+    return () => {
+      removeEventListener("keydown", key);
+      removeEventListener("resize", resize);
+    };
   }, [open]);
   return (
     <header className="site-header">
-      <a className="wordmark" href="#home" onClick={() => setOpen(false)}>Mossab Id<span aria-hidden="true">.</span></a>
-      <button className="menu-toggle" ref={menuButton} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '−' : '+'}</span></button>
-      <nav id="main-navigation" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>{links.map(label => <a key={label} href={`#${label.toLowerCase()}`} aria-current={active === label.toLowerCase() ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}</nav>
-      <a className="header-github" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a
+        className="brand"
+        href="#home"
+        aria-label="Mossab Id, Home"
+        onClick={() => setOpen(false)}
+      >
+        <BrandMark />
+        <span>Mossab Id</span>
+      </a>
+      <nav
+        id="main-navigation"
+        className={`navigation ${open ? "is-open" : ""}`}
+        aria-label="Main navigation"
+      >
+        {links.map((label) => (
+          <a
+            key={label}
+            href={`#${label.toLowerCase()}`}
+            aria-current={
+              active === label.toLowerCase() ? "location" : undefined
+            }
+            onClick={() => setOpen(false)}
+          >
+            {active === label.toLowerCase() && (
+              <motion.span
+                className="nav-active"
+                layoutId="navigation-active"
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              />
+            )}
+            <span className="nav-text">{label}</span>
+          </a>
+        ))}
+      </nav>
+      <a className="header-contact" href="#contact">
+        <span className="arrow-circle">
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </span>
+        <span>Let’s talk</span>
+      </a>
+      <button
+        className="menu-toggle"
+        ref={toggle}
+        aria-controls="main-navigation"
+        aria-expanded={open}
+        aria-label={open ? "Close navigation" : "Open navigation"}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X size={22} /> : <Menu size={22} />}
+        <span>{open ? "Close" : "Menu"}</span>
+      </button>
     </header>
   );
 }

@@ -1,79 +1,69 @@
 # Mossab Id — Digital Product Builder
 
-A React portfolio about useful digital products, product decisions, and analysis.
-Built in the existing Vite project. The selected art direction is **Decision / Result**.
-See [DESIGN.md](DESIGN.md) for the visual decisions.
+A single-page React portfolio implementing Mossab’s approved charcoal, warm-white,
+and orange references. Home, Projects, About, and Contact share the same visual
+system. The existing Vite, TSX, pnpm, and Motion stack is retained.
 
 ## Run locally
-
-Use pnpm and the existing lockfile. Dependencies are already installed in this checkout.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-For a production build and preview:
+Open the URL printed by Vite. The first run obtains the original Satoshi variable
+webfont directly from Fontshare. Later runs use the local file. Node 22+ is needed
+for the font preparation and browser-check scripts. An internet connection is
+required once if the font file is absent. See `public/fonts/README.md` for licensing
+and recovery instructions. No deployment or publication is performed.
 
 ```sh
 pnpm build
 pnpm preview
 ```
 
-Open the local URL printed by Vite. No deployment is configured or performed by these commands.
-`verifyDepsBeforeRun: false` in the workspace settings prevents pnpm 11 from
-attempting an automatic dependency replacement whenever a script starts.
+## Update the portfolio
 
-## Update the work
+- `src/content/portfolio.ts`: typed profile, project descriptions, status, categories,
+  source links, About copy, and process descriptions. `group` controls the filters;
+  `featured: true` gives a project a large alternating row. Other entries use the
+  compact presentation. No framework changes are needed to add another entry.
+- A project’s optional `media` contains `src`, `alt`, `width`, and `height`. Put the
+  real image in `public/media/` and record its source in that directory’s README.
+  Wortsuche currently has a labelled typographic cover. Replace it by adding real
+  `media` to its content entry; it then uses the same screenshot presentation.
+- `Projects.tsx` controls the rows and filters. `ProjectDialog.tsx` renders project
+  details, source links, and real media. `ProductScreenshots.tsx` holds the three
+  authenticated store images for Smart Error Inspector and their enlargement dialog.
+- `Hero.tsx`, `About.tsx`, and `Contact.tsx` contain the fixed reference headings and
+  composition. `RibbonSculpture.tsx` owns animation, pointer tilt, pause state,
+  offscreen suspension, and document-visibility suspension.
+- `src/styles/portfolio.css`: shared tokens, responsive layouts, and motion.
+  `DESIGN.md` explains the visual specification and deliberate skill exceptions.
+- Add a CV link only when the correct file is available. There is no simulated
+  contact form; the email action uses `mailto:idmossab@gmail.com`.
 
-- Edit `src/content/portfolio.ts` for the profile, project descriptions, source links,
-  draft decisions, status, walkthrough text, and illustrative analysis dataset.
-- Add media under `public/media/`. Keep source records in its README, accurate alt
-  text, intrinsic dimensions, and clear captions distinguishing examples from screenshots.
-- `ProjectIndex.tsx` renders project descriptions and expandable notes.
-- `ProductStage.tsx` contains the three illustrative product interactions. To add
-  a new kind of preview, extend that component and the project's ID type in the content file.
-- `AnalysisExample.tsx` displays the illustrative metrics and interpretation. Replace
-  the sample dataset only with evidence whose dates, definitions, and limitations are documented.
-- Change colors, typography, and spacing in `src/styles/portfolio.css`.
-- Add the correct CV under `public/` and a working link only once that file is supplied.
+The real product images are distinct from the decorative generated ribbon and the
+labelled Wortsuche cover. Missing app media and public release/content links are
+recorded in `docs/discovery.md`. No fabricated performance statistics, affiliations,
+clients, or employment titles are included.
 
-The store screenshots are authentic listing images. The interactive studies,
-decision notes, and analysis numbers are clearly marked examples. They do not
-claim to be the actual app interfaces, completed tests, or real channel performance.
+## Verify
 
-Contact uses the public developer email from the Smart Error Inspector listing,
-plus the matching LinkedIn profile. No contact backend or simulated success state is used.
-
-## Browser verification
-
-Build and start `pnpm preview` in one terminal, then run in another:
+Start the production preview, then run:
 
 ```sh
 pnpm check:browser
 ```
 
-This requires Node 22+ and an installed Chrome/Chromium/Edge. It uses the retained
-zero-dependency browser helper from the project-scoped design skill. Set
-`PORTFOLIO_URL` to test another running local server. Screenshots and the check
-report are written to `.taste-skill/qa/` (ignored by Git).
+Set `PORTFOLIO_URL` to use a different running local server. The checks require an
+installed Chrome/Chromium/Edge and use the project’s existing design-skill CDP
+helper. Reports and screenshots go to `.taste-skill/qa/`, ignored by Git.
+They cover five viewport sizes, real anchors and active navigation, filters,
+project dialogs, native screenshot enlargement, keyboard closing/focus restoration,
+mobile navigation, continuous-motion controls, offscreen suspension, and reduced
+motion. See `docs/verification.md` for the checks actually run and their limits.
 
-The checks cover desktop, short desktop, tablet, and phone layouts (320–1440px),
-internal links, overflow, example interactions, project notes, screenshot dialog
-and focus restoration, mobile navigation, contact destinations, and reduced motion.
-They do not certify WCAG compliance or replace testing the real products.
-
-## Repository notes
-
-`node_modules` was accidentally tracked. Its 65,883 index entries have been removed
-while retaining installed files and the existing cache on disk. The dependency
-removals are staged; source changes remain uncommitted. No Git history was rewritten.
-The existing lockfile is unchanged. Dependencies are not bundled into the source.
-
-The complete requested skill is retained under `.agents/skills/design-taste-frontend/`.
-The original source audit is in `docs/discovery.md`; final verification and visual
-critique are in `docs/verification.md`.
-
-Still needed for factual case studies: current Wortsuche and platform media, release
-status and implemented feature lists, specific decisions/test evidence, a current CV,
-and real dated content-analytics evidence if that example is to become a public result.
+`pnpm-lock.yaml` is retained. No new runtime dependencies were added, and
+`node_modules` remains ignored and untracked. The unused original component
+library is retained; it does not ship in the application bundle.

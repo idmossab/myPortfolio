@@ -1,4 +1,46 @@
-# Portfolio discovery
+# Current implementation record — 19 October 2026
+
+The user’s attached charcoal/orange Home, Projects, and About/Contact references
+replace the earlier visual-discovery choices below. `DESIGN.md` describes the
+current implementation. Employment, freelance, and collaborations remain equally
+important. No theme selection was requested again, and no publication was made.
+
+The checkout was clean at the start (`6802f288`, “start portfolio”). React 18,
+TSX, Vite 6, Tailwind 4, Motion 12, and pnpm were retained. The existing app was
+run before edits. No applicable AGENTS.md was found. Dependency files were
+untracked already; no dependency removal or Git history changes were needed.
+
+Both supplied Chrome Web Store URLs and the two GitHub repositories responded
+successfully on 19 October. Their descriptions support console/runtime and
+observable-network inspection, and YES/NO option selection respectively. This
+is source verification, not an installation or fresh functional test of either
+extension. Smart Error Inspector’s screenshots explicitly show local-development
+behavior. Auto Radio Button’s real image uses the interface name AutoConfirm.
+
+Missing materials were requested once while implementation continued:
+
+- Wortsuche: real current app screenshots/recording and confirmed public release
+  URL. A labelled project-artwork cover is used in the meantime.
+- Prayer Timer: current screenshots, working release/store URL, and confirmed
+  implementation details. The supplied prayer-times/city/notifications scope is
+  used without a new release claim.
+- Language platform: current working media, public name, and release/staging URL.
+  It remains an independent development project; no official Goethe affiliation.
+- Content work: representative public channel/video links and, if real analytics
+  are later displayed, dated exports and metric definitions. No sample statistics
+  or fabricated channel achievements appear in this implementation.
+- CV: no correct current file is present. No download button or precise education
+  and employment chronology is added.
+
+The generated sculpture is decorative. Real store screenshots retain source
+records in `public/media/README.md`. Font source/license notes are under
+`public/fonts/README.md`.
+
+---
+
+## Earlier discovery (historical; visual direction superseded)
+
+### Portfolio discovery
 
 Audit date: 18 October 2026. This is a discovery record, not approved public copy.
 

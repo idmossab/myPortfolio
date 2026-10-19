@@ -2,7 +2,7 @@
 
 Retrieved 18 October 2026. These are product screenshots from Mossab/idmossab's
 public Chrome Web Store listings, used in the owner's portfolio. They are not
-generated interfaces. The separate interactive studies are labelled illustrations.
+generated interfaces. The Wortsuche cover is separately labelled project artwork.
 
 - inspector-console.png: runtime error on a local test page.
 - inspector-details.png: 01Blog login request returning 401.
@@ -29,3 +29,23 @@ Original media ID:
 
 Source links accompany the screenshots on the page. No stock photos or generated
 product screenshots are used. Do not treat listing images as fresh functional tests.
+
+
+## Decorative ribbon
+
+`ribbon-sculpture.png` was generated on 19 October 2026 with OpenAI imagegen from
+the supplied approved Home reference. It is an isolated transparent orange/ivory
+ribbon sculpture, not product evidence. The page supplies the text labels and
+connectors separately in HTML/SVG. Original output was copied intact from the
+generator into this directory.
+
+Prompt: reproduce only the recognizable three-lobed interwoven broad orange and
+ivory ribbon sculpture, with matte paper/ceramic grain, a central opening, soft
+studio lighting, and a transparent canvas. Preserve the reference silhouette;
+exclude all text, UI, website background, and logos. The supplied Home reference
+was the composition reference. No full website screenshot is embedded in the site.
+
+The Wortsuche cover is native typographic artwork in `Projects.tsx` and CSS. It
+does not depict an app interface. Replace it with real app media through the
+central content file when supplied. The Inspector preview uses a CSS crop of its
+original screenshot; the detail gallery retains the original image files.
