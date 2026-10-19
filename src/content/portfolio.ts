@@ -200,16 +200,17 @@ export const about = {
   cvUnavailable: "CV not available yet.",
   experience: [
     {
+      title: "Content Creation & Analytics",
+      detail: "YouTube · TikTok · Facebook",
+      note: "Independent work",
+    },
+    {
       title: "Email marketing",
       detail: "WEB MEDIA NETWORK · Tangier",
     },
     {
       title: "IT development trainer",
       detail: "IRIC · Oujda",
-    },
-    {
-      title: "Web development intern",
-      detail: "NANO ERA SYSTEMS · Oujda",
     },
   ],
   education: [

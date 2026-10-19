@@ -1,5 +1,4 @@
 import {
-  Download,
   FileText,
   Github,
   Linkedin,
@@ -50,7 +49,7 @@ function BackgroundColumn({
   entries,
 }: {
   title: string;
-  entries: { title: string; detail: string }[];
+  entries: { title: string; detail: string; note?: string }[];
 }) {
   return (
     <div className="about-background-column">
@@ -60,6 +59,11 @@ function BackgroundColumn({
           <li key={entry.title}>
             <p className="about-entry-title">{entry.title}</p>
             <p className="about-entry-detail">{entry.detail}</p>
+            {entry.note && (
+              <p className="about-entry-detail">
+                <em style={{ fontSynthesis: "style" }}>{entry.note}</em>
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -72,42 +76,25 @@ function CvActions() {
     <div className="about-cv">
       <div className="about-cv-actions">
         {profile.cv ? (
-          <>
-            <a
-              className="about-cv-button about-cv-primary"
-              href={profile.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FileText size={19} aria-hidden="true" />
-              View CV
-            </a>
-            <a className="about-cv-button" href={profile.cv} download>
-              <Download size={19} aria-hidden="true" />
-              Download CV
-            </a>
-          </>
+          <a
+            className="about-cv-button about-cv-primary"
+            href={profile.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FileText size={19} aria-hidden="true" />
+            View CV
+          </a>
         ) : (
-          <>
-            <button
-              className="about-cv-button about-cv-primary"
-              type="button"
-              disabled
-              aria-describedby="about-cv-status"
-            >
-              <FileText size={19} aria-hidden="true" />
-              View CV
-            </button>
-            <button
-              className="about-cv-button"
-              type="button"
-              disabled
-              aria-describedby="about-cv-status"
-            >
-              <Download size={19} aria-hidden="true" />
-              Download CV
-            </button>
-          </>
+          <button
+            className="about-cv-button about-cv-primary"
+            type="button"
+            disabled
+            aria-describedby="about-cv-status"
+          >
+            <FileText size={19} aria-hidden="true" />
+            View CV
+          </button>
         )}
       </div>
       {!profile.cv && <p id="about-cv-status">{about.cvUnavailable}</p>}
