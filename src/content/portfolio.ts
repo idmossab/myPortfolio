@@ -1,11 +1,13 @@
 export const profile = {
   name: "Mossab Id",
+  fullName: "Mossab Idbenkellal",
   role: "Digital Product Builder",
   location: "Oujda, Morocco",
   email: "idmossab@gmail.com",
   github: "https://github.com/idmossab",
   linkedin: "https://www.linkedin.com/in/mossab-idbenkellal/",
-  cv: null as string | null,
+  // Set to null to show the unavailable state when no PDF is provided.
+  cv: "/media/cvEnglish.pdf" as string | null,
 };
 
 export const home = {
@@ -182,33 +184,51 @@ export const projects: Project[] = [
 ];
 
 export const about = {
+  label: "About me",
+  heading: ["A curious mind.", "A practical approach."],
+  portrait: {
+    src: "/media/profile.png",
+    alt: `Portrait of ${profile.fullName}`,
+    width: 1254,
+    height: 1254,
+  },
+  email: profile.email,
   biography:
-    "I combine a technical background with email marketing and digital content. I use AI-assisted development to build, test, and improve useful digital experiences.",
-  background: [
+    "I connect software, user experience, and marketing to build useful digital products. My work includes browser tools, learning apps, and AI-assisted content.",
+  approach:
+    "I use AI-assisted development, with a focus on the decisions, testing, and improvements behind each product.",
+  cvUnavailable: "CV not available yet.",
+  experience: [
     {
-      title: "Technical foundation",
-      description:
-        "I build and experiment with digital products using modern tools and AI-assisted development.",
+      title: "Email marketing",
+      detail: "WEB MEDIA NETWORK · Tangier",
     },
     {
-      title: "Marketing experience",
-      description:
-        "I work with email marketing and digital content to reach audiences and support growth.",
+      title: "IT development trainer",
+      detail: "IRIC · Oujda",
+    },
+    {
+      title: "Web development intern",
+      detail: "NANO ERA SYSTEMS · Oujda",
     },
   ],
-  process: [
+  education: [
     {
-      title: "Understand",
-      description:
-        "Explore the problem, clarify goals, and identify opportunities.",
+      title: "Computer engineering studies",
+      detail: "ENSA Tangier",
     },
     {
-      title: "Decide",
-      description: "Choose a focused solution and plan the next steps.",
+      title: "Software development qualification",
+      detail: "Oujda",
     },
     {
-      title: "Improve",
-      description: "Build, test, and iterate to create more value over time.",
+      title: "Physics studies",
+      detail: "Université Mohammed Premier",
     },
+  ],
+  languages: [
+    { name: "Arabic", level: "Native" },
+    { name: "English", level: "Intermediate" },
+    { name: "German", level: "B1" },
   ],
 };
