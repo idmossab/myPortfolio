@@ -194,7 +194,7 @@ export const about = {
   },
   email: profile.email,
   biography:
-    "I connect software, user experience, and marketing to build useful digital products. My work includes browser tools, learning apps, and AI-assisted content.",
+    "I turn practical problems into useful digital experiences, combining technology, user experience, and marketing. My work spans apps, websites, browser extensions, and content creation, alongside automation that simplifies repetitive tasks.",
   approach:
     "I use AI-assisted development, with a focus on the decisions, testing, and improvements behind each product.",
   cvUnavailable: "CV not available yet.",
