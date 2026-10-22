@@ -1025,49 +1025,6 @@ a:focus-visible {
   gap: 12px;
 }
 
-.contact-section {
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-}
-.contact-inner {
-  position: relative;
-  min-height: 850px;
-  padding-top: 75px;
-  padding-bottom: 40px;
-  isolation: isolate;
-}
-.contact-title {
-  font-size: clamp(60px, 7.4vw, 120px);
-  line-height: 1;
-  letter-spacing: -0.055em;
-}
-.contact-introduction {
-  font-size: 24px;
-  margin-top: 27px;
-  line-height: 1.5;
-}
-.email-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 820px;
-  border-radius: 99px;
-  min-height: 88px;
-  padding: 14px 16px 14px 40px;
-  margin-top: 38px;
-  background: var(--foreground);
-  color: var(--background);
-  font-size: 29px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.email-action .arrow-circle {
-  width: 60px;
-  height: 60px;
-}
-.email-action:hover svg {
-  transform: translateX(4px);
-}
 .with-labels {
   gap: 50px;
   margin-top: 40px;
@@ -1090,45 +1047,6 @@ a:focus-visible {
   height: 36px;
   width: 1px;
   background: var(--line);
-}
-.contact-location {
-  margin-top: 28px;
-  font-size: 16px;
-  color: var(--secondary);
-}
-.contact-footer {
-  margin-top: 180px;
-  position: relative;
-  z-index: 2;
-}
-.contact-footer a {
-  font-size: 19px;
-  font-weight: 700;
-}
-.contact-footer p {
-  font-size: 15px;
-  color: var(--secondary);
-  margin-top: 4px;
-}
-.contact-motif {
-  position: absolute;
-  right: -5%;
-  bottom: -25px;
-  width: 540px;
-  color: #272727;
-  z-index: -1;
-  pointer-events: none;
-}
-.contact-motif > .brand-mark {
-  width: 100%;
-  height: auto;
-}
-.corner-accent {
-  position: absolute;
-  right: 0;
-  top: -15px;
-  width: 175px;
-  height: 175px;
 }
 .project-dialog,
 .image-dialog {
@@ -1450,12 +1368,6 @@ a:focus-visible {
     border-left: 0;
   }
 
-  .contact-inner {
-    min-height: 800px;
-  }
-  .contact-motif {
-    width: 450px;
-  }
 }
 @media (max-width: 800px) {
   .hero-inner {
@@ -1582,24 +1494,6 @@ a:focus-visible {
     font-size: 15px;
   }
 
-  .contact-title {
-    font-size: 9.2vw;
-  }
-  .contact-inner {
-    min-height: 800px;
-  }
-  .contact-motif {
-    width: 420px;
-  }
-  .contact-footer {
-    margin-top: 200px;
-  }
-  .contact-introduction {
-    font-size: 21px;
-  }
-  .email-action {
-    font-size: 25px;
-  }
 }
 /* Let the longer wordmark share the row with navigation on narrow tablets. */
 @media (min-width: 701px) and (max-width: 800px) {
@@ -1851,33 +1745,6 @@ a:focus-visible {
     font-size: 11px;
   }
 
-  .contact-inner {
-    padding-top: 45px;
-    min-height: 760px;
-    padding-bottom: 28px;
-  }
-  .contact-title {
-    font-size: 9.4vw;
-    line-height: 1.06;
-  }
-  .contact-introduction {
-    font-size: 19px;
-    max-width: 350px;
-    margin-top: 22px;
-  }
-  .email-action {
-    font-size: clamp(17px, 4.8vw, 26px);
-    padding: 10px 10px 10px 21px;
-    min-height: 70px;
-    margin-top: 28px;
-  }
-  .email-action .arrow-circle {
-    width: 48px;
-    height: 48px;
-  }
-  .email-action .arrow-circle svg {
-    width: 25px;
-  }
   .with-labels {
     gap: 45px;
     margin-top: 30px;
@@ -1888,23 +1755,6 @@ a:focus-visible {
   }
   .with-labels a + a:before {
     left: -23px;
-  }
-  .contact-location {
-    font-size: 15px;
-    margin-top: 24px;
-  }
-  .contact-footer {
-    margin-top: 255px;
-  }
-  .contact-motif {
-    right: -20px;
-    bottom: -5px;
-    width: 310px;
-  }
-  .corner-accent {
-    width: 115px;
-    height: 115px;
-    top: 0;
   }
   .project-dialog,
   .image-dialog {
@@ -1996,19 +1846,6 @@ a:focus-visible {
   }
   .word-paper strong {
     font-size: 42px;
-  }
-  .contact-motif {
-    width: 270px;
-  }
-  .email-action {
-    padding-left: 17px;
-  }
-  .email-action .arrow-circle {
-    width: 42px;
-    height: 42px;
-  }
-  .contact-footer {
-    margin-top: 240px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

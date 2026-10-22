@@ -7,7 +7,8 @@
     "build": "node scripts/prepare-fonts.mjs && vite build",
     "dev": "node scripts/prepare-fonts.mjs && vite",
     "preview": "vite preview",
-    "check:browser": "node scripts/check-portfolio.mjs"
+    "check:browser": "node scripts/check-portfolio.mjs",
+    "check:contact": "node scripts/check-contact.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

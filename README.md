@@ -40,8 +40,9 @@ pnpm preview
   offscreen suspension, and document-visibility suspension.
 - `src/styles/portfolio.css`: shared tokens, responsive layouts, and motion.
   `DESIGN.md` explains the visual specification and deliberate skill exceptions.
-- Add a CV link only when the correct file is available. There is no simulated
-  contact form; the email action uses `mailto:idmossab@gmail.com`.
+- Add a CV link only when the correct file is available. Contact delivery uses the configured
+  public Formspree endpoint; see `docs/contact-delivery.md` for overrides and
+  checks. The email action also uses `mailto:idmossab@gmail.com`.
 
 The real product images are distinct from the decorative generated ribbon and the
 labelled Wortsuche cover. Missing app media and public release/content links are
