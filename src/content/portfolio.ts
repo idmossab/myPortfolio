@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Mossab Id",
+  name: "Mossab Idbenkellal",
   fullName: "Mossab Idbenkellal",
   role: "Digital Product Builder",
   location: "Oujda, Morocco",

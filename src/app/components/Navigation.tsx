@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
+import { profile } from "../../content/portfolio";
 const links = ["Home", "Projects", "About", "Contact"];
 
 export function Navigation() {
@@ -62,11 +63,11 @@ export function Navigation() {
       <a
         className="brand"
         href="#home"
-        aria-label="Mossab Id, Home"
+        aria-label={`${profile.name}, Home`}
         onClick={() => setOpen(false)}
       >
         <BrandMark />
-        <span>Mossab Id</span>
+        <span>{profile.name}</span>
       </a>
       <nav
         id="main-navigation"

@@ -127,7 +127,7 @@ try {
       `Approved orange token at ${width}px`,
     );
     check(
-      initial.title === "Mossab Id — Digital Product Builder",
+      initial.title === "Mossab Idbenkellal — Digital Product Builder",
       `Metadata at ${width}px`,
     );
     check(
