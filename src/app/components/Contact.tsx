@@ -120,8 +120,7 @@ export function Contact() {
               <span className="accent-text">in mind?</span>
             </h2>
             <p className="contact-introduction">
-              Open to part-time roles in email marketing in Germany. I also
-              take on product and automation projects.
+              Let’s turn a useful idea into a thoughtful digital product.
             </p>
             <p className="location contact-location">
               <MapPin size={24} aria-hidden="true" />{profile.location}
@@ -155,7 +154,7 @@ export function Contact() {
                   <div className="contact-field">
                     <label htmlFor="contact-message">Message</label>
                     <textarea id="contact-message" name="message" rows={4} required maxLength={10000}
-                      placeholder="Tell me about the role or project..."
+                      placeholder="Tell me a little about your idea..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? "contact-message-error" : undefined}
                       onChange={() => edit("message")} />

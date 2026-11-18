@@ -6,6 +6,7 @@ import { Projects } from "./components/Projects";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { ProjectDialog } from "./components/ProjectDialog";
+import { ScrollGauge } from "./components/ScrollGauge";
 import { useSectionMotion } from "./useSectionMotion";
 import type { Project } from "../content/portfolio";
 
@@ -24,6 +25,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
+      <ScrollGauge />
       <ProjectDialog project={project} onClose={() => setProject(null)} />
     </MotionConfig>
   );

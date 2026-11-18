@@ -2472,3 +2472,90 @@ a:focus-visible {
     height: 460px;
   }
 }
+
+/* Hero name written by a signal line; the line stays as a thin underline. */
+.signal-name {
+  position: relative;
+  width: fit-content;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.signal-line {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 12px);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.signal-line g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.signal-line path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Page-progress dial, fixed bottom-left. */
+.scroll-gauge {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(21, 21, 21, 0.92);
+}
+.scroll-gauge:hover {
+  border-color: var(--accent);
+}
+.scroll-gauge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.scroll-gauge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gauge-arc {
+  fill: none;
+  stroke: rgba(244, 241, 235, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.gauge-tick {
+  stroke: var(--secondary);
+  stroke-width: 1;
+}
+.gauge-needle {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.gauge-hub {
+  fill: var(--accent);
+}
+.gauge-label {
+  fill: var(--foreground);
+  font-size: 7px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .scroll-gauge {
+    left: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+  }
+}

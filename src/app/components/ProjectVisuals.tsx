@@ -176,6 +176,13 @@ export function BrowserFrame({
   const tabs = project.entries;
   const shot = tabs[active].shots[0];
   const tabId = (i: number) => `${project.id}-tab-${i}`;
+  const list = useRef<HTMLDivElement>(null);
+  // Keep the active tab visible when the tab bar scrolls (narrow screens).
+  useEffect(() => {
+    const bar = list.current;
+    const tab = bar?.children[active] as HTMLElement | undefined;
+    if (bar && tab) bar.scrollTo({ left: tab.offsetLeft - bar.offsetLeft - 8 });
+  }, [active]);
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
@@ -193,6 +200,7 @@ export function BrowserFrame({
           <i />
         </span>
         <div
+          ref={list}
           className="browser-tabs"
           role="tablist"
           aria-label={`${project.title}`}

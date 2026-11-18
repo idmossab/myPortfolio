@@ -76,3 +76,23 @@ were downloaded from play-lh.googleusercontent.com, resized, and converted to We
 https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png
 (retrieved 18 November 2026). Only the transparent padding was trimmed (564×168).
 Use per Google Play badge guidelines: unmodified artwork, links only to the listing.
+
+## Prayer Timer (prayer-timer/)
+
+Retrieved 18 November 2026 from Mossab's own Chrome Web Store listing:
+https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne
+
+The listing's four screenshots (1280×800 PNG) and icon (128×128 PNG) were
+downloaded from lh3.googleusercontent.com and converted to WebP (quality 80 / 90),
+same size, no other edits. Other extensions' tiles on that page were not used.
+
+- screen-1.webp: popup with today's prayer times in Arabic, Oujda. Media ID
+  -ucaNP6MB3B6iyxtzLZKbpujUGiWQlZ5HQYm_rpco_drTxPAsFt9HIw_WzqRT4mGmzIybNC_CIofiFv-52i4R9c6
+- screen-2.webp: the same popup in English. Media ID
+  lUSCKtMSuqmoTRhNkcDtRcmN7tfq2noQgpWy53wPm5_FlOUoSK2UGhiixuQolWylTMaIEXwJ_RtvjeJJWP_Gl1s12w
+- screen-3.webp: location form (city, country). Media ID
+  uZ5xQvF-Bqt_93ty9yUqNnPvbQEceSlqKvM5-PyxhtPiYR8DNTmbrosW42DG5WJgwwC37GKMUbFSQrKwEZLZpKHEyiQ
+- screen-4.webp: Chrome notification before Fajr. Media ID
+  X2onvfsqj7d0r2_o9qkWHrLj2K-TZ8yXWBNpio-Pd28wNOE976xFGwQ7XAsC07FtBVffpRyLovfTk_kfBqsAd0Od
+- icon.webp: extension icon. Media ID
+  xaekuQPHhGNQPkx1GIV6KJskWzJAIy_xuHZanuR2NC1oJoITKc1FWew10s2CsihnN_yfaZ8OWVRETl7xjkNktqLr

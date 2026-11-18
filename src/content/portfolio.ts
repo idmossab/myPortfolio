@@ -148,8 +148,7 @@ export const projects: Project[] = [
       { icon: "terminal", label: "Console + Network" },
       { icon: "layers", label: "Grouped errors" },
       { icon: "copy", label: "1-click copy" },
-      // Two are confirmed live; Prayer Timer's store link is still a TODO.
-      { icon: "puzzle", label: "3 extensions" },
+      { icon: "puzzle", label: "3 live extensions" },
     ],
     summary: "Smart Error Inspector, Auto Radio Button, and Prayer Timer.",
     entries: [
@@ -211,17 +210,31 @@ export const projects: Project[] = [
         built: [
           "Shows today's prayer times in the browser.",
           "Detects the location automatically, or lets you pick a city.",
-          "Sends a notification at prayer time.",
+          "Notifies you when the next prayer is near.",
         ],
+        result: "Live on the Chrome Web Store.",
         links: [
-          // TODO: Prayer Timer Chrome Web Store link: { label: "Chrome Web Store", href: "...", kind: "store" }
+          {
+            label: "Chrome Web Store",
+            href: "https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne",
+            kind: "store",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/idmossab/Prayer-Location",
+            kind: "github",
+          },
           {
             label: "Privacy policy",
             href: "https://github.com/idmossab/prayer-timer-privacy",
           },
         ],
-        // TODO: Prayer Timer screenshots (the tab shows a labelled empty state until then).
-        shots: [],
+        shots: [
+          browser("prayer-timer/screen-1.webp", "Prayer Timer popup with today's prayer times in Arabic for Oujda, Morocco"),
+          browser("prayer-timer/screen-2.webp", "Prayer Timer popup with the prayer times in English"),
+          browser("prayer-timer/screen-3.webp", "Prayer Timer location form with city and country fields"),
+          browser("prayer-timer/screen-4.webp", "Chrome notification from Prayer Timer that it is almost time for Fajr"),
+        ],
       },
     ],
   },
@@ -371,18 +384,16 @@ export const about = {
       title: "Licence (Bachelor) in Physics",
       detail: "Université Mohammed Premier",
       period: "2017 – 2021",
-      note: "Completed in parallel with the two technical trainings.",
     },
     {
       title: "Vehicle diagnostics & embedded electronics technician",
       detail: "Oujda",
       period: "2017 – 2019",
-      note: "Including a 9-month workshop internship.",
     },
   ] satisfies BackgroundEntry[],
   languages: [
     { name: "Arabic", level: "Native" },
-    { name: "German", level: "B1 (Goethe: Speaking & Writing passed)" },
+    { name: "German", level: "B1" },
     { name: "English", level: "Intermediate" },
     { name: "French", level: "Basic" },
   ],
