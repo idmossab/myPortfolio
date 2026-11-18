@@ -18,7 +18,8 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { about, profile, type BackgroundEntry } from "../../content/portfolio";
+import { portrait, profile, type BackgroundEntry } from "../../content/portfolio";
+import { useI18n } from "../i18n";
 
 const pathIcons = { atom: Atom, wrench: Wrench, code: Code2, megaphone: Megaphone, box: Box };
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -53,13 +54,14 @@ export function SocialLinks({
   name?: string;
   email?: string;
 }) {
+  const social = useI18n().t.ui.social;
   return (
     <div className={labels ? "social-links with-labels" : "social-links"}>
       <a
         href={profile.github}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${name} on GitHub`}
+        aria-label={social.github(name)}
       >
         <Github size={23} aria-hidden="true" />
         {labels && "GitHub"}
@@ -68,13 +70,13 @@ export function SocialLinks({
         href={profile.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${name} on LinkedIn`}
+        aria-label={social.linkedin(name)}
       >
         <Linkedin size={23} aria-hidden="true" />
         {labels && "LinkedIn"}
       </a>
       {!labels && (
-        <a href={`mailto:${email}`} aria-label={`Email ${name}`}>
+        <a href={`mailto:${email}`} aria-label={social.email(name)}>
           <Mail size={23} aria-hidden="true" />
         </a>
       )}
@@ -82,6 +84,9 @@ export function SocialLinks({
   );
 }
 function CvMenu() {
+  const { lang, t } = useI18n();
+  // In German, the German CV comes first.
+  const cvs = lang === "de" ? [...profile.cv].reverse() : profile.cv;
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLUListElement>(null);
@@ -117,12 +122,12 @@ function CvMenu() {
         onClick={() => setOpen((v) => !v)}
       >
         <Download size={17} aria-hidden="true" />
-        Download CV
+        {t.ui.about.cv}
         <ChevronDown size={16} aria-hidden="true" className="cv-chevron" />
       </button>
       {open && (
-        <ul ref={menu} id="cv-menu-list" className="cv-menu-list" role="menu" aria-label="CV language" onKeyDown={onMenuKey}>
-          {profile.cv.map((cv) => (
+        <ul ref={menu} id="cv-menu-list" className="cv-menu-list" role="menu" aria-label={t.ui.about.cvMenu} onKeyDown={onMenuKey}>
+          {cvs.map((cv) => (
             <li key={cv.href} role="none">
               <a role="menuitem" href={cv.href} hrefLang={cv.lang} download onClick={() => setOpen(false)}>
                 {cv.lang === "de" ? "Deutsch" : "English"}
@@ -137,6 +142,8 @@ function CvMenu() {
 }
 
 function PathRuler() {
+  const { t } = useI18n();
+  const about = t.about;
   const reduce = useReducedMotion();
   const [active, setActive] = useState(about.path.length - 1);
   const step = about.path[active];
@@ -153,7 +160,7 @@ function PathRuler() {
         ref={row}
         className="path-stops"
         role="tablist"
-        aria-label="My path"
+        aria-label={t.ui.about.path}
         onKeyDown={(event) => tabKeys(event, about.path.length, active, setActive)}
       >
         {/* Grey up to the last past stop, orange into "Now", then dots: the path goes on. */}
@@ -256,12 +263,14 @@ function EntryRows({ entries, id }: { entries: BackgroundEntry[]; id: string }) 
 }
 
 const journeyTabs = [
-  { id: "experience", label: "Experience", Icon: Briefcase },
-  { id: "education", label: "Education", Icon: GraduationCap },
-  { id: "languages", label: "Languages", Icon: Languages },
+  { id: "experience", Icon: Briefcase },
+  { id: "education", Icon: GraduationCap },
+  { id: "languages", Icon: Languages },
 ] as const;
 
 function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useI18n();
+  const about = t.about;
   const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState(0);
   useEffect(() => {
@@ -288,18 +297,18 @@ function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => void })
         <div className="project-dialog-inner">
           <div className="dialog-header">
             <span>{profile.fullName}</span>
-            <button className="dialog-close" onClick={() => dialog.current?.close()} aria-label="Close my journey" autoFocus>
+            <button className="dialog-close" onClick={() => dialog.current?.close()} aria-label={t.ui.about.closeJourney} autoFocus>
               <X size={24} />
             </button>
           </div>
-          <h2 id="journey-title">My journey</h2>
+          <h2 id="journey-title">{t.ui.about.journeyTitle}</h2>
           <div
             className="journey-tabs"
             role="tablist"
-            aria-label="Journey details"
+            aria-label={t.ui.about.journeyTabs}
             onKeyDown={(event) => tabKeys(event, journeyTabs.length, tab, setTab)}
           >
-            {journeyTabs.map(({ id, label, Icon }, i) => (
+            {journeyTabs.map(({ id, Icon }, i) => (
               <button
                 key={id}
                 id={`journey-tab-${id}`}
@@ -313,7 +322,7 @@ function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => void })
                   <motion.span className="journey-indicator" layoutId="journey-indicator" transition={{ duration: 0.3, ease }} />
                 )}
                 <Icon size={17} aria-hidden="true" />
-                {label}
+                {t.ui.about.tabs[i]}
               </button>
             ))}
           </div>
@@ -341,6 +350,8 @@ function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => void })
 }
 
 export function About() {
+  const { t } = useI18n();
+  const about = t.about;
   const [journey, setJourney] = useState(false);
   return (
     <section id="about" className="about-section page-width" aria-labelledby="about-title">
@@ -348,10 +359,10 @@ export function About() {
         <div className="about-identity-card">
           <img
             className="about-portrait"
-            src={about.portrait.src}
-            alt={about.portrait.alt}
-            width={about.portrait.width}
-            height={about.portrait.height}
+            src={portrait.src}
+            alt={about.portraitAlt}
+            width={portrait.width}
+            height={portrait.height}
             loading="lazy"
             decoding="async"
           />
@@ -360,9 +371,9 @@ export function About() {
             <p className="about-role">{profile.role}</p>
             <p className="location about-location">
               <MapPin size={17} aria-hidden="true" />
-              {profile.location}
+              {t.profile.location}
             </p>
-            <SocialLinks name={profile.fullName} email={about.email} />
+            <SocialLinks name={profile.fullName} email={profile.email} />
           </div>
         </div>
         <motion.div
@@ -376,7 +387,7 @@ export function About() {
             <span className="section-number">03</span>
             {about.label}
             <span className="section-rule" aria-hidden="true" />
-            <span className="section-reading">2017 – present</span>
+            <span className="section-reading">{t.ui.about.present}</span>
           </motion.p>
           <motion.h2 id="about-title" className="about-title" variants={fadeUp}>
             {about.heading[0]}
@@ -390,7 +401,7 @@ export function About() {
           </motion.p>
           <motion.div className="about-actions" variants={fadeUp}>
             <button className="about-journey-button" onClick={() => setJourney(true)}>
-              More about my journey
+              {t.ui.about.journey}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
             <CvMenu />

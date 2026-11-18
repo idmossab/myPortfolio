@@ -14,14 +14,17 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { projects, type Project } from "../../content/portfolio";
+import type { Project } from "../../content/portfolio";
+import { dictionaries } from "../../content/i18n";
+import { useI18n } from "../i18n";
 import { EntryFacts, ProjectLinks } from "./ProjectParts";
 import { Chips, Visual, easeOut, iconFor } from "./ProjectVisuals";
 
 type Open = (project: Project) => void;
-const count = projects.length;
+const order = dictionaries.en.projects.map((p) => p.id); // same order in every language
+const count = order.length;
 // Entry numbers within section 02.
-const entryNumber = (project: Project) => `2.${projects.indexOf(project) + 1}`;
+const entryNumber = (project: Project) => `2.${order.indexOf(project.id) + 1}`;
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -45,6 +48,7 @@ function useEntries() {
 }
 
 export function Projects({ onOpen }: { onOpen: Open }) {
+  const ui = useI18n().t.ui.projects;
   const wide = useMedia("(min-width: 900px)");
   const reduce = useReducedMotion();
   return (
@@ -55,19 +59,19 @@ export function Projects({ onOpen }: { onOpen: Open }) {
     >
       <p className="section-overline">
         <span className="section-number">02</span>
-        Selected work
+        {ui.overline}
         <span className="section-rule" aria-hidden="true" />
-        <span className="section-reading">{count} projects</span>
+        <span className="section-reading">{ui.count(count)}</span>
       </p>
       <div className="projects-heading">
         <h2 id="projects-title">
-          Built around
+          {ui.heading[0]}
           <br />
-          real needs.
+          {ui.heading[1]}
         </h2>
         <p>
-          Independent products, practical
-          <br className="desktop-break" /> tools, and marketing work.
+          {ui.intro[0]}
+          <br className="desktop-break" /> {ui.intro[1]}
         </p>
       </div>
       {wide ? (
@@ -91,6 +95,7 @@ function ProjectCopy({
   animate: boolean;
 }) {
   const current = project.entries[entry];
+  const ui = useI18n().t.ui.projects;
   const line = {
     hidden: { opacity: 0, y: 16 },
     shown: { opacity: 1, y: 0, transition: { duration: 0.35, ease: easeOut } },
@@ -128,7 +133,7 @@ function ProjectCopy({
         variants={line}
         onClick={() => onOpen(project)}
       >
-        All details and screenshots
+        {ui.details}
         <ArrowRight size={18} aria-hidden="true" />
       </motion.button>
     </motion.div>
@@ -147,6 +152,8 @@ function TabProgress({ progress, index }: { progress: MotionValue<number>; index
 // Desktop: one sticky panel. Pinned, scroll position picks the project;
 // with reduced motion it is a plain tab panel that switches instantly.
 function Switcher({ pinned, onOpen }: { pinned: boolean; onOpen: Open }) {
+  const { t } = useI18n();
+  const projects = t.projects;
   const scroller = useRef<HTMLDivElement>(null);
   const target = useRef<{ index: number; until: number } | null>(null);
   const [active, setActive] = useState(0);
@@ -196,7 +203,7 @@ function Switcher({ pinned, onOpen }: { pinned: boolean; onOpen: Open }) {
       <div
         className="switcher-tabs"
         role="tablist"
-        aria-label="Projects"
+        aria-label={t.ui.projects.tabs}
         aria-orientation="vertical"
         onKeyDown={onKeyDown}
       >
@@ -284,6 +291,8 @@ function Switcher({ pinned, onOpen }: { pinned: boolean; onOpen: Open }) {
 
 // Under 900px: one swipe card per project, visual on top, text below.
 function SwipeCards({ onOpen }: { onOpen: Open }) {
+  const { t } = useI18n();
+  const projects = t.projects;
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const { entryOf, setEntry } = useEntries();
@@ -300,7 +309,7 @@ function SwipeCards({ onOpen }: { onOpen: Open }) {
         className="swipe-track"
         role="region"
         aria-roledescription="carousel"
-        aria-label="Projects"
+        aria-label={t.ui.projects.tabs}
         onScroll={(event) =>
           setIndex(Math.round(event.currentTarget.scrollLeft / step()))
         }
@@ -311,7 +320,7 @@ function SwipeCards({ onOpen }: { onOpen: Open }) {
             className="swipe-card"
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${count}: ${project.title}`}
+            aria-label={t.ui.projects.slide(i + 1, count, project.title)}
           >
             <div className={`swipe-stage is-${project.visual}`}>
               <Visual
@@ -334,7 +343,7 @@ function SwipeCards({ onOpen }: { onOpen: Open }) {
         {projects.map((project, i) => (
           <button
             key={project.id}
-            aria-label={`Show project ${i + 1}: ${project.title}`}
+            aria-label={t.ui.projects.show(i + 1, project.title)}
             aria-current={i === index ? "true" : undefined}
             onClick={() =>
               track.current?.scrollTo({ left: i * step(), behavior: "smooth" })

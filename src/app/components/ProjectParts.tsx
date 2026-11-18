@@ -1,11 +1,13 @@
 import { ArrowUpRight, Check, Github } from "lucide-react";
 import type { ProjectEntry, ProjectLink } from "../../content/portfolio";
+import { useI18n } from "../i18n";
 
 export function EntryFacts({ entry }: { entry: ProjectEntry }) {
+  const ui = useI18n().t.ui.projects;
   return (
     <div className="entry-facts">
       <p className="entry-problem">{entry.problem}</p>
-      <h4>What I built</h4>
+      <h4>{ui.built}</h4>
       <ul className="entry-built">
         {entry.built.map((item) => (
           <li key={item}>
@@ -16,7 +18,7 @@ export function EntryFacts({ entry }: { entry: ProjectEntry }) {
       </ul>
       {entry.result && (
         <>
-          <h4>Result</h4>
+          <h4>{ui.result}</h4>
           <p className="entry-result">{entry.result}</p>
         </>
       )}

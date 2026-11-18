@@ -7,24 +7,27 @@ import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { ProjectDialog } from "./components/ProjectDialog";
 import { useSectionMotion } from "./useSectionMotion";
-import type { Project } from "../content/portfolio";
+import { useI18n } from "./i18n";
 
 export default function App() {
-  const [project, setProject] = useState<Project | null>(null);
+  const { t } = useI18n();
+  // Keep the id, so an open panel follows a language switch.
+  const [projectId, setProjectId] = useState<string | null>(null);
+  const project = t.projects.find((p) => p.id === projectId) ?? null;
   useSectionMotion();
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
-        Skip to content
+        {t.ui.skip}
       </a>
       <Navigation />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Projects onOpen={setProject} />
+        <Projects onOpen={(p) => setProjectId(p.id)} />
         <About />
         <Contact />
       </main>
-      <ProjectDialog project={project} onClose={() => setProject(null)} />
+      <ProjectDialog project={project} onClose={() => setProjectId(null)} />
     </MotionConfig>
   );
 }

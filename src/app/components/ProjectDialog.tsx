@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import type { Project } from "../../content/portfolio";
 import { ProductScreenshots } from "./ProductScreenshots";
 import { EntryFacts, ProjectLinks } from "./ProjectParts";
+import { useI18n } from "../i18n";
 
 export function ProjectDialog({
   project,
@@ -11,6 +12,7 @@ export function ProjectDialog({
   project: Project | null;
   onClose: () => void;
 }) {
+  const ui = useI18n().t.ui.projects;
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!project) {
@@ -43,7 +45,7 @@ export function ProjectDialog({
             <button
               className="dialog-close"
               onClick={() => dialog.current?.close()}
-              aria-label="Close project details"
+              aria-label={ui.closeDetails}
               autoFocus
             >
               <X size={24} />

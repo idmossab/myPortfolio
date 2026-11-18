@@ -30,6 +30,7 @@ import {
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import type { Chip, Project } from "../../content/portfolio";
 import { CountUp } from "./Hero";
+import { useI18n } from "../i18n";
 
 export const icons = {
   smartphone: Smartphone,
@@ -56,6 +57,7 @@ export const easeOut = [0.22, 1, 0.36, 1] as const;
 const SLIDE_MS = 3500;
 
 export function PhoneFrame({ project }: { project: Project }) {
+  const v = useI18n().t.ui.visuals;
   const shots = project.entries[0].shots;
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -93,7 +95,7 @@ export function PhoneFrame({ project }: { project: Project }) {
           className="phone-track"
           role="region"
           aria-roledescription="carousel"
-          aria-label={`${project.title} screenshots`}
+          aria-label={v.screenshots(project.title)}
           tabIndex={0}
           onScroll={(event) => {
             const el = event.currentTarget;
@@ -105,7 +107,7 @@ export function PhoneFrame({ project }: { project: Project }) {
               className="phone-slide"
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${shots.length}`}
+              aria-label={v.slide(i + 1, shots.length)}
               key={shot.src}
             >
               <img
@@ -125,7 +127,7 @@ export function PhoneFrame({ project }: { project: Project }) {
         <button
           className="carousel-arrow"
           onClick={() => go(index - 1)}
-          aria-label="Previous screenshot"
+          aria-label={v.previous}
         >
           <ArrowLeft size={18} aria-hidden="true" />
         </button>
@@ -133,7 +135,7 @@ export function PhoneFrame({ project }: { project: Project }) {
           {shots.map((shot, i) => (
             <button
               key={shot.src}
-              aria-label={`Show screenshot ${i + 1}`}
+              aria-label={v.show(i + 1)}
               aria-current={i === index ? "true" : undefined}
               onClick={() => go(i)}
             />
@@ -142,7 +144,7 @@ export function PhoneFrame({ project }: { project: Project }) {
         <button
           className="carousel-arrow"
           onClick={() => go(index + 1)}
-          aria-label="Next screenshot"
+          aria-label={v.next}
         >
           <ArrowRight size={18} aria-hidden="true" />
         </button>
@@ -150,7 +152,7 @@ export function PhoneFrame({ project }: { project: Project }) {
           <button
             className="carousel-arrow carousel-pause"
             onClick={() => setStopped((value) => !value)}
-            aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
+            aria-label={stopped ? v.play : v.pause}
           >
             {stopped ? (
               <Play size={16} aria-hidden="true" />
@@ -173,6 +175,7 @@ export function BrowserFrame({
   active: number;
   onSelect: (index: number) => void;
 }) {
+  const v = useI18n().t.ui.visuals;
   const tabs = project.entries;
   const shot = tabs[active].shots[0];
   const tabId = (i: number) => `${project.id}-tab-${i}`;
@@ -248,7 +251,7 @@ export function BrowserFrame({
             ) : (
               <div className="browser-empty">
                 <strong>{tabs[active].name}</strong>
-                <span>Screenshot coming soon.</span>
+                <span>{v.comingSoon}</span>
               </div>
             )}
           </motion.div>
@@ -260,6 +263,7 @@ export function BrowserFrame({
 
 // Real numbers only: the 2M+ views and the four platforms from the CV.
 function StatsVisual() {
+  const v = useI18n().t.ui.visuals;
   const reduce = useReducedMotion();
   const platforms = [
     { name: "YouTube", Icon: Youtube },
@@ -271,11 +275,11 @@ function StatsVisual() {
     <div className="stats-visual">
       <p className="stats-visual-label">
         <Eye size={16} aria-hidden="true" />
-        Views on AI-made content
+        {v.statsLabel}
       </p>
-      <p className="stats-visual-value" aria-label="Over 2 million">
+      <p className="stats-visual-value" aria-label={v.statsValue}>
         <CountUp value={2} />
-        <small aria-hidden="true">M+</small>
+        <small aria-hidden="true">{v.statsUnit}</small>
       </p>
       <ul className="stats-visual-platforms">
         {platforms.map(({ name, Icon }, i) => (
@@ -292,7 +296,7 @@ function StatsVisual() {
       </ul>
       <p className="stats-visual-foot">
         <Sparkles size={15} aria-hidden="true" />
-        AI video + audio · YouTube Ads · DistroKid
+        {v.statsFoot}
       </p>
     </div>
   );
@@ -301,13 +305,11 @@ function StatsVisual() {
 // Diagram of the campaign flow; no figures, because none are confirmed.
 function FunnelVisual() {
   const reduce = useReducedMotion();
-  const steps = [
-    { name: "Ad", note: "Facebook · Instagram · WhatsApp", Icon: Megaphone },
-    { name: "Message", note: "Buyer gets in touch", Icon: MessageCircle },
-    { name: "Order", note: "Cash on delivery", Icon: Package },
-  ];
+  const v = useI18n().t.ui.visuals;
+  const icons = [Megaphone, MessageCircle, Package];
+  const steps = v.funnelSteps.map((step, i) => ({ ...step, Icon: icons[i] }));
   return (
-    <ol className="funnel-visual" aria-label="Campaign flow: Ad, Message, Order">
+    <ol className="funnel-visual" aria-label={v.funnel}>
       {steps.map(({ name, note, Icon }, i) => (
         <motion.li
           key={name}
@@ -347,12 +349,13 @@ export function Visual({
 
 // Chips leave fast and enter last; the inner span floats 2–4px in CSS.
 export function Chips({ chips, still = false }: { chips: Chip[]; still?: boolean }) {
+  const v = useI18n().t.ui.visuals;
   const reduce = useReducedMotion();
   const animated = !still && !reduce;
   return (
     <motion.ul
       className={`chips${still ? " is-row" : ""}`}
-      aria-label="Highlights"
+      aria-label={v.highlights}
       initial={animated ? "hidden" : false}
       animate="shown"
       exit={animated ? "exit" : undefined}

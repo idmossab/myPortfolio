@@ -10,7 +10,7 @@ try {
   const { ProjectDialog } = await server.ssrLoadModule(
     "/src/app/components/ProjectDialog.tsx",
   );
-  const { projects } = await server.ssrLoadModule("/src/content/portfolio.ts");
+  const projects = (await server.ssrLoadModule("/src/content/i18n.ts")).dictionaries.en.projects;
   const render = (project) =>
     renderToStaticMarkup(
       createElement(ProjectDialog, { project, onClose: () => {} }),

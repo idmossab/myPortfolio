@@ -1,9 +1,32 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { createServer } from "vite";
 import {
   Browser,
   sleep,
 } from "./lib/cdp.mjs";
+
+// English strings that differ in German: none of them may remain on the German page.
+const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent" });
+const { dictionaries } = await vite.ssrLoadModule("/src/content/i18n.ts");
+await vite.close();
+const leaves = (value, path = "", out = {}) => {
+  if (typeof value === "string") out[path] = value;
+  else if (value && typeof value === "object")
+    for (const [key, child] of Object.entries(value)) leaves(child, `${path}.${key}`, out);
+  return out;
+};
+const enStrings = leaves(dictionaries.en);
+const deStrings = leaves(dictionaries.de);
+const deCorpus = Object.values(deStrings).join("\n");
+const englishOnly = [
+  ...new Set(
+    Object.entries(enStrings)
+      // Language names are shown in their own language on purpose (CV menu, language switch).
+      .filter(([path, text]) => text.length >= 4 && deStrings[path] !== text && !deCorpus.includes(text) && text !== "English")
+      .map(([, text]) => text),
+  ),
+];
 
 const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:4173/";
 const output = ".taste-skill/qa";
@@ -802,7 +825,7 @@ try {
   await bar.goto(url, { settleMs: 1200 });
   const marker = () =>
     bar.eval(() => {
-      const d = document.querySelector(".nav-disc").getBoundingClientRect();
+      const d = document.querySelector(".nav-segment").getBoundingClientRect();
       const header = document.querySelector(".site-header");
       return {
         x: d.left + d.width / 2,
@@ -827,7 +850,7 @@ try {
   let m = await marker();
   check(
     Math.abs(m.x - m.links[0]) < 3 && m.active === "Home" && !m.scrolled && m.glass === "0",
-    "Top of page: transparent navbar, marker under 01 Home",
+    "Top of page: transparent navbar, orange segment under Home",
   );
   const mid = await bar.eval(() => {
     const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY - 180;
@@ -836,13 +859,13 @@ try {
   await scrollInSteps(mid);
   m = await marker();
   check(
-    m.x > m.links[1] + 20 && m.x < m.links[2] - 20 && m.active === "Projects" && m.scrolled && m.glass === "1",
-    "Mid-scroll the marker glides between Projects and About; glass background",
+    Math.abs(m.x - m.links[1]) < 3 && m.active === "Projects" && m.scrolled && m.glass === "1",
+    "In Projects the segment slides under Projects; glass background",
   );
   const aboutTop = await bar.eval(() => document.getElementById("about").getBoundingClientRect().top + scrollY - 170);
   await scrollInSteps(aboutTop);
   m = await marker();
-  check(Math.abs(m.x - m.links[2]) < 3 && m.active === "About", "At the About section the marker sits under 03 About");
+  check(Math.abs(m.x - m.links[2]) < 3 && m.active === "About", "At the About section the segment sits under About");
   for (let y = aboutTop; y > aboutTop - 1500; y -= 300) {
     await bar.eval((y) => scrollTo({ top: y, behavior: "instant" }), y);
     await sleep(40);
@@ -853,30 +876,10 @@ try {
   }
   await sleep(400);
   check((await marker()).headerTop >= -10, "The navbar never hides while scrolling down or up");
-  const contactCenter = await bar.eval(() => {
-    const r = document.querySelector('nav a[href="#contact"]').getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  });
-  const beforeHover = (await marker()).x;
-  await bar.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...contactCenter });
-  await sleep(900);
-  m = await marker();
-  check(
-    Math.abs(m.x - m.links[3]) < 3 && m.active !== "Contact" &&
-      (await bar.eval(() => {
-        const d = document.querySelector(".nav-line path").getAttribute("d");
-        return / C/.test(d) && document.querySelector(".nav-track").getAttribute("aria-hidden") === "true";
-      })),
-    "Hovering Contact pulls the black hole under it (active link unchanged); the line bends around it",
-  );
-  await bar.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 700, y: 600 });
-  await sleep(900);
-  m = await marker();
-  check(Math.abs(m.x - beforeHover) < 3, "Leaving the links returns the black hole to its scroll position");
   await click(bar, 'nav a[href="#contact"]');
   await sleep(1800);
   m = await marker();
-  check(Math.abs(m.x - m.links[3]) < 3 && m.active === "Contact", "Clicking Contact scrolls there and the black hole follows");
+  check(Math.abs(m.x - m.links[3]) < 3 && m.active === "Contact", "Clicking Contact scrolls there and the segment follows");
   await bar.setViewport({ width: 375, height: 812, mobile: true });
   await bar.eval(() => scrollTo({ top: 0, behavior: "instant" }));
   await sleep(500);
@@ -894,13 +897,125 @@ try {
         getComputedStyle(document.querySelector("nav")).visibility === "visible" &&
         links.every((a) => a.getBoundingClientRect().width > innerWidth - 60) &&
         getComputedStyle(current, "::before").content === '""' &&
-        getComputedStyle(current, "::before").borderRadius === "50%" &&
         getComputedStyle(links[0]).fontSize === "18px" &&
+        getComputedStyle(document.querySelector(".nav-lang-mobile")).display === "flex" &&
         getComputedStyle(document.querySelector(".menu-icon svg:last-child")).opacity === "1"
       );
     }),
-    "Phone menu opens full width, stacked (18px), with a black hole dot on the active link",
+    "Phone menu opens full width, stacked (18px), active marker, language switch at the bottom",
   );
+  const lang = await browser.newPage({ width: 1440, height: 900 });
+  await lang.goto(url, { settleMs: 1000 });
+  check(
+    await lang.eval(() => document.documentElement.lang === "en" && document.title.includes("Digital Product Builder")),
+    "English is the default for an English browser",
+  );
+  await click(lang, '.header-actions .lang-toggle button[lang="de"]');
+  await sleep(600);
+  check(
+    await lang.eval(
+      () =>
+        document.documentElement.lang === "de" &&
+        document.querySelector('meta[name="description"]').content.startsWith("Mossab Idbenkellal ist") &&
+        document.querySelector('.header-actions [aria-pressed="true"]').textContent === "DE" &&
+        document.getElementById("hero-title").textContent === "Gute Fragen.Bessere Produkte." &&
+        localStorage.getItem("portfolio-lang") === "de",
+    ),
+    "Switching to DE updates <html lang>, meta description and headline without a reload, and is remembered",
+  );
+  // Collect every visible text and label in German, including tabs, panels and menus.
+  const corpus = [];
+  const collect = async () =>
+    corpus.push(
+      await lang.eval(() =>
+        [
+          document.body.innerText,
+          ...[...document.querySelectorAll("[aria-label], [alt], [placeholder], [title]")].flatMap((e) =>
+            ["aria-label", "alt", "placeholder", "title"].map((a) => e.getAttribute(a) || ""),
+          ),
+          document.title,
+          document.querySelector('meta[name="description"]').content,
+        ].join("\n"),
+      ),
+    );
+  await collect();
+  for (let i = 0; i < 4; i++) {
+    await lang.eval((i) => document.querySelectorAll(".switcher-tab")[i].click(), i);
+    await sleep(1600);
+    await collect();
+  }
+  await lang.eval(() => document.querySelector(".switcher-tab").click());
+  await sleep(1600);
+  await lang.eval(() => document.querySelector(".switcher-copy .case-details").click());
+  await sleep(500);
+  await collect();
+  await escape(lang);
+  await sleep(400);
+  await lang.eval(() => document.querySelectorAll(".switcher-tab")[1].click());
+  await sleep(1600);
+  for (let i = 0; i < 3; i++) {
+    await lang.eval((i) => document.querySelectorAll(".browser-tabs [role=tab]")[i].click(), i);
+    await sleep(500);
+    await collect();
+  }
+  await lang.eval(() => document.querySelector(".switcher-copy .case-details").click());
+  await sleep(500);
+  await collect();
+  await escape(lang);
+  await sleep(400);
+  await lang.eval(() => document.getElementById("about").scrollIntoView({ behavior: "instant" }));
+  await sleep(500);
+  for (let i = 0; i < 5; i++) {
+    await lang.eval((i) => document.querySelectorAll(".path-stops [role=tab]")[i].click(), i);
+    await sleep(250);
+    await collect();
+  }
+  await lang.eval(() => document.querySelector(".cv-menu-button").click());
+  await sleep(200);
+  check(
+    await lang.eval(
+      () =>
+        [...document.querySelectorAll("#cv-menu-list [role=menuitem]")].map((a) => a.textContent).join() ===
+        "DeutschPDF,EnglishPDF",
+    ),
+    "German CV menu lists Deutsch first",
+  );
+  await collect();
+  await escape(lang);
+  await lang.eval(() => document.querySelector(".about-journey-button").click());
+  await sleep(500);
+  for (let i = 0; i < 3; i++) {
+    await lang.eval((i) => document.querySelectorAll(".journey-tabs [role=tab]")[i].click(), i);
+    await sleep(300);
+    await lang.eval(() => document.querySelectorAll(".journey-row[aria-expanded=false]").forEach((b) => b.click()));
+    await sleep(300);
+    await collect();
+  }
+  await escape(lang);
+  await sleep(400);
+  await lang.eval(() => document.querySelector("#contact form").requestSubmit());
+  await sleep(300);
+  await collect();
+  await lang.setViewport({ width: 375, height: 812, mobile: true });
+  await lang.eval(() => scrollTo({ top: 0, behavior: "instant" }));
+  await sleep(400);
+  await lang.eval(() => document.querySelector(".menu-toggle").click());
+  await sleep(500);
+  await collect();
+  const german = corpus.join("\n");
+  const leftovers = englishOnly.filter((text) => german.includes(text));
+  check(
+    leftovers.length === 0 && englishOnly.length > 150,
+    `German page shows no English UI text (${englishOnly.length} English strings checked; left: ${leftovers.slice(0, 5).join(" | ")})`,
+  );
+  await lang.goto(url, { settleMs: 800 });
+  check(
+    await lang.eval(() => document.documentElement.lang === "de"),
+    "The language choice survives a reload (localStorage)",
+  );
+  await lang.goto(`${url}?lang=en`, { settleMs: 800 });
+  check(await lang.eval(() => document.documentElement.lang === "en"), "?lang=en in the URL overrides the saved choice");
+  await lang.eval(() => localStorage.removeItem("portfolio-lang"));
   const calm = await browser.newPage({
     width: 390,
     height: 844,
@@ -980,15 +1095,11 @@ try {
   await sleep(300);
   check(
     await calmDesktop.eval(() => {
-      const d = document.querySelector(".nav-disc").getBoundingClientRect();
+      const d = document.querySelector(".nav-segment").getBoundingClientRect();
       const a = document.querySelector("nav [aria-current]").getBoundingClientRect();
-      return (
-        Math.abs(d.left + d.width / 2 - (a.left + a.width / 2)) < 2 &&
-        getComputedStyle(document.querySelector(".nav-trail")).opacity === "0" &&
-        getComputedStyle(document.querySelector(".nav-ring")).animationName === "none"
-      );
+      return Math.abs(d.left + d.width / 2 - (a.left + a.width / 2)) < 2;
     }),
-    "Reduced motion: the black hole sits on the active link; no trail, no rotation",
+    "Reduced motion: the segment sits on the active link",
   );
 
   await calm.screenshot({ path: `${output}/390-reduced-motion.jpg` });
@@ -1029,11 +1140,13 @@ try {
     "Keyboard Enter opens mobile navigation",
   );
   await press(keyboard, "Tab", "Tab", 9, 8);
+  const lastInMenu = await keyboard.eval(() => document.activeElement.getAttribute("lang"));
+  await press(keyboard, "Tab", "Tab", 9, 8);
+  await press(keyboard, "Tab", "Tab", 9, 8);
   check(
-    await keyboard.eval(
-      () => document.activeElement.getAttribute("href") === "#contact",
-    ),
-    "Expanded navigation links are reachable by keyboard",
+    lastInMenu === "de" &&
+      (await keyboard.eval(() => document.activeElement.getAttribute("href") === "#contact")),
+    "Expanded navigation links and the language switch are reachable by keyboard",
   );
   await escape(keyboard);
   check(
@@ -1046,7 +1159,7 @@ try {
     "Keyboard Escape returns to the menu control",
   );
   await press(keyboard, "Enter", "Enter", 13);
-  await press(keyboard, "Tab", "Tab", 9, 8);
+  for (let i = 0; i < 3; i++) await press(keyboard, "Tab", "Tab", 9, 8); // DE, EN, then Contact
   await press(keyboard, "Enter", "Enter", 13);
   await sleep(1000);
   check(

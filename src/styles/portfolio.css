@@ -291,7 +291,7 @@ a:focus-visible {
 }
 .label-people svg {
   top: 2px;
-  left: 65px;
+  left: calc(100% + 12px); /* follows the label's length in either language */
 }
 .label-purpose {
   top: 32%;
@@ -783,7 +783,7 @@ a:focus-visible {
     width: 70px;
   }
   .label-people svg {
-    left: 48px;
+    left: calc(100% + 8px);
   }
   .label-purpose svg {
     right: 55px;
@@ -2727,80 +2727,83 @@ a:focus-visible {
   outline-offset: 2px;
   border-radius: 4px;
 }
-/* The line bends around a small black hole that marks the active link. */
+/* A straight thin line under the links; a short orange segment slides to the active link. */
 .nav-track {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -16px; /* puts the line 8px under the link labels */
-  height: 24px;
+  bottom: 0;
+  height: 1px;
+  background: rgba(244, 241, 235, 0.25);
   pointer-events: none;
 }
-.nav-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.nav-line path {
-  fill: none;
-  stroke: rgba(244, 241, 235, 0.25);
-  stroke-width: 1;
-}
-.nav-hole {
+.nav-segment {
   position: absolute;
   left: 0;
-  top: 4px;
-}
-.nav-hole > span {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.nav-halo {
-  width: 46px;
-  height: 46px;
-  background: radial-gradient(circle, rgba(255, 91, 53, 0.42) 0%, rgba(255, 91, 53, 0.12) 45%, transparent 70%);
-  animation: hole-pulse 3.2s ease-in-out infinite;
-}
-.nav-ring {
-  width: 22px;
-  height: 22px;
-  /* Accretion disk: an uneven bright ring, so its slow rotation is visible. */
-  background: conic-gradient(from 0deg, #ffb48f, var(--accent) 30%, #7a2410 55%, var(--accent) 80%, #ffb48f);
-  -webkit-mask: radial-gradient(circle, transparent 8.5px, #000 9px, #000 10.5px, transparent 11px);
-  mask: radial-gradient(circle, transparent 8.5px, #000 9px, #000 10.5px, transparent 11px);
-  box-shadow: 0 0 10px rgba(255, 91, 53, 0.55);
-  animation: hole-spin 7s linear infinite;
-}
-.nav-disc {
-  width: 16px;
-  height: 16px;
-  background: #000;
-}
-.nav-hole > .nav-trail {
-  left: 0;
-  top: -1px;
-  width: 44px;
+  top: -0.5px;
+  width: 100px;
   height: 2px;
   border-radius: 1px;
-  background: linear-gradient(to right, var(--accent), transparent);
-  transform-origin: left center;
-  transform: scaleX(0);
-  opacity: 0;
-  transition: opacity 0.25s ease-out;
+  background: var(--accent);
+  transform-origin: center;
 }
-@keyframes hole-spin {
-  to {
-    transform: translate(-50%, -50%) rotate(1turn);
-  }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
-@keyframes hole-pulse {
-  50% {
-    opacity: 0.65;
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.lang-option {
+  display: flex;
+  align-items: center;
+}
+.lang-divider {
+  padding-inline: 2px;
+  color: rgba(244, 241, 235, 0.35);
+}
+.lang-toggle button {
+  position: relative;
+  min-width: 36px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: rgba(244, 241, 235, 0.6);
+  transition: color 0.2s ease-out;
+}
+.lang-toggle button:hover,
+.lang-toggle button[aria-pressed="true"] {
+  color: var(--foreground);
+}
+.lang-toggle button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+.lang-underline {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.nav-lang-mobile {
+  display: none;
+}
+/* Language switch: the page text fades back in briefly. */
+.lang-switching main,
+.lang-switching .site-header {
+  animation: lang-fade 0.15s ease-out;
+}
+@keyframes lang-fade {
+  from {
+    opacity: 0.25;
   }
 }
 .header-contact {
@@ -2875,7 +2878,7 @@ a:focus-visible {
     width: 40px;
     height: 40px;
   }
-  .header-contact {
+  .header-actions {
     display: none;
   }
   .menu-toggle {
@@ -2923,21 +2926,33 @@ a:focus-visible {
     transform: none;
     transition-delay: calc(var(--i) * 40ms + 60ms);
   }
-  /* Active link: a small black hole dot (black disc, orange ring). */
+  /* Active link: a short orange bar on its left. */
   .navigation a[aria-current]::before {
     content: "";
     position: absolute;
-    left: 3px;
+    left: 0;
     top: 50%;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #000;
-    box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px rgba(255, 91, 53, 0.6);
+    width: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent);
     transform: translateY(-50%);
   }
   .nav-track {
     display: none;
+  }
+  .nav-lang-mobile {
+    display: flex;
+    padding-top: 14px;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+  .navigation.is-open .nav-lang-mobile {
+    opacity: 1;
+    transition-delay: 0.22s;
+  }
+  .nav-lang-mobile .lang-toggle {
+    font-size: 16px;
   }
 }
 @media (max-width: 380px) {
@@ -2946,5 +2961,25 @@ a:focus-visible {
   }
   .navigation {
     padding-inline: 16px;
+  }
+}
+/* Not enough room for links, language switch and the label: keep the label for screen readers only. */
+@media (max-width: 1180px) {
+  .header-contact > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Very narrow screens: the three journey tabs fit without their icons (German labels are long). */
+@media (max-width: 420px) {
+  .journey-tabs button {
+    padding-inline: 10px;
+  }
+  .journey-tabs button svg {
+    display: none;
   }
 }

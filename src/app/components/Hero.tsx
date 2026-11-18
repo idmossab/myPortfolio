@@ -8,7 +8,8 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { home, profile } from "../../content/portfolio";
+import { profile } from "../../content/portfolio";
+import { useI18n } from "../i18n";
 import { RibbonSculpture } from "./RibbonSculpture";
 import { HeadlineField } from "./HeadlineField";
 
@@ -116,6 +117,9 @@ function SignalName() {
 }
 
 export function Hero() {
+  const { lang, t } = useI18n();
+  const { home } = t;
+  const [first, second] = t.ui.hero.headline;
   return (
     <>
       <section id="home" className="hero" aria-labelledby="hero-title">
@@ -124,18 +128,20 @@ export function Hero() {
             <SignalName />
             <p className="hero-overline">
               <span aria-hidden="true" />
-              {profile.headline}
+              {t.profile.headline}
             </p>
-            <HeadlineField>
+            {/* Remount on language change so the effect re-measures the new letters. */}
+            <HeadlineField key={lang}>
               <h1 id="hero-title">
                 {/* The period stays in the text; only its glyph is hidden under the particle. */}
                 <span className="hero-line">
-                  Good questions<span className="particle-source">.</span>
+                  {first.slice(0, -1)}
+                  <span className="particle-source">.</span>
                 </span>
                 <span className="hero-line accent-text">
                   {/* Inline spans keep one selectable text; the active letter fades into its network. */}
-                  {[..."Better products."].map((char, i) => (
-                    <span key={i} data-index={15 + i}>
+                  {[...second].map((char, i) => (
+                    <span key={i} data-index={first.length + i}>
                       {char}
                     </span>
                   ))}
@@ -145,16 +151,16 @@ export function Hero() {
             <p className="hero-introduction">{home.introduction}</p>
             <div className="hero-actions">
               <a href="#projects" className="button button-light">
-                View my work
+                {t.ui.hero.viewWork}
                 <span className="button-arrow">
                   <ArrowRight size={21} aria-hidden="true" />
                 </span>
               </a>
               <a href="#about" className="button button-outline">
-                About me
+                {t.ui.hero.aboutMe}
               </a>
             </div>
-            <ol className="hero-process" aria-label="My working process">
+            <ol className="hero-process" aria-label={t.ui.hero.process}>
               {home.process.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -171,7 +177,7 @@ export function Hero() {
           </svg>
         </div>
       </section>
-      <section className="stats-row" aria-label="In numbers">
+      <section className="stats-row" aria-label={t.ui.hero.stats}>
         <dl className="page-width">
           {home.stats.map((stat) => (
             <div key={stat.label}>
@@ -186,7 +192,7 @@ export function Hero() {
       </section>
       <section
         className="process-strip"
-        aria-label="How I work"
+        aria-label={t.ui.hero.steps}
       >
         <ol className="page-width">
           {home.steps.map((step, index) => (

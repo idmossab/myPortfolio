@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { useI18n } from "../i18n";
 
 export function RibbonSculpture() {
   const reduced = useReducedMotion();
+  const { ribbon } = useI18n().t.ui;
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const [tabVisible, setTabVisible] = useState(!document.hidden);
@@ -51,13 +53,13 @@ export function RibbonSculpture() {
             src="/media/ribbon-sculpture.png"
             width="1404"
             height="1120"
-            alt="Broad orange and ivory ribbons interwoven around a central opening, representing people, purpose, and product coming together"
+            alt={ribbon.alt}
             fetchPriority="high"
           />
         </div>
       </div>
       <div className="ribbon-label label-people">
-        People
+        {ribbon.labels[0]}
         <svg viewBox="0 0 120 80" aria-hidden="true">
           <path d="M5 8h30q20 0 30 22l20 40" />
           <circle cx="5" cy="8" r="2.5" />
@@ -65,7 +67,7 @@ export function RibbonSculpture() {
         </svg>
       </div>
       <div className="ribbon-label label-purpose">
-        Purpose
+        {ribbon.labels[1]}
         <svg viewBox="0 0 120 80" aria-hidden="true">
           <path d="M112 8H90q-20 0-32 22L20 70" />
           <circle cx="112" cy="8" r="2.5" />
@@ -73,7 +75,7 @@ export function RibbonSculpture() {
         </svg>
       </div>
       <div className="ribbon-label label-product">
-        Product
+        {ribbon.labels[2]}
         <svg viewBox="0 0 120 80" aria-hidden="true">
           <path d="M112 70H90q-20 0-32-22L20 8" />
           <circle cx="112" cy="70" r="2.5" />
@@ -86,10 +88,10 @@ export function RibbonSculpture() {
         aria-pressed={paused || !!reduced}
         aria-label={
           reduced
-            ? "Motion disabled by reduced-motion preference"
+            ? ribbon.reduced
             : paused
-              ? "Resume sculpture animation"
-              : "Pause sculpture animation"
+              ? ribbon.resume
+              : ribbon.pause
         }
         disabled={!!reduced}
       >

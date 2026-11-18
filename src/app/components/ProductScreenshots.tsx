@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Media } from "../../content/portfolio";
+import { useI18n } from "../i18n";
 
 
 // Real listing screenshots; each one enlarges in a nested native dialog.
 export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]; portrait?: boolean }) {
   const images = shots;
+  const v = useI18n().t.ui.visuals;
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
@@ -20,7 +22,7 @@ export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]
         {images.map((image, index) => (
           <figure key={image.src}>
             <button
-              aria-label={`Enlarge screenshot: ${image.alt}`}
+              aria-label={v.enlarge(image.alt)}
               onClick={(event) => {
                 lastTrigger.current = event.currentTarget;
                 setSelected(index);
@@ -39,12 +41,12 @@ export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]
         ))}
       </div>
       <p className="screenshot-source">
-        Actual screenshots from the store listings. Select to enlarge.
+        {v.gallery}
       </p>
       <dialog
         ref={dialog}
         className="image-dialog"
-        aria-label="Enlarged product screenshot"
+        aria-label={v.enlarged}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault();
@@ -69,7 +71,7 @@ export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]
         <div className="dialog-toolbar">
           <p>{selected !== null ? images[selected].alt : ""}</p>
           <button onClick={close} autoFocus>
-            Close ×
+            {v.closeImage}
           </button>
         </div>
         {selected !== null && (
