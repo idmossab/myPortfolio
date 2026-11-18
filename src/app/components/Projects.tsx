@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { projects, type Project } from "../../content/portfolio";
 
 export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
-  const [filter, setFilter] = useState<"all" | "products" | "content">("all");
+  const [filter, setFilter] = useState<"all" | "products" | "marketing">("all");
   const shown = projects.filter(
     (project) => filter === "all" || project.group === filter,
   );
@@ -27,10 +27,10 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
         </h2>
         <p>
           Independent products, practical
-          <br className="desktop-break" /> tools, and content experiments.
+          <br className="desktop-break" /> tools, and marketing work.
         </p>
         <div className="project-filters" role="group" aria-label="Filter work">
-          {(["all", "products", "content"] as const).map((item) => (
+          {(["all", "products", "marketing"] as const).map((item) => (
             <button
               key={item}
               onClick={() => setFilter(item)}
@@ -126,13 +126,13 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
         {additional.length > 0 && (
           <div className="additional-work">
             <div className="additional-label">
-              <span>{filter === "content" ? "Content" : "03"}</span>
+              <span>{filter === "marketing" ? "Marketing" : "03"}</span>
               <span>Additional work</span>
             </div>
             <div className="additional-grid">
               {additional.map((project) => (
                 <button
-                  className={`additional-project ${project.group === "content" ? "content-project" : ""}`}
+                  className={`additional-project ${project.group === "marketing" ? "marketing-project" : ""}`}
                   onClick={() => onOpen(project)}
                   key={project.id}
                 >

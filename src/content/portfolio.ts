@@ -2,18 +2,20 @@ export const profile = {
   name: "Mossab Idbenkellal",
   fullName: "Mossab Idbenkellal",
   role: "Digital Product Builder",
+  headline: "Digital Product Builder | Email Marketing & Automation",
   location: "Oujda, Morocco",
   email: "idmossab@gmail.com",
   github: "https://github.com/idmossab",
   linkedin: "https://www.linkedin.com/in/mossab-idbenkellal/",
-  // Set to null to show the unavailable state when no PDF is provided.
-  cv: "/media/cvEnglish.pdf" as string | null,
+  cv: [
+    { label: "CV (English)", href: "/media/cvEnglish.pdf", lang: "en" },
+    { label: "CV (Deutsch)", href: "/media/cvDeutsch.pdf", lang: "de" },
+  ],
 };
 
 export const home = {
-  label: "Product thinking. Practical making.",
   introduction:
-    "I’m Mossab. I connect technology, user experience, and marketing to build useful digital products.",
+    "I’m Mossab. I connect technology and marketing and build digital products from idea to launch.",
   process: ["Understand", "Prioritize", "Build", "Improve"],
   steps: [
     {
@@ -38,150 +40,115 @@ export type Project = {
   id: string;
   title: string;
   category: string;
-  group: "products" | "content";
+  group: "products" | "marketing";
   description: string;
   featured?: boolean;
   media?: { src: string; alt: string; width: number; height: number };
   status: string;
   overview: string;
   contribution: string;
-  limitation?: string;
   links: { label: string; href: string }[];
 };
 
-// Facts and links, not invented outcomes. Add current screenshots through media.
+// Facts and links only, never invented outcomes. Add real screenshots through media.
 export const projects: Project[] = [
   {
-    id: "inspector",
-    title: "Smart Error Inspector",
-    category: "Chrome extension",
+    id: "wortsuche",
+    title: "Wortsuche",
+    category: "Android app · Flutter",
     group: "products",
-    description: "Inspect browser errors with more context.",
     featured: true,
+    description: "Learning German vocabulary through word search.",
+    status: "Released on Google Play",
+    // TODO: real phone screenshots (add `media`, files in public/media/).
+    overview:
+      "An Android app built with Flutter for learning German vocabulary through word search. Its public privacy information describes offline vocabulary and locally stored progress.",
+    contribution:
+      "Concept, development, and release on Google Play. GEO optimization is ongoing.",
+    links: [
+      // TODO: Google Play link, e.g. { label: "Google Play", href: "https://play.google.com/store/apps/details?id=..." }
+      {
+        label: "Privacy information",
+        href: "https://github.com/idmossab/wortsuche-privacy",
+      },
+    ],
+  },
+  {
+    id: "extensions",
+    title: "Chrome extensions",
+    category: "Browser tools",
+    group: "products",
+    featured: true,
+    description:
+      "Smart Error Inspector, Auto Radio Button, and Prayer Timer.",
     media: {
       src: "/media/inspector-console.png",
       alt: "Smart Error Inspector showing a runtime exception on a local test page",
       width: 1280,
       height: 800,
     },
-    status: "Published extension",
+    status: "Published on the Chrome Web Store",
     overview:
-      "A practical browser tool for inspecting console messages, runtime exceptions, and observable network failures. The public description also documents repeated-error grouping, occurrence counts, and copying.",
+      "Smart Error Inspector makes console messages, runtime exceptions, and network failures easier to inspect, group, and copy. Auto Radio Button detects and selects YES/NO radio options to speed up repetitive form work. Prayer Timer shows prayer times with location detection, manual city selection, and notifications.",
     contribution:
-      "Independent product development with AI-assisted implementation, interface decisions, testing, and iteration. My focus is making noisy browser information easier to inspect and share.",
-    limitation:
-      "The published screenshots show local development URLs. Browser restrictions limit which network failures the extension can observe.",
+      "Independent product work on all three: concept, AI-assisted development, testing, store release, and iteration.",
     links: [
       {
-        label: "Chrome Web Store",
+        label: "Smart Error Inspector",
         href: "https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod",
       },
       {
-        label: "GitHub",
-        href: "https://github.com/idmossab/Smart-Error-Inspector",
-      },
-    ],
-  },
-  {
-    id: "wortsuche",
-    title: "Wortsuche",
-    category: "Flutter app",
-    group: "products",
-    featured: true,
-    description: "German vocabulary practice through word search.",
-    status: "Flutter app project",
-    overview:
-      "An Android Flutter project exploring German vocabulary through word search. Its public privacy information describes offline vocabulary and locally stored progress.",
-    contribution:
-      "Product exploration, interface and learning-flow decisions, and AI-assisted development. The intended connection is between finding a German word and understanding its meaning.",
-    limitation:
-      "The cover is project artwork. Current app screenshots and a public release link are not available in this portfolio.",
-    links: [
-      {
-        label: "Public project information",
-        href: "https://github.com/idmossab/wortsuche-privacy",
-      },
-    ],
-  },
-  {
-    id: "prayer",
-    title: "Prayer Timer",
-    category: "Chrome extension",
-    group: "products",
-    description: "Prayer times, city selection, and notifications.",
-    status: "Independent extension project",
-    overview:
-      "An extension project involving prayer times, automatic location detection, manual city selection, and notifications.",
-    contribution:
-      "Independent product thinking and AI-assisted development around an everyday information need.",
-    limitation:
-      "This overview describes the project’s scope. A current release is not linked.",
-    links: [
-      {
-        label: "Public project information",
-        href: "https://github.com/idmossab/prayer-timer-privacy",
-      },
-    ],
-  },
-  {
-    id: "radio",
-    title: "Auto Radio Button",
-    category: "Chrome extension",
-    group: "products",
-    description: "Less repetitive YES/NO form selection.",
-    status: "Published extension",
-    media: {
-      src: "/media/auto-radio.png",
-      alt: "Auto Radio Button store screenshot with YES and NO controls beside a sample form",
-      width: 640,
-      height: 400,
-    },
-    overview:
-      "A browser utility for detecting and selecting YES/NO radio options on the current page, designed around repetitive form work.",
-    contribution:
-      "A focused independent tool with AI-assisted implementation and iteration around a repetitive browser task.",
-    limitation:
-      "Selection depends on the page structure and detectable labels. The published listing screenshot uses the interface name AutoConfirm.",
-    links: [
-      {
-        label: "Chrome Web Store",
+        label: "Auto Radio Button",
         href: "https://chromewebstore.google.com/detail/auto-radio-button/mgcpdmfbjnfhaglmghdehpdlndcihkjo",
       },
+      // TODO: Prayer Timer Chrome Web Store link; replace the privacy link below.
+      {
+        label: "Prayer Timer (privacy information)",
+        href: "https://github.com/idmossab/prayer-timer-privacy",
+      },
       {
         label: "GitHub",
-        href: "https://github.com/idmossab/Auto-Radio-Button",
+        href: "https://github.com/idmossab",
       },
     ],
-  },
-  {
-    id: "language",
-    title: "Language practice platform",
-    category: "NestJS / React",
-    group: "products",
-    description: "An independent language-learning platform.",
-    status: "In development",
-    overview:
-      "An independent NestJS and React project exploring language learning and exam preparation.",
-    contribution:
-      "Product exploration, user-journey decisions, and AI-assisted development across the frontend and backend.",
-    limitation:
-      "An independent project in development, with no Goethe-Institut affiliation.",
-    links: [],
   },
   {
     id: "content",
-    title: "Content experiments",
-    category: "Video / music / social",
-    group: "content",
-    description: "AI-assisted video, music, and social content.",
-    status: "Independent creative work",
+    title: "Content production with AI",
+    category: "Video · audio · social",
+    group: "marketing",
+    description:
+      "AI-made videos and audio for YouTube, TikTok, Instagram, and Facebook.",
+    status: "Over 2 million views",
     overview:
-      "My content work includes ideas, scripts, visuals, editing, titles, thumbnails, and publishing. I also examine performance to decide what to explore next.",
+      "Videos and audio produced with AI tools and published on YouTube, TikTok, Instagram, and Facebook, with over 2 million views.",
     contribution:
-      "Connecting the creative work with questions about topics, formats, click-through, audience attention, and traffic sources.",
+      "Production and publishing, YouTube Ads, and music distribution via DistroKid.",
+    // TODO: channel links (YouTube, TikTok, Instagram, Facebook).
+    links: [],
+  },
+  {
+    id: "ecommerce",
+    title: "E-commerce campaigns",
+    category: "Paid social · COD",
+    group: "marketing",
+    description:
+      "Cash-on-delivery campaigns with Facebook, Instagram, and WhatsApp ads.",
+    // TODO: start year, e.g. "Since 20XX".
+    status: "Independent work",
+    overview:
+      "Cash-on-delivery (COD) e-commerce campaigns run with ads on Facebook, Instagram, and WhatsApp.",
+    contribution: "Planning and running the ad campaigns across the three channels.",
     links: [],
   },
 ];
+
+export type BackgroundEntry = {
+  title: string;
+  detail: string;
+  period: string;
+  note?: string;
+};
 
 export const about = {
   label: "About me",
@@ -197,39 +164,58 @@ export const about = {
     "I turn practical problems into useful digital experiences, combining technology, user experience, and marketing. My work spans apps, websites, browser extensions, and content creation, alongside automation that simplifies repetitive tasks.",
   approach:
     "I use AI-assisted development, with a focus on the decisions, testing, and improvements behind each product.",
-  cvUnavailable: "CV not available yet.",
   experience: [
     {
-      title: "Content Creation & Analytics",
-      detail: "YouTube · TikTok · Facebook",
-      note: "Independent work",
+      title: "Content & product work",
+      detail: "Independent",
+      period: "2026 – present",
     },
     {
-      title: "Email marketing",
+      title: "Email Marketing",
       detail: "WEB MEDIA NETWORK · Tangier",
+      period: "May 2022 – May 2024",
+      note: "Deliverability, inbox placement, server and domain warm-up, sender reputation, campaign assets on AWS/Azure.",
     },
     {
-      title: "IT development trainer",
-      detail: "IRIC · Oujda",
+      title: "Web development intern",
+      detail: "NANO ERA SYSTEMS · Oujda",
+      period: "Jul 2021 – Nov 2021",
+      note: "WordPress, PHP/Laravel, Bootstrap.",
     },
-  ],
+  ] satisfies BackgroundEntry[],
   education: [
     {
-      title: "Computer engineering studies",
+      title: "Project-based software development",
+      detail: "Zone01 Oujda",
+      period: "2024 – present",
+    },
+    {
+      title: "Computer engineering",
       detail: "ENSA Tangier",
+      period: "2023 – 2024",
     },
     {
-      title: "Software development qualification",
+      title: "Software development technician",
       detail: "Oujda",
+      period: "2019 – 2021",
     },
     {
-      title: "Physics studies",
+      title: "Licence (Bachelor) in Physics",
       detail: "Université Mohammed Premier",
+      period: "2017 – 2021",
+      note: "Completed in parallel with the two technical trainings.",
     },
-  ],
+    {
+      title: "Vehicle diagnostics & embedded electronics technician",
+      detail: "Oujda",
+      period: "2017 – 2019",
+      note: "Including a 9-month workshop internship.",
+    },
+  ] satisfies BackgroundEntry[],
   languages: [
     { name: "Arabic", level: "Native" },
+    { name: "German", level: "B1 (Goethe: Speaking & Writing passed)" },
     { name: "English", level: "Intermediate" },
-    { name: "German", level: "B1" },
+    { name: "French", level: "Basic" },
   ],
 };

@@ -40,7 +40,7 @@ pnpm preview
   offscreen suspension, and document-visibility suspension.
 - `src/styles/portfolio.css`: shared tokens, responsive layouts, and motion.
   `DESIGN.md` explains the visual specification and deliberate skill exceptions.
-- Add a CV link only when the correct file is available. Contact delivery uses the configured
+- CV buttons come from `profile.cv` (English and German PDFs in `public/media/`). Contact delivery uses the configured
   public Formspree endpoint; see `docs/contact-delivery.md` for overrides and
   checks. The email action also uses `mailto:idmossab@gmail.com`.
 

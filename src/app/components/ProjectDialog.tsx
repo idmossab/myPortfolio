@@ -56,14 +56,8 @@ export function ProjectDialog({
             <p>{project.overview}</p>
             <h3>My contribution</h3>
             <p>{project.contribution}</p>
-            {project.limitation && (
-              <>
-                <h3>Scope and limitations</h3>
-                <p>{project.limitation}</p>
-              </>
-            )}
           </div>
-          {project.id === "inspector" ? (
+          {project.id === "extensions" ? (
             <ProductScreenshots />
           ) : (
             project.media && (
@@ -75,9 +69,6 @@ export function ProjectDialog({
                   height={project.media.height}
                   loading="lazy"
                 />
-                <figcaption>
-                  Actual screenshot from the product’s store listing.
-                </figcaption>
               </figure>
             )
           )}

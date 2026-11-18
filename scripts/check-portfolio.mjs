@@ -267,44 +267,44 @@ try {
     await page.eval(
       () =>
         document.querySelectorAll(".featured-project").length === 2 &&
-        document.querySelectorAll(".additional-project").length === 4,
+        document.querySelectorAll(".additional-project").length === 2,
     ),
-    "All filter contains both featured products and four additional entries",
+    "All filter contains both featured products and two additional entries",
   );
   await click(page, ".project-filters button:nth-child(2)");
   check(
     await page.eval(
       () =>
         document.querySelectorAll(".featured-project").length === 2 &&
-        document.querySelectorAll(".additional-project").length === 3 &&
-        !document.querySelector(".content-project"),
+        document.querySelectorAll(".additional-project").length === 0 &&
+        !document.querySelector(".marketing-project"),
     ),
-    "Products filter contains five products",
+    "Products filter contains the two products",
   );
   await click(page, ".project-filters button:nth-child(3)");
   check(
     await page.eval(
       () =>
         document.querySelectorAll(".featured-project").length === 0 &&
-        document.querySelectorAll(".additional-project").length === 1 &&
+        document.querySelectorAll(".additional-project").length === 2 &&
         document
-          .querySelector(".content-project")
-          .textContent.includes("Content experiments"),
+          .querySelector(".marketing-project")
+          .textContent.includes("Content production with AI"),
     ),
-    "Content filter shows the real content-work entry",
+    "Marketing filter shows the content and e-commerce entries",
   );
-  await click(page, ".content-project");
+  await click(page, ".marketing-project");
   check(
     await page.eval(
       () =>
         document.querySelector(".project-dialog").open &&
         document.querySelector("#project-dialog-title").textContent ===
-          "Content experiments" &&
+          "Content production with AI" &&
         document
           .querySelector(".project-detail-copy")
-          .textContent.includes("titles, thumbnails"),
+          .textContent.includes("DistroKid"),
     ),
-    "Content detail exposes honest current scope",
+    "Content detail shows the real scope",
   );
   await escape(page);
   check(
@@ -312,14 +312,16 @@ try {
     "Escape closes project details",
   );
   await click(page, ".project-filters button:first-child");
-  await page.eval(() => document.querySelector(".project-action").focus());
-  await click(page, ".project-action");
+  await page.eval(() =>
+    document.querySelector(".is-reversed .project-action").focus(),
+  );
+  await click(page, ".is-reversed .project-action");
   check(
     await page.eval(
       () =>
         document.querySelector(".project-dialog").open &&
         document.querySelector("#project-dialog-title").textContent ===
-          "Smart Error Inspector",
+          "Chrome extensions",
     ),
     "Featured action opens the correct project",
   );
@@ -336,11 +338,12 @@ try {
   await press(page, "Tab", "Tab", 9, 8);
   check(
     await page.eval(
+      // Native modal: Shift-Tab may leave to the browser (body), never to the inert page.
       () =>
-        document.activeElement.closest(".project-dialog") &&
-        document.activeElement.textContent.includes("GitHub"),
+        document.activeElement === document.body ||
+        !!document.activeElement.closest(".project-dialog"),
     ),
-    "Shift-Tab remains inside the project dialog",
+    "Shift-Tab never reaches the page behind the dialog",
   );
   await press(page, "Tab", "Tab", 9);
   check(
@@ -375,30 +378,24 @@ try {
     await page.eval(
       () =>
         !document.querySelector(".project-dialog").open &&
-        document.activeElement === document.querySelector(".project-action") &&
+        document.activeElement ===
+          document.querySelector(".is-reversed .project-action") &&
         document.body.style.overflow !== "hidden",
     ),
     "Project Escape restores trigger focus and page scrolling",
   );
-  await click(page, ".is-reversed .project-action");
+  await click(page, ".project-action");
   check(
     await page.eval(
       () =>
         document.querySelector("#project-dialog-title").textContent ===
           "Wortsuche" &&
-        !document.querySelector(".project-dialog img") &&
-        document
-          .querySelector(".project-detail-copy")
-          .textContent.includes("screenshot"),
+        !document.querySelector(".project-dialog img"),
     ),
     "Wortsuche does not invent app screenshot evidence",
   );
   await escape(page);
-  for (const title of [
-    "Prayer Timer",
-    "Auto Radio Button",
-    "Language practice platform",
-  ]) {
+  for (const title of ["E-commerce campaigns"]) {
     await page.eval(
       (title) =>
         [...document.querySelectorAll(".additional-project")]

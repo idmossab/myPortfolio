@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { home } from "../../content/portfolio";
+import { home, profile } from "../../content/portfolio";
 import { RibbonSculpture } from "./RibbonSculpture";
 
 export function Hero() {
@@ -10,7 +10,7 @@ export function Hero() {
           <div className="hero-copy">
             <p className="hero-overline">
               <span aria-hidden="true" />
-              {home.label}
+              {profile.headline}
             </p>
             <h1 id="hero-title">
               <span className="hero-line">Good questions.</span>

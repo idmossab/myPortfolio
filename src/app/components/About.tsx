@@ -5,7 +5,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import { about, profile } from "../../content/portfolio";
+import { about, profile, type BackgroundEntry } from "../../content/portfolio";
 
 export function SocialLinks({
   labels = false,
@@ -49,7 +49,7 @@ function BackgroundColumn({
   entries,
 }: {
   title: string;
-  entries: { title: string; detail: string; note?: string }[];
+  entries: BackgroundEntry[];
 }) {
   return (
     <div className="about-background-column">
@@ -57,6 +57,7 @@ function BackgroundColumn({
       <ul>
         {entries.map((entry) => (
           <li key={entry.title}>
+            <p className="about-entry-period">{entry.period}</p>
             <p className="about-entry-title">{entry.title}</p>
             <p className="about-entry-detail">{entry.detail}</p>
             {entry.note && (
@@ -75,29 +76,20 @@ function CvActions() {
   return (
     <div className="about-cv">
       <div className="about-cv-actions">
-        {profile.cv ? (
+        {profile.cv.map((cv, index) => (
           <a
-            className="about-cv-button about-cv-primary"
-            href={profile.cv}
+            key={cv.href}
+            className={`about-cv-button ${index === 0 ? "about-cv-primary" : ""}`}
+            href={cv.href}
+            hrefLang={cv.lang}
             target="_blank"
             rel="noopener noreferrer"
           >
             <FileText size={19} aria-hidden="true" />
-            View CV
+            {cv.label}
           </a>
-        ) : (
-          <button
-            className="about-cv-button about-cv-primary"
-            type="button"
-            disabled
-            aria-describedby="about-cv-status"
-          >
-            <FileText size={19} aria-hidden="true" />
-            View CV
-          </button>
-        )}
+        ))}
       </div>
-      {!profile.cv && <p id="about-cv-status">{about.cvUnavailable}</p>}
     </div>
   );
 }
