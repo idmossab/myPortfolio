@@ -1,11 +1,48 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
-  FileText,
+  ArrowRight,
+  Atom,
+  Box,
+  Briefcase,
+  ChevronDown,
+  Code2,
+  Download,
   Github,
+  GraduationCap,
+  Languages,
   Linkedin,
   Mail,
   MapPin,
+  Megaphone,
+  Wrench,
+  X,
 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { about, profile, type BackgroundEntry } from "../../content/portfolio";
+
+const pathIcons = { atom: Atom, wrench: Wrench, code: Code2, megaphone: Megaphone, box: Box };
+const ease = [0.22, 1, 0.36, 1] as const;
+const fadeUp = {
+  hidden: { opacity: 0, y: 14 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
+};
+
+// Arrow keys move between sibling tabs (roving tabindex).
+function tabKeys(event: KeyboardEvent<HTMLElement>, count: number, current: number, select: (i: number) => void) {
+  const keys: Record<string, number> = {
+    ArrowRight: current + 1,
+    ArrowDown: current + 1,
+    ArrowLeft: current - 1,
+    ArrowUp: current - 1,
+    Home: 0,
+    End: count - 1,
+  };
+  if (!(event.key in keys)) return;
+  event.preventDefault();
+  const next = (keys[event.key] + count) % count;
+  select(next);
+  (event.currentTarget.querySelectorAll<HTMLElement>("[role=tab]")[next])?.focus();
+}
 
 export function SocialLinks({
   labels = false,
@@ -44,63 +81,269 @@ export function SocialLinks({
     </div>
   );
 }
-function BackgroundColumn({
-  title,
-  entries,
-}: {
-  title: string;
-  entries: BackgroundEntry[];
-}) {
+function CvMenu() {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    menu.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    const outside = (event: MouseEvent) => {
+      if (!menu.current?.contains(event.target as Node) && event.target !== button.current) setOpen(false);
+    };
+    document.addEventListener("mousedown", outside);
+    return () => document.removeEventListener("mousedown", outside);
+  }, [open]);
+  const onMenuKey = (event: KeyboardEvent<HTMLUListElement>) => {
+    const items = [...(menu.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      button.current?.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      items[(at + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
+    } else if (event.key === "Tab") setOpen(false);
+  };
   return (
-    <div className="about-background-column">
-      <h3>{title}</h3>
-      <ul>
-        {entries.map((entry) => (
-          <li key={entry.title}>
-            <p className="about-entry-period">{entry.period}</p>
-            <p className="about-entry-title">{entry.title}</p>
-            <p className="about-entry-detail">{entry.detail}</p>
-            {entry.note && (
-              <p className="about-entry-detail">
-                <em style={{ fontSynthesis: "style" }}>{entry.note}</em>
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
+    <div className="cv-menu">
+      <button
+        ref={button}
+        className="cv-menu-button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls="cv-menu-list"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Download size={17} aria-hidden="true" />
+        Download CV
+        <ChevronDown size={16} aria-hidden="true" className="cv-chevron" />
+      </button>
+      {open && (
+        <ul ref={menu} id="cv-menu-list" className="cv-menu-list" role="menu" aria-label="CV language" onKeyDown={onMenuKey}>
+          {profile.cv.map((cv) => (
+            <li key={cv.href} role="none">
+              <a role="menuitem" href={cv.href} hrefLang={cv.lang} download onClick={() => setOpen(false)}>
+                {cv.lang === "de" ? "Deutsch" : "English"}
+                <span>PDF</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
 
-function CvActions() {
+function PathRuler() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(about.path.length - 1);
+  const step = about.path[active];
+  const row = useRef<HTMLDivElement>(null);
+  // On phones the stops scroll sideways: keep the active one in view (row only, not the page).
+  useEffect(() => {
+    const el = row.current;
+    const chip = el?.querySelectorAll<HTMLElement>("[role=tab]")[active];
+    if (el && chip && el.scrollWidth > el.clientWidth) el.scrollTo({ left: chip.offsetLeft - el.offsetLeft });
+  }, [active]);
   return (
-    <div className="about-cv">
-      <div className="about-cv-actions">
-        {profile.cv.map((cv, index) => (
-          <a
-            key={cv.href}
-            className={`about-cv-button ${index === 0 ? "about-cv-primary" : ""}`}
-            href={cv.href}
-            hrefLang={cv.lang}
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="path-ruler">
+      <div
+        ref={row}
+        className="path-stops"
+        role="tablist"
+        aria-label="My path"
+        onKeyDown={(event) => tabKeys(event, about.path.length, active, setActive)}
+      >
+        {/* Grey up to the last past stop, orange into "Now", then dots: the path goes on. */}
+        <span className="path-track" aria-hidden="true">
+          <span className="path-track-now" />
+          <span className="path-track-next" />
+        </span>
+        {about.path.map((item, i) => {
+          const Icon = pathIcons[item.icon as keyof typeof pathIcons];
+          return (
+            <button
+              key={item.title}
+              id={`path-tab-${i}`}
+              role="tab"
+              aria-selected={i === active}
+              aria-controls="path-lesson"
+              tabIndex={i === active ? 0 : -1}
+              className={`path-stop${i === about.path.length - 1 ? " is-now" : ""}`}
+              onClick={() => setActive(i)}
+              onMouseEnter={() => setActive(i)}
+            >
+              <span className="path-icon">
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              <span className="path-year">{item.year}</span>
+              <strong>{item.title}</strong>
+            </button>
+          );
+        })}
+      </div>
+      <div id="path-lesson" className="path-lesson" role="tabpanel" aria-labelledby={`path-tab-${active}`}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={step.title}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduce ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.18 }}
           >
-            <FileText size={19} aria-hidden="true" />
-            {cv.label}
-          </a>
-        ))}
+            <p className="path-lesson-overline">{step.overline ?? step.title}</p>
+            <p>{step.lesson}</p>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
 }
 
-export function About() {
+function EntryRows({ entries, id }: { entries: BackgroundEntry[]; id: string }) {
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState<string | null>(null);
   return (
-    <section
-      id="about"
-      className="about-section page-width"
-      aria-labelledby="about-title"
+    <ul className="journey-rows">
+      {entries.map((entry, i) => {
+        const key = `${id}-${i}`;
+        const expanded = open === key;
+        const head = (
+          <>
+            <span className="journey-period">{entry.period}</span>
+            <span className="journey-title">{entry.title}</span>
+            <span className="journey-place">{entry.detail}</span>
+          </>
+        );
+        return (
+          <li key={key}>
+            {entry.note ? (
+              <button
+                className="journey-row"
+                aria-expanded={expanded}
+                aria-controls={`${key}-detail`}
+                onClick={() => setOpen(expanded ? null : key)}
+              >
+                <span className="journey-head">{head}</span>
+                <ChevronDown size={18} aria-hidden="true" className="journey-chevron" />
+              </button>
+            ) : (
+              <div className="journey-row">
+                <span className="journey-head">{head}</span>
+              </div>
+            )}
+            <AnimatePresence initial={false}>
+              {entry.note && expanded && (
+                <motion.div
+                  id={`${key}-detail`}
+                  className="journey-detail"
+                  initial={reduce ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease }}
+                >
+                  <p>{entry.note}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const journeyTabs = [
+  { id: "experience", label: "Experience", Icon: Briefcase },
+  { id: "education", label: "Education", Icon: GraduationCap },
+  { id: "languages", label: "Languages", Icon: Languages },
+] as const;
+
+function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [tab, setTab] = useState(0);
+  useEffect(() => {
+    if (!open) return dialog.current?.close();
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.current?.showModal();
+    return () => {
+      document.body.style.overflow = old;
+    };
+  }, [open]);
+  const current = journeyTabs[tab].id;
+  return (
+    <dialog
+      ref={dialog}
+      className="project-dialog journey-panel"
+      aria-labelledby="journey-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }}
     >
+      {open && (
+        <div className="project-dialog-inner">
+          <div className="dialog-header">
+            <span>{profile.fullName}</span>
+            <button className="dialog-close" onClick={() => dialog.current?.close()} aria-label="Close my journey" autoFocus>
+              <X size={24} />
+            </button>
+          </div>
+          <h2 id="journey-title">My journey</h2>
+          <div
+            className="journey-tabs"
+            role="tablist"
+            aria-label="Journey details"
+            onKeyDown={(event) => tabKeys(event, journeyTabs.length, tab, setTab)}
+          >
+            {journeyTabs.map(({ id, label, Icon }, i) => (
+              <button
+                key={id}
+                id={`journey-tab-${id}`}
+                role="tab"
+                aria-selected={i === tab}
+                aria-controls="journey-tabpanel"
+                tabIndex={i === tab ? 0 : -1}
+                onClick={() => setTab(i)}
+              >
+                {i === tab && (
+                  <motion.span className="journey-indicator" layoutId="journey-indicator" transition={{ duration: 0.3, ease }} />
+                )}
+                <Icon size={17} aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
+          <div id="journey-tabpanel" role="tabpanel" aria-labelledby={`journey-tab-${current}`} className="journey-tabpanel">
+            {current === "experience" && <EntryRows entries={about.experience} id="experience" />}
+            {current === "education" && <EntryRows entries={about.education} id="education" />}
+            {current === "languages" && (
+              <ul className="journey-languages">
+                {about.languages.map((language) => (
+                  <li key={language.name}>
+                    <span className="journey-title">{language.name}</span>
+                    <span className="journey-place">{language.level}</span>
+                    <span className="journey-bar" aria-hidden="true">
+                      <span style={{ transform: `scaleX(${language.bar})` }} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+export function About() {
+  const [journey, setJourney] = useState(false);
+  return (
+    <section id="about" className="about-section page-width" aria-labelledby="about-title">
       <div className="about-composition">
         <div className="about-identity-card">
           <img
@@ -122,50 +365,42 @@ export function About() {
             <SocialLinks name={profile.fullName} email={about.email} />
           </div>
         </div>
-        <div className="about-content">
-          <p className="section-overline">
+        <motion.div
+          className="about-content"
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.25 }}
+          variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.07 } } }}
+        >
+          <motion.p className="section-overline about-overline" variants={fadeUp}>
             <span className="section-number">03</span>
             {about.label}
             <span className="section-rule" aria-hidden="true" />
             <span className="section-reading">2017 – present</span>
-          </p>
-          <h2 id="about-title" className="about-title">
+          </motion.p>
+          <motion.h2 id="about-title" className="about-title" variants={fadeUp}>
             {about.heading[0]}
             <span>{about.heading[1]}</span>
-          </h2>
-          <div className="about-biography">
-            <p>{about.biography}</p>
-            <p className="about-approach">{about.approach}</p>
-          </div>
-          <ol className="about-path" aria-label="My path">
-            {about.path.map((step) => (
-              <li key={step.title}>
-                <span className="path-year">{step.year}</span>
-                <strong>{step.title}</strong>
-                <span>{step.lesson}</span>
-              </li>
-            ))}
-          </ol>
-          <CvActions />
-          <div className="about-background-columns">
-            <BackgroundColumn title="Experience" entries={about.experience} />
-            <BackgroundColumn title="Education" entries={about.education} />
-          </div>
-          <div className="about-languages">
-            <h3>Languages</h3>
-            <ul>
-              {about.languages.map((language) => (
-                <li key={language.name}>
-                  <span>
-                    {language.name}{" "}
-                    <span className="about-language-level">— {language.level}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          </motion.h2>
+          <motion.p className="about-intro" variants={fadeUp}>
+            {about.introduction}
+          </motion.p>
+          <motion.p className="about-disciplines" variants={fadeUp}>
+            {about.disciplines.join(" / ")}
+          </motion.p>
+          <motion.div className="about-actions" variants={fadeUp}>
+            <button className="about-journey-button" onClick={() => setJourney(true)}>
+              More about my journey
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <CvMenu />
+          </motion.div>
+          <motion.div variants={fadeUp}>
+            <PathRuler />
+          </motion.div>
+        </motion.div>
       </div>
+      <JourneyPanel open={journey} onClose={() => setJourney(false)} />
     </section>
   );
 }

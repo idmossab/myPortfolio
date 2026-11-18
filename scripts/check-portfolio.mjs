@@ -84,7 +84,13 @@ try {
     await page.screenshot();
     const initial = await page.eval(() => ({
       title: document.title,
-      overflow: document.documentElement.scrollWidth > innerWidth,
+      overflow: document.documentElement.scrollWidth > innerWidth
+        ? [...document.querySelectorAll("body *")]
+            .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".phone-track, .swipe-track, .browser-tabs, .path-stops"))
+            .slice(0, 4)
+            .map((e) => `${e.tagName}.${String(e.className?.baseVal ?? e.className).slice(0, 30)}`)
+            .join(" ") || "unknown"
+        : false,
       font:
         document.fonts.check("900 90px Satoshi") &&
         getComputedStyle(document.querySelector("h1")).fontFamily.startsWith(
@@ -120,7 +126,7 @@ try {
       initial.background === "rgb(21, 21, 21)",
       `Approved charcoal background at ${width}px`,
     );
-    check(!initial.overflow, `No initial overflow at ${width}px`);
+    check(!initial.overflow, `No initial overflow at ${width}px (${initial.overflow})`);
     check(initial.font, `Satoshi loaded at ${width}px`);
     check(
       initial.tokens.toLowerCase() === "#ff5b35",
@@ -488,7 +494,7 @@ try {
         document.querySelector(".contact-introduction").textContent.trim() ===
           "Let’s turn a useful idea into a thoughtful digital product." &&
         document.getElementById("contact-message").placeholder === "Tell me a little about your idea..." &&
-        [...document.querySelectorAll(".about-languages li")].some((li) => li.textContent.includes("German — B1"))
+        document.querySelector(".about-intro").textContent.startsWith("I’m Mossab — a digital product builder")
       );
     }),
     "General wording: CV-only notes removed, original contact text restored",
@@ -505,11 +511,11 @@ try {
   check(
     await page.eval(
       () =>
-        [...document.querySelectorAll(".about-path strong")]
+        [...document.querySelectorAll(".path-stop strong")]
           .map((e) => e.textContent)
-          .join() === "Physics,Diagnostics,Software,Marketing",
+          .join() === "Physics,Diagnostics,Software,Marketing,Digital Products",
     ),
-    "About path lists physics, diagnostics, software, marketing",
+    "About path lists physics, diagnostics, software, marketing, digital products",
   );
   await page.setViewport({ width: 390, height: 844, mobile: true });
   await page.eval(() => scrollTo({ top: 0, behavior: "instant" }));
@@ -643,6 +649,144 @@ try {
       );
     }),
     "Small screens: 2 wave arcs, 10–12 nodes, no horizontal overflow",
+  );
+  const aboutPage = await browser.newPage({ width: 1440, height: 900 });
+  await aboutPage.goto(url, { settleMs: 800 });
+  await aboutPage.eval(() => document.getElementById("about").scrollIntoView({ behavior: "instant" }));
+  await sleep(900);
+  const lesson = () => aboutPage.eval(() => document.querySelector(".path-lesson-overline").textContent);
+  check(
+    await aboutPage.eval(() => {
+      const tabs = [...document.querySelectorAll(".path-stops [role=tab]")];
+      return (
+        document.getElementById("about-title").textContent === "I like understandinghow things work." &&
+        document.querySelector(".about-disciplines").textContent === "Physics / Code / Marketing" &&
+        !document.querySelector(".about-languages, .about-background-columns, .about-biography") &&
+        tabs.length === 5 &&
+        tabs.every((t) => t.querySelector("svg")) &&
+        tabs[4].getAttribute("aria-selected") === "true" &&
+        tabs[4].classList.contains("is-now") &&
+        tabs[4].querySelector(".path-year").textContent === "Now" &&
+        getComputedStyle(document.querySelector(".about-identity-card")).position === "sticky" &&
+        document.getElementById("about").offsetHeight <= innerHeight + 40
+      );
+    }),
+    "About: new heading and intro, 5 icon stops, Now active, sticky card, fits one viewport",
+  );
+  check(
+    (await lesson()) === "Building today" &&
+      (await aboutPage.eval(
+        () => document.querySelector(".path-lesson p:last-child").textContent ===
+          "I bring these skills together to build useful digital products.",
+      )),
+    "Path shows the Now lesson (Building today) by default",
+  );
+  await click(aboutPage, ".path-stops [role=tab]:nth-of-type(1)");
+  await sleep(400);
+  check(
+    (await lesson()) === "Physics" &&
+      (await aboutPage.eval(() => getComputedStyle(document.querySelector(".path-stop.is-now .path-icon")).backgroundColor === "rgb(255, 91, 53)")),
+    "Clicking a stop shows its lesson; Now stays filled orange",
+  );
+  const software = await aboutPage.eval(() => {
+    const r = document.querySelectorAll(".path-stops [role=tab]")[2].getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  await aboutPage.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...software, pointerType: "mouse" });
+  await sleep(400);
+  check((await lesson()) === "Software", "Hovering a stop shows its lesson");
+  await click(aboutPage, ".cv-menu-button");
+  await sleep(200);
+  check(
+    await aboutPage.eval(() => {
+      const items = [...document.querySelectorAll("#cv-menu-list [role=menuitem]")];
+      return (
+        document.querySelector(".cv-menu-button").getAttribute("aria-expanded") === "true" &&
+        items.map((a) => a.textContent).join() === "EnglishPDF,DeutschPDF" &&
+        items[0].getAttribute("href") === "/media/cvEnglish.pdf" &&
+        items[1].getAttribute("href") === "/media/cvDeutsch.pdf" &&
+        document.activeElement === items[0]
+      );
+    }),
+    "Download CV opens a menu with English and Deutsch, focus on the first item",
+  );
+  await aboutPage.send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 });
+  await sleep(100);
+  check(
+    await aboutPage.eval(() => document.activeElement.textContent === "DeutschPDF"),
+    "Arrow keys move through the CV menu",
+  );
+  await escape(aboutPage);
+  check(
+    await aboutPage.eval(
+      () => !document.getElementById("cv-menu-list") && document.activeElement === document.querySelector(".cv-menu-button"),
+    ),
+    "Escape closes the CV menu and returns focus to its button",
+  );
+  await aboutPage.eval(() => document.querySelector(".about-journey-button").focus());
+  await click(aboutPage, ".about-journey-button");
+  await sleep(500);
+  const journey = () =>
+    aboutPage.eval(() => ({
+      open: document.querySelector(".journey-panel").open,
+      tab: document.querySelector(".journey-tabs [aria-selected=true]")?.textContent,
+      rows: document.querySelectorAll(".journey-rows li").length,
+      expandable: document.querySelectorAll(".journey-row[aria-expanded]").length,
+      expanded: [...document.querySelectorAll(".journey-row[aria-expanded=true]")].length,
+      detail: document.querySelector(".journey-detail")?.textContent ?? "",
+      focus: document.activeElement.className,
+    }));
+  let state = await journey();
+  check(
+    state.open && state.tab === "Experience" && state.rows === 3 && state.expandable === 2 && state.focus === "dialog-close",
+    "My journey opens a side panel on the Experience tab with focus on Close",
+  );
+  await click(aboutPage, ".journey-row[aria-expanded]");
+  await sleep(400);
+  state = await journey();
+  check(state.expanded === 1 && state.detail.startsWith("Deliverability"), "Expanding a row shows its detail line");
+  await aboutPage.eval(() => document.querySelectorAll(".journey-row[aria-expanded]")[1].click());
+  await sleep(400);
+  state = await journey();
+  check(state.expanded === 1 && state.detail.startsWith("WordPress"), "Only one row is open at a time");
+  await aboutPage.eval(() => document.querySelector(".journey-tabs [aria-selected=true]").focus());
+  await aboutPage.send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 });
+  await sleep(300);
+  state = await journey();
+  check(state.tab === "Education" && state.rows === 5 && state.expandable === 0, "Arrow keys switch to the Education tab");
+  await aboutPage.eval(() => document.querySelectorAll(".journey-tabs [role=tab]")[2].click());
+  await sleep(300);
+  check(
+    await aboutPage.eval(
+      () =>
+        [...document.querySelectorAll(".journey-languages li")]
+          .map((li) => li.querySelector(".journey-title").textContent + " " + li.querySelector(".journey-place").textContent)
+          .join() === "Arabic Native,German B1,English Intermediate,French Basic" &&
+        document.querySelectorAll(".journey-bar").length === 4,
+    ),
+    "Languages tab shows four pills with level and level bar",
+  );
+  await escape(aboutPage);
+  await sleep(450);
+  check(
+    await aboutPage.eval(
+      () =>
+        !document.querySelector(".journey-panel").open &&
+        document.activeElement === document.querySelector(".about-journey-button") &&
+        document.body.style.overflow !== "hidden",
+    ),
+    "Escape closes the journey panel and returns focus to its button",
+  );
+  await aboutPage.setViewport({ width: 375, height: 812, mobile: true });
+  await sleep(400);
+  check(
+    await aboutPage.eval(
+      () =>
+        getComputedStyle(document.querySelector(".about-identity-card")).position === "static" &&
+        getComputedStyle(document.querySelector(".path-stops")).overflowX === "auto" &&
+        document.documentElement.scrollWidth <= innerWidth,
+    ),
+    "On phones the card is on top (not sticky) and the path is a scrolling chip row",
   );
   const calm = await browser.newPage({
     width: 390,

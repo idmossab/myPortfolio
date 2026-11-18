@@ -309,8 +309,8 @@ export type BackgroundEntry = {
 };
 
 export const about = {
-  label: "About me",
-  heading: ["A curious mind.", "A practical approach."],
+  label: "A little about me",
+  heading: ["I like understanding", "how things work."],
   portrait: {
     src: "/media/profile.png",
     alt: `Portrait of ${profile.fullName}`,
@@ -318,33 +318,43 @@ export const about = {
     height: 1254,
   },
   email: profile.email,
-  biography:
-    "I turn practical problems into useful digital experiences, combining technology, user experience, and marketing. My work spans apps, websites, browser extensions, and content creation, alongside automation that simplifies repetitive tasks.",
-  approach:
-    "I use AI-assisted development, with a focus on the decisions, testing, and improvements behind each product.",
+  introduction:
+    "I’m Mossab — a digital product builder with a background in physics and diagnostics, and a focus on code, marketing and content.",
+  disciplines: ["Physics", "Code", "Marketing"],
   // Sequence of the path; one lesson each. Years match the entries below.
   path: [
     {
       year: "2017",
       title: "Physics",
+      icon: "atom",
       lesson: "Form a hypothesis, then trust the measurement.",
     },
     {
       year: "2017",
       title: "Diagnostics",
+      icon: "wrench",
       lesson: "Trace a fault step by step until the cause is proven.",
     },
     {
       year: "2019",
       title: "Software",
+      icon: "code",
       lesson: "Turn a fix into something repeatable that ships.",
     },
     {
       year: "2022",
       title: "Marketing",
+      icon: "megaphone",
       lesson: "Measure what people actually do, then improve it.",
     },
-  ],
+    {
+      year: "Now",
+      title: "Digital Products",
+      icon: "box",
+      overline: "Building today",
+      lesson: "I bring these skills together to build useful digital products.",
+    },
+  ] as { year: string; title: string; icon: string; lesson: string; overline?: string }[],
   experience: [
     {
       title: "Content & product work",
@@ -392,9 +402,10 @@ export const about = {
     },
   ] satisfies BackgroundEntry[],
   languages: [
-    { name: "Arabic", level: "Native" },
-    { name: "German", level: "B1" },
-    { name: "English", level: "Intermediate" },
-    { name: "French", level: "Basic" },
+    // `bar` only draws the level (Native = full); it is not a separate claim.
+    { name: "Arabic", level: "Native", bar: 1 },
+    { name: "German", level: "B1", bar: 0.5 },
+    { name: "English", level: "Intermediate", bar: 0.5 },
+    { name: "French", level: "Basic", bar: 0.25 },
   ],
 };
