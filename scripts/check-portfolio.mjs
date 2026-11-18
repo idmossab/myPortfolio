@@ -581,6 +581,69 @@ try {
     await signal.eval(() => !document.querySelector(".scroll-gauge")),
     "No scroll gauge on the page",
   );
+  const wave = await browser.newPage({ width: 1440, height: 900 });
+  await wave.goto(url, { settleMs: 2000 });
+  const networkOn = () =>
+    wave.eval(() => [...document.querySelectorAll(".is-network")].map((e) => e.textContent).join());
+  const letterAt = (i) =>
+    wave.eval((i) => {
+      const r = document.querySelector(`[data-index="${i}"]`).getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }, i);
+  const moveTo = async ({ x, y }) => {
+    await wave.send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y, pointerType: "mouse" });
+    await sleep(700);
+  };
+  check(
+    await wave.eval(() => {
+      const h1 = document.getElementById("hero-title");
+      const dot = document.querySelector(".particle-source");
+      const layer = document.querySelector(".fx-layer");
+      const core = document.querySelectorAll(".nw-node circle:not(.is-spill)").length;
+      return (
+        h1.textContent === "Good questions.Better products." &&
+        dot.textContent === "." &&
+        getComputedStyle(dot).color === "rgba(0, 0, 0, 0)" &&
+        layer.getAttribute("aria-hidden") === "true" &&
+        getComputedStyle(layer).pointerEvents === "none" &&
+        document.querySelectorAll(".wv-arc").length === 4 &&
+        core >= 14 && core <= 20
+      );
+    }),
+    "Wave field: real h1 text, period hidden under the particle, aria-hidden layer, 4 arcs, 14–20 nodes",
+  );
+  check((await networkOn()) === "o", "Idle: the signal builds a network on the o in products");
+  await moveTo(await letterAt(26)); // "u"
+  check(
+    (await networkOn()) === "u" &&
+      (await wave.eval(() => document.querySelectorAll('.nw[data-key="26"] .nw-node').length > 10)),
+    "Hovering a letter of products moves the network to it",
+  );
+  await moveTo(await letterAt(0).catch(() => ({ x: 120, y: 320 })).then(() => ({ x: 200, y: 320 })));
+  check((await networkOn()) === "u", "Hovering the first line keeps the network on its letter");
+  await moveTo({ x: 700, y: 870 });
+  const afterLeave = await networkOn();
+  check(afterLeave === "o", `Pointer leave returns the network to the o (saw "${afterLeave}")`);
+  const arcAt = () => wave.eval(() => document.querySelector(".wv-arc").getAttribute("transform"));
+  await wave.eval(() => scrollTo({ top: document.getElementById("about").offsetTop, behavior: "instant" }));
+  await sleep(400);
+  const parkedArc = await arcAt();
+  await sleep(400);
+  check(parkedArc === (await arcAt()), "Wave field pauses when the hero is off screen");
+  await wave.setViewport({ width: 375, height: 812, mobile: true });
+  await wave.eval(() => scrollTo({ top: 0, behavior: "instant" }));
+  await sleep(700);
+  check(
+    await wave.eval(() => {
+      const core = document.querySelectorAll(".nw-node circle:not(.is-spill)").length;
+      return (
+        document.querySelectorAll(".wv-arc").length === 2 &&
+        core >= 10 && core <= 12 &&
+        document.documentElement.scrollWidth <= innerWidth
+      );
+    }),
+    "Small screens: 2 wave arcs, 10–12 nodes, no horizontal overflow",
+  );
   const calm = await browser.newPage({
     width: 390,
     height: 844,
@@ -607,6 +670,15 @@ try {
     ),
     "Reduced motion shows final stats without counting",
   );
+  const calmArc = await calm.eval(() => document.querySelector(".wv-arc")?.getAttribute("transform"));
+  await sleep(400);
+  check(
+    calmArc &&
+      calmArc === (await calm.eval(() => document.querySelector(".wv-arc").getAttribute("transform"))) &&
+      (await calm.eval(() => [...document.querySelectorAll(".is-network")].map((e) => e.textContent).join() === "o")),
+    "Reduced motion: wave, path and network sit still on the o",
+  );
+
   check(
     await calm.eval(
       () =>

@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { home, profile } from "../../content/portfolio";
 import { RibbonSculpture } from "./RibbonSculpture";
+import { HeadlineField } from "./HeadlineField";
 
 const reduceMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
@@ -125,10 +126,22 @@ export function Hero() {
               <span aria-hidden="true" />
               {profile.headline}
             </p>
-            <h1 id="hero-title">
-              <span className="hero-line">Good questions.</span>
-              <span className="hero-line accent-text">Better products.</span>
-            </h1>
+            <HeadlineField>
+              <h1 id="hero-title">
+                {/* The period stays in the text; only its glyph is hidden under the particle. */}
+                <span className="hero-line">
+                  Good questions<span className="particle-source">.</span>
+                </span>
+                <span className="hero-line accent-text">
+                  {/* Inline spans keep one selectable text; the active letter fades into its network. */}
+                  {[..."Better products."].map((char, i) => (
+                    <span key={i} data-index={15 + i}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              </h1>
+            </HeadlineField>
             <p className="hero-introduction">{home.introduction}</p>
             <div className="hero-actions">
               <a href="#projects" className="button button-light">
