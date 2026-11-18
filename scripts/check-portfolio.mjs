@@ -578,60 +578,8 @@ try {
     "Signal plays once per visit (sessionStorage)",
   );
   check(
-    await signal.eval(() => {
-      const g = document.querySelector(".scroll-gauge");
-      return getComputedStyle(g).opacity === "0" && g.tabIndex === -1 && g.getAttribute("aria-label") === "Back to top";
-    }),
-    "Scroll gauge is hidden and unfocusable on the hero",
-  );
-  await signal.eval(() => scrollTo({ top: document.getElementById("about").offsetTop + 150, behavior: "instant" }));
-  await sleep(900);
-  check(
-    await signal.eval(() => {
-      const g = document.querySelector(".scroll-gauge");
-      return (
-        getComputedStyle(g).opacity === "1" &&
-        g.tabIndex === 0 &&
-        g.querySelector("text").textContent === "03" &&
-        g.querySelector("svg").getAttribute("aria-hidden") === "true" &&
-        g.getBoundingClientRect().width === 44
-      );
-    }),
-    "Gauge appears after the hero and shows the current section number",
-  );
-  await click(signal, ".scroll-gauge");
-  await sleep(1500);
-  check(await signal.eval(() => scrollY < 5), "Clicking the gauge scrolls back to the top");
-  await signal.setViewport({ width: 375, height: 812, mobile: true });
-  const covered = [];
-  let shownOnPhone = 0;
-  const end = await signal.eval(() => document.documentElement.scrollHeight - innerHeight);
-  for (let y = 0; y <= end; y += 250) {
-    await signal.eval((y) => scrollTo({ top: y, behavior: "instant" }), y);
-    await sleep(380);
-    const state = await signal.eval(() => {
-      const g = document.querySelector(".scroll-gauge");
-      if (getComputedStyle(g).opacity !== "1") return null;
-      const r = g.getBoundingClientRect();
-      const hit = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + 3], [r.right - 3, r.bottom - 3]]
-        .flatMap(([x, y]) => document.elementsFromPoint(x, y))
-        .find((el) => !g.contains(el) && el.closest("a, button, input, textarea, select, label, [role=tab]"));
-      return { width: r.width, hit: hit ? hit.outerHTML.slice(0, 60) : null };
-    });
-    if (state) {
-      shownOnPhone++;
-      if (state.width !== 36 || state.hit) covered.push(`${y}: ${state.width} ${state.hit}`);
-    }
-  }
-  check(
-    shownOnPhone > 3 && covered.length === 0,
-    `On phones the 36px gauge never covers a button, link or form field (${covered.join(" | ")})`,
-  );
-  await signal.eval(() => scrollTo({ top: document.getElementById("contact").offsetTop + 100, behavior: "instant" }));
-  await sleep(500);
-  check(
-    await signal.eval(() => getComputedStyle(document.querySelector(".scroll-gauge")).opacity === "0"),
-    "On phones the gauge steps aside for the contact section",
+    await signal.eval(() => !document.querySelector(".scroll-gauge")),
+    "No scroll gauge on the page",
   );
   const calm = await browser.newPage({
     width: 390,
