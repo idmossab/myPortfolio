@@ -2,7 +2,7 @@
 
 Retrieved 18 October 2026. These are product screenshots from Mossab/idmossab's
 public Chrome Web Store listings, used in the owner's portfolio. They are not
-generated interfaces. The Wortsuche cover is separately labelled project artwork.
+generated interfaces.
 
 - inspector-console.png: runtime error on a local test page.
 - inspector-details.png: 01Blog login request returning 401.
@@ -45,7 +45,34 @@ studio lighting, and a transparent canvas. Preserve the reference silhouette;
 exclude all text, UI, website background, and logos. The supplied Home reference
 was the composition reference. No full website screenshot is embedded in the site.
 
-The Wortsuche cover is native typographic artwork in `Projects.tsx` and CSS. It
-does not depict an app interface. Replace it with real app media through the
-central content file when supplied. The Inspector preview uses a CSS crop of its
-original screenshot; the detail gallery retains the original image files.
+The Inspector preview uses a CSS crop of its original screenshot; the detail
+gallery retains the original image files.
+
+
+## Wortsuche (wortsuche/)
+
+Retrieved 18 November 2026 from Mossab's own Google Play listing, "Wortsuche –
+Deutsch lernen":
+https://play.google.com/store/apps/details?id=com.idmossab.wortsuche
+
+The listing's four phone screenshots (691×1536 JPEG) and app icon (512×512 PNG)
+were downloaded from play-lh.googleusercontent.com, resized, and converted to WebP
+(quality 80 / 85). No other edits.
+
+- screen-1.webp (600×1334): stage list for level A1. Media ID
+  ajJFnmqDMNBsDRckzT0_Kg22mL5RcPZAA1g8_lGfTjbkqJKSQsKsqWmVJOZJ7LVCLDw6Cnw4xwA3OOBDW0J_Gg
+- screen-2.webp (600×1334): home screen, level choice A1–B2. Media ID
+  Y3FOhJfHXbPfUP7aHWJqQMuAIL7cAHyVBGc3GtpYA7lCCnmHIPTOC7Gt6LDxisGt3adKaq92QJS-TIemsVqq
+- screen-3.webp (600×1334): word-search grid with a word meaning in English. Media ID
+  EgGhLMG_eCq1SmDmXjCCUa_UttolCV3qbrvpEN8ohVa7QzZd1c_sj7_7Lo4oplV9kOdN9yX-xK-VY35vkvBGfg
+- screen-4.webp (600×1334): the same puzzle with the meaning in Arabic. Media ID
+  -BEi0LKGCIcQFL2GLWxPDMA8oTfkvzPkjbqd_lhn5KCTBeB3MTb-gYdIWJSMQsj2-qMqGHcElIklom4oqsJOQw
+- icon.webp (256×256): app icon. Media ID
+  4OZLVvXw4QvTnr_Lq7zOMlhbRkliFp0kaIXC0h8MsFzqg02eKEXQJ2Jeln_XPsONec1kZ1hog822gsakEiRcLA
+
+## Google Play badge
+
+`google-play-badge.png` is Google's official English "Get it on Google Play" badge,
+https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png
+(retrieved 18 November 2026). Only the transparent padding was trimmed (564×168).
+Use per Google Play badge guidelines: unmodified artwork, links only to the listing.

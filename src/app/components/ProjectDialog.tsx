@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import type { Project } from "../../content/portfolio";
 import { ProductScreenshots } from "./ProductScreenshots";
-import { ProjectFacts } from "./Projects";
+import { EntryFacts, ProjectLinks } from "./ProjectParts";
 
 export function ProjectDialog({
   project,
@@ -27,7 +27,7 @@ export function ProjectDialog({
   return (
     <dialog
       ref={dialog}
-      className="project-dialog"
+      className="project-dialog project-panel"
       aria-labelledby="project-dialog-title"
       onClose={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -50,24 +50,20 @@ export function ProjectDialog({
             </button>
           </div>
           <h2 id="project-dialog-title">{project.title}</h2>
-          <div className="project-detail-copy">
-            <ProjectFacts project={project} />
-          </div>
-          {project.id === "extensions" ? (
-            <ProductScreenshots />
-          ) : (
-            project.media && (
-              <figure className="detail-media">
-                <img
-                  src={project.media.src}
-                  alt={project.media.alt}
-                  width={project.media.width}
-                  height={project.media.height}
-                  loading="lazy"
+          <p className="panel-summary">{project.summary}</p>
+          {project.entries.map((entry) => (
+            <section className="panel-entry" key={entry.name} aria-label={entry.name}>
+              {project.entries.length > 1 && <h3>{entry.name}</h3>}
+              <EntryFacts entry={entry} />
+              <ProjectLinks links={entry.links} />
+              {entry.shots.length > 0 && (
+                <ProductScreenshots
+                  shots={entry.shots}
+                  portrait={project.frame === "phone"}
                 />
-              </figure>
-            )
-          )}
+              )}
+            </section>
+          ))}
         </div>
       )}
     </dialog>

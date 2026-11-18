@@ -1,26 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import type { Media } from "../../content/portfolio";
 
-const images: { file: string; text: string; width?: number; height?: number }[] = [
-  {
-    file: "inspector-console.png",
-    text: "A runtime error on a local test page.",
-  },
-  {
-    file: "inspector-details.png",
-    text: "An observable 401 response from 01Blog.",
-  },
-  {
-    file: "inspector-panel.png",
-    text: "Inactive outside local development URLs.",
-  },
-  {
-    file: "auto-radio.png",
-    text: "Auto Radio Button selecting YES/NO options on a sample form.",
-    width: 640,
-    height: 400,
-  },
-];
-export function ProductScreenshots() {
+
+// Real listing screenshots; each one enlarges in a nested native dialog.
+export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]; portrait?: boolean }) {
+  const images = shots;
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
@@ -31,33 +15,31 @@ export function ProductScreenshots() {
     dialog.current?.close();
   }
   return (
-    <div className="screenshot-evidence">
+    <div className={`screenshot-evidence${portrait ? " is-portrait" : ""}`}>
       <div className="screenshot-gallery">
         {images.map((image, index) => (
-          <figure key={image.file}>
+          <figure key={image.src}>
             <button
-              aria-label={`Enlarge screenshot: ${image.text}`}
+              aria-label={`Enlarge screenshot: ${image.alt}`}
               onClick={(event) => {
                 lastTrigger.current = event.currentTarget;
                 setSelected(index);
               }}
             >
               <img
-                src={`/media/${image.file}`}
-                alt={image.text}
-                width={image.width ?? 1280}
-                height={image.height ?? 800}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
                 loading="lazy"
                 decoding="async"
               />
             </button>
-            <figcaption>{image.text}</figcaption>
           </figure>
         ))}
       </div>
       <p className="screenshot-source">
-        Actual screenshots from the Chrome Web Store listings. Select to
-        enlarge.
+        Actual screenshots from the store listings. Select to enlarge.
       </p>
       <dialog
         ref={dialog}
@@ -85,17 +67,17 @@ export function ProductScreenshots() {
         }}
       >
         <div className="dialog-toolbar">
-          <p>{selected !== null ? images[selected].text : ""}</p>
+          <p>{selected !== null ? images[selected].alt : ""}</p>
           <button onClick={close} autoFocus>
             Close ×
           </button>
         </div>
         {selected !== null && (
           <img
-            src={`/media/${images[selected].file}`}
-            alt={images[selected].text}
-            width={images[selected].width ?? 1280}
-            height={images[selected].height ?? 800}
+            src={images[selected].src}
+            alt={images[selected].alt}
+            width={images[selected].width}
+            height={images[selected].height}
           />
         )}
       </dialog>

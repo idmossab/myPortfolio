@@ -24,17 +24,17 @@ pnpm preview
 
 ## Update the portfolio
 
-- `src/content/portfolio.ts`: typed profile, project descriptions, status, categories,
-  source links, About copy, and process descriptions. `group` controls the filters;
-  `featured: true` gives a project a large alternating row. Other entries use the
-  compact presentation. No framework changes are needed to add another entry.
-- A project’s optional `media` contains `src`, `alt`, `width`, and `height`. Put the
-  real image in `public/media/` and record its source in that directory’s README.
-  Wortsuche currently has a labelled typographic cover. Replace it by adding real
-  `media` to its content entry; it then uses the same screenshot presentation.
-- `Projects.tsx` controls the rows and filters. `ProjectDialog.tsx` renders project
-  details, source links, and real media. `ProductScreenshots.tsx` holds the three
-  authenticated store images for Smart Error Inspector and their enlargement dialog.
+- `src/content/portfolio.ts`: typed profile, About copy, process, stats, and projects.
+  A project with `frame: "phone"` or `"browser"` becomes a full-width case study;
+  others are compact cards. Each project has `entries` (one per product: problem,
+  three "built" bullets, optional result, links, real screenshots). Link `kind`
+  `play` renders the official Google Play badge, `store` a primary Chrome Web Store
+  button, `github` a secondary button. Put images in `public/media/` and record
+  their source in that directory's README.
+- `CaseStudy.tsx`: case-study layout, scroll gauge, parallax, pointer tilt, the
+  phone carousel and the browser frame with one tab per extension.
+  `Projects.tsx` places case studies and compact cards. `ProjectDialog.tsx` is the
+  side panel; `ProductScreenshots.tsx` is its gallery with native enlargement.
 - `Hero.tsx`, `About.tsx`, and `Contact.tsx` contain the fixed reference headings and
   composition. `RibbonSculpture.tsx` owns animation, pointer tilt, pause state,
   offscreen suspension, and document-visibility suspension.

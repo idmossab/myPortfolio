@@ -266,67 +266,97 @@ try {
   check(
     await page.eval(
       () =>
-        document.querySelectorAll(".featured-project").length === 2 &&
-        document.querySelectorAll(".additional-project").length === 2,
+        document.querySelectorAll(".case-study").length === 2 &&
+        document.querySelectorAll(".compact-card").length === 2 &&
+        !/TODO|limitation/i.test(document.getElementById("projects").textContent),
     ),
-    "All filter contains both featured products and two additional entries",
+    "Two case studies and two compact cards, no TODO or limitation text",
   );
-  await click(page, ".project-filters button:nth-child(2)");
   check(
-    await page.eval(
-      () =>
-        document.querySelectorAll(".featured-project").length === 2 &&
-        document.querySelectorAll(".additional-project").length === 0 &&
-        !document.querySelector(".marketing-project"),
-    ),
-    "Products filter contains the two products",
-  );
-  await click(page, ".project-filters button:nth-child(3)");
-  check(
-    await page.eval(
-      () =>
-        document.querySelectorAll(".featured-project").length === 0 &&
-        document.querySelectorAll(".additional-project").length === 2 &&
+    await page.eval(() => {
+      const slides = [...document.querySelectorAll(".phone-slide img")];
+      return (
+        slides.length === 4 &&
+        slides.every((i) => i.src.includes("/media/wortsuche/") && i.width && i.height) &&
         document
-          .querySelector(".marketing-project")
-          .textContent.includes("Content production with AI"),
-    ),
-    "Marketing filter shows the content and e-commerce entries",
+          .querySelector(".is-phone .play-badge")
+          .href.startsWith("https://play.google.com/store/apps/details?id=com.idmossab.wortsuche")
+      );
+    }),
+    "Wortsuche phone shows the four real listing screenshots and the Play badge",
+  );
+  await page.eval(() => document.querySelectorAll(".carousel-dots button")[2].click());
+  await sleep(900);
+  check(
+    await page.eval(() => {
+      const track = document.querySelector(".phone-track");
+      return (
+        Math.round(track.scrollLeft / track.clientWidth) === 2 &&
+        document.querySelectorAll(".carousel-dots button")[2].getAttribute("aria-current") === "true"
+      );
+    }),
+    "Carousel dots move to the chosen screenshot",
   );
   check(
-    await page.eval(() =>
-      [...document.querySelectorAll(".marketing-project")].every(
-        (card) =>
-          card.querySelector(".project-facts") &&
-          !card.querySelector("button"),
-      ) &&
-      document.querySelector(".marketing-project").textContent.includes("DistroKid"),
-    ),
-    "Marketing cards show problem, build and result inline",
+    await page.eval(() => {
+      const tabs = [...document.querySelectorAll(".browser-tabs [role=tab]")];
+      return (
+        tabs.map((t) => t.textContent).join() ===
+          "Smart Error Inspector,Auto Radio Button,Prayer Timer" &&
+        tabs[0].getAttribute("aria-selected") === "true" &&
+        [...document.querySelectorAll(".is-browser .link-button.is-primary")].every((a) =>
+          a.href.startsWith("https://chromewebstore.google.com/"),
+        )
+      );
+    }),
+    "Browser frame has one tab per extension and Chrome Web Store buttons",
   );
-  await click(page, ".project-filters button:first-child");
-  await page.eval(() =>
-    document.querySelector(".is-reversed .project-action").focus(),
-  );
-  await click(page, ".is-reversed .project-action");
+  await click(page, ".browser-tabs [role=tab]:nth-child(2)");
+  await sleep(500);
   check(
     await page.eval(
       () =>
-        document.querySelector(".project-dialog").open &&
+        document.querySelector(".browser-tabs [role=tab]:nth-child(2)").getAttribute("aria-selected") === "true" &&
+        document.querySelector(".is-browser .case-entry-name").textContent === "Auto Radio Button" &&
+        document.querySelector(".browser-shot:last-child img").src.includes("auto-radio"),
+    ),
+    "Clicking a tab switches the screenshot and the text",
+  );
+  await page.eval(() => document.querySelector(".browser-tabs [aria-selected=true]").focus());
+  await press(page, "ArrowRight", "ArrowRight", 39);
+  await sleep(500);
+  check(
+    await page.eval(
+      () =>
+        document.activeElement.textContent === "Prayer Timer" &&
+        document.activeElement.getAttribute("aria-selected") === "true" &&
+        document.querySelector(".browser-empty").textContent.includes("Screenshot coming soon"),
+    ),
+    "Arrow keys move between tabs; Prayer Timer shows a labelled empty state",
+  );
+  await click(page, ".browser-tabs [role=tab]:first-child");
+  await page.eval(() => document.querySelector(".is-browser .case-details").focus());
+  await click(page, ".is-browser .case-details");
+  await sleep(450);
+  check(
+    await page.eval(
+      () =>
+        document.querySelector(".project-panel").open &&
         document.querySelector("#project-dialog-title").textContent ===
-          "Chrome extensions",
+          "Chrome extensions" &&
+        document.querySelectorAll(".panel-entry").length === 3,
     ),
-    "Featured action opens the correct project",
+    "Details open the side panel with every extension",
   );
   check(
     await page.eval(
       () =>
-        [...document.querySelectorAll(".screenshot-gallery img")]
+        [...document.querySelectorAll(".project-panel .screenshot-gallery img")]
           .map((i) => i.getAttribute("src").replace("/media/", ""))
           .join() ===
         "inspector-console.png,inspector-details.png,inspector-panel.png,auto-radio.png",
     ),
-    "Extensions detail uses the four real store screenshots",
+    "Extensions panel uses the four real store screenshots",
   );
   await press(page, "Tab", "Tab", 9, 8);
   check(
@@ -334,16 +364,16 @@ try {
       // Native modal: Shift-Tab may leave to the browser (body), never to the inert page.
       () =>
         document.activeElement === document.body ||
-        !!document.activeElement.closest(".project-dialog"),
+        !!document.activeElement.closest(".project-panel"),
     ),
-    "Shift-Tab never reaches the page behind the dialog",
+    "Shift-Tab never reaches the page behind the panel",
   );
   await press(page, "Tab", "Tab", 9);
   check(
     await page.eval(() =>
       document.activeElement.classList.contains("dialog-close"),
     ),
-    "Tab wraps to the project close button",
+    "Tab wraps to the panel close button",
   );
   await page.screenshot({ path: `${output}/1440-project-dialog.jpg` });
   await click(page, ".screenshot-gallery button");
@@ -367,27 +397,31 @@ try {
     "Screenshot Escape restores gallery focus",
   );
   await escape(page);
+  await sleep(450);
   check(
     await page.eval(
       () =>
-        !document.querySelector(".project-dialog").open &&
+        !document.querySelector(".project-panel").open &&
         document.activeElement ===
-          document.querySelector(".is-reversed .project-action") &&
+          document.querySelector(".is-browser .case-details") &&
         document.body.style.overflow !== "hidden",
     ),
-    "Project Escape restores trigger focus and page scrolling",
+    "Panel Escape restores trigger focus and page scrolling",
   );
+  await click(page, ".compact-open");
+  await sleep(450);
   check(
-    await page.eval(() => {
-      const row = document.querySelector(".featured-project");
-      return (
-        row.querySelector("h3").textContent === "Wortsuche" &&
-        !row.querySelector("img, button") &&
-        row.querySelector(".word-artwork[role='img']") !== null
-      );
-    }),
-    "Wortsuche shows labelled artwork, no fake screenshots or empty dialog",
+    await page.eval(
+      () =>
+        document.querySelector(".project-panel").open &&
+        document.querySelector("#project-dialog-title").textContent ===
+          "Content production with AI" &&
+        document.querySelector(".project-panel").textContent.includes("DistroKid"),
+    ),
+    "Compact card opens its own panel",
   );
+  await escape(page);
+  await sleep(450);
   check(
     await page.eval(() => {
       const values = [...document.querySelectorAll(".stats-row dd")].map((d) =>

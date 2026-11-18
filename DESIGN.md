@@ -20,8 +20,15 @@ one factual reading), and the Path timeline in About. Project entries are number
 - Stats: real numbers only (2M+ views, 3 extensions, 1 Android app, 2 years in
   email marketing). They count up once over 600ms like an instrument settling;
   with reduced motion the final value is rendered directly.
-- Project entries: Problem → Built → Result (only when real) → links. Only
-  projects with real screenshots open a dialog; artwork is non-interactive.
+- Featured projects are case studies: copy left (number, category, title,
+  problem, three "What I built" bullets, result, store buttons), the real product
+  right in a CSS device frame: a phone carousel for Wortsuche, a browser window
+  with one tab per extension. A thin orange gauge fills as the case study scrolls
+  past. The device enters with a 0.96 → 1 scale, then has ≤20px parallax and a
+  ≤4° pointer tilt on fine pointers. Children stagger by 80ms, 250–600ms ease-out.
+- Marketing work uses two compact cards (icon, summary, real metric, links); the
+  card lifts 4px and its border turns orange on hover.
+- Details open a native modal side panel from the right with a blurred backdrop.
 - Motion: reveals and the section-rule draw-in run 600ms; hover lifts are
   200–300ms. All of it is disabled by `prefers-reduced-motion`.
 

@@ -45,37 +45,81 @@ export const home = {
   ],
 };
 
+export type Media = { src: string; alt: string; width: number; height: number };
+export type ProjectLink = {
+  label: string;
+  href: string;
+  kind?: "play" | "store" | "github";
+};
+// One product inside a project. Featured projects show one entry at a time.
+export type ProjectEntry = {
+  name: string;
+  problem: string;
+  built: string[];
+  result?: string;
+  links: ProjectLink[];
+  shots: Media[];
+};
 export type Project = {
   id: string;
   title: string;
   category: string;
   group: "products" | "marketing";
-  featured?: boolean;
-  media?: { src: string; alt: string; width: number; height: number };
-  problem: string;
-  built: string;
-  result?: string;
-  links: { label: string; href: string }[];
+  frame?: "phone" | "browser";
+  summary: string;
+  metric?: string;
+  entries: ProjectEntry[];
 };
 
-// Facts and links only, never invented outcomes. Add real screenshots through media.
+const phone = (n: number, alt: string): Media => ({
+  src: `/media/wortsuche/screen-${n}.webp`,
+  alt,
+  width: 600,
+  height: 1334,
+});
+const browser = (file: string, alt: string, width = 1280, height = 800): Media => ({
+  src: `/media/${file}`,
+  alt,
+  width,
+  height,
+});
+
+// Facts and links only, never invented outcomes. Screenshots are real listing images.
 export const projects: Project[] = [
   {
     id: "wortsuche",
     title: "Wortsuche",
     category: "Android app, Flutter",
     group: "products",
-    featured: true,
-    // TODO: real phone screenshots (add `media`, files in public/media/).
-    problem: "Vocabulary lists are a dull way to learn German words.",
-    built:
-      "A Flutter app for Android that turns German vocabulary into word-search puzzles, with offline words and locally stored progress. Concept, development, and release.",
-    result: "Released on Google Play. GEO optimization ongoing.",
-    links: [
-      // TODO: Google Play link, e.g. { label: "Google Play", href: "https://play.google.com/store/apps/details?id=..." }
+    frame: "phone",
+    summary: "Learning German vocabulary through word search.",
+    entries: [
       {
-        label: "Privacy information",
-        href: "https://github.com/idmossab/wortsuche-privacy",
+        name: "Wortsuche",
+        problem: "Vocabulary lists are a dull way to learn German words.",
+        built: [
+          "Word-search puzzles across four levels, A1 to B2, with themed stages.",
+          "Every found word opens its meaning and example sentences, in English or Arabic.",
+          "Works offline and keeps progress on the device.",
+        ],
+        result: "Released on Google Play. GEO optimization ongoing.",
+        links: [
+          {
+            label: "Get it on Google Play",
+            href: "https://play.google.com/store/apps/details?id=com.idmossab.wortsuche",
+            kind: "play",
+          },
+          {
+            label: "Privacy policy",
+            href: "https://github.com/idmossab/wortsuche-privacy",
+          },
+        ],
+        shots: [
+          phone(2, "Wortsuche home screen with the level choice, A1 to B2"),
+          phone(1, "Stage list for level A1, starting with the Obst stage"),
+          phone(3, "Word-search grid with Banane and Mango found, and the meaning of die Banane in English"),
+          phone(4, "The same puzzle with the meaning of die Banane in Arabic"),
+        ],
       },
     ],
   },
@@ -84,36 +128,78 @@ export const projects: Project[] = [
     title: "Chrome extensions",
     category: "Browser tools",
     group: "products",
-    featured: true,
-    media: {
-      src: "/media/inspector-console.png",
-      alt: "Smart Error Inspector showing a runtime exception on a local test page",
-      width: 1280,
-      height: 800,
-    },
-    problem:
-      "Small browser chores cost time every day: noisy console errors, repeated form clicks, checking prayer times.",
-    built:
-      "Smart Error Inspector groups and copies console and network errors. Auto Radio Button fills YES/NO forms. Prayer Timer shows prayer times with notifications.",
-    result:
-      "3 extensions. Smart Error Inspector and Auto Radio Button are live on the Chrome Web Store.",
-    links: [
+    frame: "browser",
+    summary: "Smart Error Inspector, Auto Radio Button, and Prayer Timer.",
+    entries: [
       {
-        label: "Smart Error Inspector",
-        href: "https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod",
+        name: "Smart Error Inspector",
+        problem: "Browser console errors are noisy and hard to share.",
+        built: [
+          "Captures console messages, runtime exceptions, and failed network requests.",
+          "Groups repeated errors with occurrence counts.",
+          "Copies an error report in one click.",
+        ],
+        result: "Live on the Chrome Web Store.",
+        links: [
+          {
+            label: "Chrome Web Store",
+            href: "https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod",
+            kind: "store",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/idmossab/Smart-Error-Inspector",
+            kind: "github",
+          },
+        ],
+        shots: [
+          browser("inspector-console.png", "Smart Error Inspector showing a runtime error on a local test page"),
+          browser("inspector-details.png", "Smart Error Inspector showing a 401 response from a login request"),
+          browser("inspector-panel.png", "Smart Error Inspector inactive outside local development URLs"),
+        ],
       },
       {
-        label: "Auto Radio Button",
-        href: "https://chromewebstore.google.com/detail/auto-radio-button/mgcpdmfbjnfhaglmghdehpdlndcihkjo",
+        name: "Auto Radio Button",
+        problem: "Long forms full of YES/NO questions mean the same click again and again.",
+        built: [
+          "Detects YES/NO radio options on the current page.",
+          "Selects YES automatically when a form contains YES/NO options.",
+          "Shows whether it is active right in the popup.",
+        ],
+        result: "Live on the Chrome Web Store.",
+        links: [
+          {
+            label: "Chrome Web Store",
+            href: "https://chromewebstore.google.com/detail/auto-radio-button/mgcpdmfbjnfhaglmghdehpdlndcihkjo",
+            kind: "store",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/idmossab/Auto-Radio-Button",
+            kind: "github",
+          },
+        ],
+        shots: [
+          browser("auto-radio.png", "Auto Radio Button selecting YES options on a sample form", 640, 400),
+        ],
       },
-      // TODO: Prayer Timer Chrome Web Store link; replace the privacy link below.
       {
-        label: "Prayer Timer (privacy)",
-        href: "https://github.com/idmossab/prayer-timer-privacy",
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/idmossab",
+        name: "Prayer Timer",
+        problem: "Checking prayer times means leaving the browser for another app.",
+        built: [
+          "Shows today's prayer times in the browser.",
+          "Detects the location automatically, or lets you pick a city.",
+          "Sends a notification at prayer time.",
+        ],
+        links: [
+          // TODO: Prayer Timer Chrome Web Store link: { label: "Chrome Web Store", href: "...", kind: "store" }
+          {
+            label: "Privacy policy",
+            href: "https://github.com/idmossab/prayer-timer-privacy",
+          },
+        ],
+        // TODO: Prayer Timer screenshots (the tab shows a labelled empty state until then).
+        shots: [],
       },
     ],
   },
@@ -122,25 +208,46 @@ export const projects: Project[] = [
     title: "Content production with AI",
     category: "Video and audio",
     group: "marketing",
-    problem:
-      "Regular video and audio for four platforms needs a fast, repeatable production process.",
-    built:
-      "AI-made videos and audio for YouTube, TikTok, Instagram, and Facebook, promoted with YouTube Ads and distributed via DistroKid.",
-    result: "Over 2 million views.",
-    // TODO: channel links (YouTube, TikTok, Instagram, Facebook).
-    links: [],
+    summary: "AI-made videos and audio for YouTube, TikTok, Instagram, and Facebook.",
+    metric: "2M+ views",
+    entries: [
+      {
+        name: "Content production with AI",
+        problem:
+          "Regular video and audio for four platforms needs a fast, repeatable production process.",
+        built: [
+          "Videos and audio produced with AI tools.",
+          "Published on YouTube, TikTok, Instagram, and Facebook.",
+          "Promoted with YouTube Ads; music distributed via DistroKid.",
+        ],
+        result: "Over 2 million views.",
+        // TODO: channel links (YouTube, TikTok, Instagram, Facebook).
+        links: [],
+        shots: [],
+      },
+    ],
   },
   {
     id: "ecommerce",
     title: "E-commerce campaigns",
     category: "Paid social",
     group: "marketing",
-    // TODO: start year, e.g. "Since 20XX", and a result only if you have a real number.
-    problem:
-      "Cash-on-delivery products have to reach buyers on the channels they already use.",
-    built:
-      "Cash-on-delivery (COD) campaigns with Facebook, Instagram, and WhatsApp ads.",
-    links: [],
+    summary: "Cash-on-delivery campaigns with Facebook, Instagram, and WhatsApp ads.",
+    // TODO: start year, e.g. "Since 20XX", and a metric only if you have a real number.
+    entries: [
+      {
+        name: "E-commerce campaigns",
+        problem:
+          "Cash-on-delivery products have to reach buyers on the channels they already use.",
+        built: [
+          "Cash-on-delivery (COD) campaigns.",
+          "Ads on Facebook and Instagram.",
+          "Ads on WhatsApp.",
+        ],
+        links: [],
+        shots: [],
+      },
+    ],
   },
 ];
 
