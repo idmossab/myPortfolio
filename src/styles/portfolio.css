@@ -2727,25 +2727,81 @@ a:focus-visible {
   outline-offset: 2px;
   border-radius: 4px;
 }
-/* A straight thin line under the links; a short orange segment slides to the active link. */
+/* The line bends around a small black hole that marks the active link. */
 .nav-track {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 1px;
-  background: rgba(244, 241, 235, 0.25);
+  bottom: -16px; /* puts the line 8px under the link labels */
+  height: 24px;
   pointer-events: none;
 }
-.nav-segment {
+.nav-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.nav-line path {
+  fill: none;
+  stroke: rgba(244, 241, 235, 0.25);
+  stroke-width: 1;
+}
+.nav-hole {
   position: absolute;
   left: 0;
-  top: -0.5px;
-  width: 100px;
+  top: 4px;
+}
+.nav-hole > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.nav-halo {
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(circle, rgba(255, 91, 53, 0.42) 0%, rgba(255, 91, 53, 0.12) 45%, transparent 70%);
+  animation: hole-pulse 3.2s ease-in-out infinite;
+}
+.nav-ring {
+  width: 22px;
+  height: 22px;
+  /* Accretion disk: an uneven bright ring, so its slow rotation is visible. */
+  background: conic-gradient(from 0deg, #ffb48f, var(--accent) 30%, #7a2410 55%, var(--accent) 80%, #ffb48f);
+  -webkit-mask: radial-gradient(circle, transparent 8.5px, #000 9px, #000 10.5px, transparent 11px);
+  mask: radial-gradient(circle, transparent 8.5px, #000 9px, #000 10.5px, transparent 11px);
+  box-shadow: 0 0 10px rgba(255, 91, 53, 0.55);
+  animation: hole-spin 7s linear infinite;
+}
+.nav-disc {
+  width: 16px;
+  height: 16px;
+  background: #000;
+}
+.nav-hole > .nav-trail {
+  left: 0;
+  top: -1px;
+  width: 44px;
   height: 2px;
   border-radius: 1px;
-  background: var(--accent);
-  transform-origin: center;
+  background: linear-gradient(to right, var(--accent), transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+@keyframes hole-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+@keyframes hole-pulse {
+  50% {
+    opacity: 0.65;
+  }
 }
 .header-actions {
   display: flex;
@@ -2926,16 +2982,17 @@ a:focus-visible {
     transform: none;
     transition-delay: calc(var(--i) * 40ms + 60ms);
   }
-  /* Active link: a short orange bar on its left. */
+  /* Active link: a small black hole dot (black disc, orange ring). */
   .navigation a[aria-current]::before {
     content: "";
     position: absolute;
-    left: 0;
+    left: 3px;
     top: 50%;
-    width: 12px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--accent);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px rgba(255, 91, 53, 0.6);
     transform: translateY(-50%);
   }
   .nav-track {

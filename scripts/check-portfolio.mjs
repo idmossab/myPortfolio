@@ -825,7 +825,7 @@ try {
   await bar.goto(url, { settleMs: 1200 });
   const marker = () =>
     bar.eval(() => {
-      const d = document.querySelector(".nav-segment").getBoundingClientRect();
+      const d = document.querySelector(".nav-disc").getBoundingClientRect();
       const header = document.querySelector(".site-header");
       return {
         x: d.left + d.width / 2,
@@ -850,7 +850,7 @@ try {
   let m = await marker();
   check(
     Math.abs(m.x - m.links[0]) < 3 && m.active === "Home" && !m.scrolled && m.glass === "0",
-    "Top of page: transparent navbar, orange segment under Home",
+    "Top of page: transparent navbar, marker under 01 Home",
   );
   const mid = await bar.eval(() => {
     const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY - 180;
@@ -859,13 +859,13 @@ try {
   await scrollInSteps(mid);
   m = await marker();
   check(
-    Math.abs(m.x - m.links[1]) < 3 && m.active === "Projects" && m.scrolled && m.glass === "1",
-    "In Projects the segment slides under Projects; glass background",
+    m.x > m.links[1] + 20 && m.x < m.links[2] - 20 && m.active === "Projects" && m.scrolled && m.glass === "1",
+    "Mid-scroll the marker glides between Projects and About; glass background",
   );
   const aboutTop = await bar.eval(() => document.getElementById("about").getBoundingClientRect().top + scrollY - 170);
   await scrollInSteps(aboutTop);
   m = await marker();
-  check(Math.abs(m.x - m.links[2]) < 3 && m.active === "About", "At the About section the segment sits under About");
+  check(Math.abs(m.x - m.links[2]) < 3 && m.active === "About", "At the About section the marker sits under 03 About");
   for (let y = aboutTop; y > aboutTop - 1500; y -= 300) {
     await bar.eval((y) => scrollTo({ top: y, behavior: "instant" }), y);
     await sleep(40);
@@ -876,10 +876,30 @@ try {
   }
   await sleep(400);
   check((await marker()).headerTop >= -10, "The navbar never hides while scrolling down or up");
+  const contactCenter = await bar.eval(() => {
+    const r = document.querySelector('nav a[href="#contact"]').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  const beforeHover = (await marker()).x;
+  await bar.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...contactCenter });
+  await sleep(900);
+  m = await marker();
+  check(
+    Math.abs(m.x - m.links[3]) < 3 && m.active !== "Contact" &&
+      (await bar.eval(() => {
+        const d = document.querySelector(".nav-line path").getAttribute("d");
+        return / C/.test(d) && document.querySelector(".nav-track").getAttribute("aria-hidden") === "true";
+      })),
+    "Hovering Contact pulls the black hole under it (active link unchanged); the line bends around it",
+  );
+  await bar.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 700, y: 600 });
+  await sleep(900);
+  m = await marker();
+  check(Math.abs(m.x - beforeHover) < 3, "Leaving the links returns the black hole to its scroll position");
   await click(bar, 'nav a[href="#contact"]');
   await sleep(1800);
   m = await marker();
-  check(Math.abs(m.x - m.links[3]) < 3 && m.active === "Contact", "Clicking Contact scrolls there and the segment follows");
+  check(Math.abs(m.x - m.links[3]) < 3 && m.active === "Contact", "Clicking Contact scrolls there and the black hole follows");
   await bar.setViewport({ width: 375, height: 812, mobile: true });
   await bar.eval(() => scrollTo({ top: 0, behavior: "instant" }));
   await sleep(500);
@@ -897,12 +917,13 @@ try {
         getComputedStyle(document.querySelector("nav")).visibility === "visible" &&
         links.every((a) => a.getBoundingClientRect().width > innerWidth - 60) &&
         getComputedStyle(current, "::before").content === '""' &&
+        getComputedStyle(current, "::before").borderRadius === "50%" &&
         getComputedStyle(links[0]).fontSize === "18px" &&
         getComputedStyle(document.querySelector(".nav-lang-mobile")).display === "flex" &&
         getComputedStyle(document.querySelector(".menu-icon svg:last-child")).opacity === "1"
       );
     }),
-    "Phone menu opens full width, stacked (18px), active marker, language switch at the bottom",
+    "Phone menu opens full width, stacked (18px), black hole dot on the active link, language switch at the bottom",
   );
   const lang = await browser.newPage({ width: 1440, height: 900 });
   await lang.goto(url, { settleMs: 1000 });
@@ -1095,11 +1116,15 @@ try {
   await sleep(300);
   check(
     await calmDesktop.eval(() => {
-      const d = document.querySelector(".nav-segment").getBoundingClientRect();
+      const d = document.querySelector(".nav-disc").getBoundingClientRect();
       const a = document.querySelector("nav [aria-current]").getBoundingClientRect();
-      return Math.abs(d.left + d.width / 2 - (a.left + a.width / 2)) < 2;
+      return (
+        Math.abs(d.left + d.width / 2 - (a.left + a.width / 2)) < 2 &&
+        getComputedStyle(document.querySelector(".nav-trail")).opacity === "0" &&
+        getComputedStyle(document.querySelector(".nav-ring")).animationName === "none"
+      );
     }),
-    "Reduced motion: the segment sits on the active link",
+    "Reduced motion: the black hole sits on the active link; no trail, no rotation",
   );
 
   await calm.screenshot({ path: `${output}/390-reduced-motion.jpg` });
