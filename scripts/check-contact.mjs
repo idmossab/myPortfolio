@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer } from "vite";
-import { Browser, sleep } from "../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs";
+import { Browser, sleep } from "./lib/cdp.mjs";
 
 const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:4173/";
 const output = ".taste-skill/qa/contact";

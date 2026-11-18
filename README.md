@@ -58,13 +58,12 @@ pnpm check:browser
 ```
 
 Set `PORTFOLIO_URL` to use a different running local server. The checks require an
-installed Chrome/Chromium/Edge and use the project’s existing design-skill CDP
-helper. Reports and screenshots go to `.taste-skill/qa/`, ignored by Git.
+installed Chrome/Chromium/Edge and use the CDP helper in `scripts/lib/cdp.mjs`. Reports and screenshots go to `.taste-skill/qa/`, ignored by Git.
 They cover five viewport sizes, real anchors and active navigation, filters,
 project dialogs, native screenshot enlargement, keyboard closing/focus restoration,
 mobile navigation, continuous-motion controls, offscreen suspension, and reduced
 motion. See `docs/verification.md` for the checks actually run and their limits.
 
-`pnpm-lock.yaml` is retained. No new runtime dependencies were added, and
-`node_modules` remains ignored and untracked. The unused original component
-library is retained; it does not ship in the application bundle.
+`pnpm-lock.yaml` is retained. Runtime dependencies are limited to what `src/`
+imports: React, Motion, lucide-react, and three.js with its React bindings.
+Run `pnpm typecheck` for a TypeScript check.

@@ -32,3 +32,7 @@ pnpm-debug.log*
 .taste-skill/before-approved/
 # Obtain the unmodified licensed font through scripts/prepare-fonts.mjs
 /public/fonts/Satoshi-Variable.woff2
+
+# Local agent skills and design-audit output
+.agents/
+.taste-skill/

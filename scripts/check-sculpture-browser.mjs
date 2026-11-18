@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import {
   Browser,
   sleep,
-} from "../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs";
+} from "./lib/cdp.mjs";
 import {
   waitForSculpture,
   sculptureSnapshot,

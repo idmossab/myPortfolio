@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { sleep } from "../../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs";
+import { sleep } from "./cdp.mjs";
 
 export async function waitForSculpture(page, timeoutMs = 20000) {
   const start = Date.now();

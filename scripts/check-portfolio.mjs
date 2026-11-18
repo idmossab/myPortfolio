@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import {
   Browser,
   sleep,
-} from "../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs";
+} from "./lib/cdp.mjs";
 
 const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:4173/";
 const output = ".taste-skill/qa";

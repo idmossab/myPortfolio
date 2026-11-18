@@ -1,3 +1,4 @@
+// Copied from the design-taste-frontend skill (Leonxlnx/taste-skill, see skills-lock.json) so checks run without .agents/.
 // Zero-dependency Chrome DevTools Protocol client.
 // Drives an installed Chrome / Edge / Chromium in headless mode over Node's built-in WebSocket.
 // Requires Node 22+. No npm install.
