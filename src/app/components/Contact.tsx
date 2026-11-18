@@ -109,13 +109,19 @@ export function Contact() {
         <div className="contact-layout">
           <motion.div className="contact-copy" initial={false} whileInView={entrance}
             viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }}>
-            <p className="contact-eyebrow">Get in touch</p>
+            <p className="section-overline">
+              <span className="section-number">04</span>
+              Contact
+              <span className="section-rule" aria-hidden="true" />
+              <span className="section-reading">Open to work</span>
+            </p>
             <h2 id="contact-title" className="contact-title">
               <span>Have something</span>
               <span className="accent-text">in mind?</span>
             </h2>
             <p className="contact-introduction">
-              Let’s turn a useful idea into a thoughtful digital product.
+              Open to part-time roles in email marketing in Germany. I also
+              take on product and automation projects.
             </p>
             <p className="location contact-location">
               <MapPin size={24} aria-hidden="true" />{profile.location}
@@ -149,7 +155,7 @@ export function Contact() {
                   <div className="contact-field">
                     <label htmlFor="contact-message">Message</label>
                     <textarea id="contact-message" name="message" rows={4} required maxLength={10000}
-                      placeholder="Tell me a little about your idea..."
+                      placeholder="Tell me about the role or project..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? "contact-message-error" : undefined}
                       onChange={() => edit("message")} />
@@ -194,7 +200,7 @@ export function Contact() {
         <div className="contact-motif" aria-hidden="true"><BrandMark /></div>
         <footer className="contact-footer">
           <a href="#home">{profile.name}</a>
-          <p>{profile.role}</p>
+          <p>{profile.headline}</p>
           <a className="contact-back-top" href="#home" onClick={backToTop}>Back to top<ArrowUp size={20} aria-hidden="true" /></a>
         </footer>
       </div>

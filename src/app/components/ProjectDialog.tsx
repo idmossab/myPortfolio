@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Project } from "../../content/portfolio";
 import { ProductScreenshots } from "./ProductScreenshots";
+import { ProjectFacts } from "./Projects";
 
 export function ProjectDialog({
   project,
@@ -49,13 +50,8 @@ export function ProjectDialog({
             </button>
           </div>
           <h2 id="project-dialog-title">{project.title}</h2>
-          <p className="dialog-description">{project.description}</p>
-          <p className="project-status">{project.status}</p>
           <div className="project-detail-copy">
-            <h3>The project</h3>
-            <p>{project.overview}</p>
-            <h3>My contribution</h3>
-            <p>{project.contribution}</p>
+            <ProjectFacts project={project} />
           </div>
           {project.id === "extensions" ? (
             <ProductScreenshots />
@@ -71,21 +67,6 @@ export function ProjectDialog({
                 />
               </figure>
             )
-          )}
-          {project.links.length > 0 && (
-            <div className="project-source-links">
-              {project.links.map((link) => (
-                <a
-                  href={link.href}
-                  key={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.label}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
           )}
         </div>
       )}

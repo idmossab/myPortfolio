@@ -123,7 +123,12 @@ export function About() {
           </div>
         </div>
         <div className="about-content">
-          <p className="section-overline">{about.label}</p> {/* taste-skill-ignore: the approved reference requires this label. */}
+          <p className="section-overline">
+            <span className="section-number">03</span>
+            {about.label}
+            <span className="section-rule" aria-hidden="true" />
+            <span className="section-reading">2017 – present</span>
+          </p>
           <h2 id="about-title" className="about-title">
             {about.heading[0]}
             <span>{about.heading[1]}</span>
@@ -132,6 +137,15 @@ export function About() {
             <p>{about.biography}</p>
             <p className="about-approach">{about.approach}</p>
           </div>
+          <ol className="about-path" aria-label="My path">
+            {about.path.map((step) => (
+              <li key={step.title}>
+                <span className="path-year">{step.year}</span>
+                <strong>{step.title}</strong>
+                <span>{step.lesson}</span>
+              </li>
+            ))}
+          </ol>
           <CvActions />
           <div className="about-background-columns">
             <BackgroundColumn title="Experience" entries={about.experience} />

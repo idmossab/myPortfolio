@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const images = [
+const images: { file: string; text: string; width?: number; height?: number }[] = [
   {
     file: "inspector-console.png",
     text: "A runtime error on a local test page.",
@@ -12,6 +12,12 @@ const images = [
   {
     file: "inspector-panel.png",
     text: "Inactive outside local development URLs.",
+  },
+  {
+    file: "auto-radio.png",
+    text: "Auto Radio Button selecting YES/NO options on a sample form.",
+    width: 640,
+    height: 400,
   },
 ];
 export function ProductScreenshots() {
@@ -39,8 +45,8 @@ export function ProductScreenshots() {
               <img
                 src={`/media/${image.file}`}
                 alt={image.text}
-                width="1280"
-                height="800"
+                width={image.width ?? 1280}
+                height={image.height ?? 800}
                 loading="lazy"
                 decoding="async"
               />
@@ -50,15 +56,8 @@ export function ProductScreenshots() {
         ))}
       </div>
       <p className="screenshot-source">
-        Actual screenshots from the{" "}
-        <a
-          href="https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          store listing
-        </a>
-        . Select to enlarge.
+        Actual screenshots from the Chrome Web Store listings. Select to
+        enlarge.
       </p>
       <dialog
         ref={dialog}
@@ -95,8 +94,8 @@ export function ProductScreenshots() {
           <img
             src={`/media/${images[selected].file}`}
             alt={images[selected].text}
-            width="1280"
-            height="800"
+            width={images[selected].width ?? 1280}
+            height={images[selected].height ?? 800}
           />
         )}
       </dialog>

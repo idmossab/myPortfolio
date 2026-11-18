@@ -1,6 +1,35 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { animate, useInView } from "motion/react";
 import { home, profile } from "../../content/portfolio";
 import { RibbonSculpture } from "./RibbonSculpture";
+
+const reduceMotion = () =>
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
+
+// Settles from 0 like an instrument reading; shows the final value without motion.
+function CountUp({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const [shown, setShown] = useState(() =>
+    reduceMotion() || !("IntersectionObserver" in window) ? String(value) : "0",
+  );
+  useEffect(() => {
+    if (!inView || reduceMotion()) return setShown(String(value));
+    const controls = animate(0, value, {
+      duration: 0.6,
+      ease: "easeOut",
+      onUpdate: (v) => setShown(v.toFixed(1)),
+      onComplete: () => setShown(String(value)),
+    });
+    return () => controls.stop();
+  }, [inView, value]);
+  return (
+    <span ref={ref} aria-hidden="true">
+      {shown}
+    </span>
+  );
+}
 
 export function Hero() {
   return (
@@ -45,9 +74,22 @@ export function Hero() {
           </svg>
         </div>
       </section>
+      <section className="stats-row" aria-label="In numbers">
+        <dl className="page-width">
+          {home.stats.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd aria-label={`${stat.value}${stat.unit ? ` ${stat.unit}` : ""}`}>
+                <CountUp value={stat.value} />
+                {stat.unit && <small aria-hidden="true">{stat.unit}</small>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <section
         className="process-strip"
-        aria-label="From understanding to a useful product"
+        aria-label="How I work"
       >
         <ol className="page-width">
           {home.steps.map((step, index) => (

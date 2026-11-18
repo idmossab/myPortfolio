@@ -14,7 +14,7 @@ export function useSectionMotion() {
     );
     document
       .querySelectorAll(
-        ".process-strip li, .featured-project, .projects-heading, .about-composition, .about-process li",
+        ".section-overline, .stats-row dl > div, .process-strip li, .featured-project, .projects-heading, .additional-work, .about-composition, .about-path li",
       )
       .forEach((element) => observer.observe(element));
     return () => observer.disconnect();

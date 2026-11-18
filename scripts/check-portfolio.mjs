@@ -293,23 +293,16 @@ try {
     ),
     "Marketing filter shows the content and e-commerce entries",
   );
-  await click(page, ".marketing-project");
   check(
-    await page.eval(
-      () =>
-        document.querySelector(".project-dialog").open &&
-        document.querySelector("#project-dialog-title").textContent ===
-          "Content production with AI" &&
-        document
-          .querySelector(".project-detail-copy")
-          .textContent.includes("DistroKid"),
+    await page.eval(() =>
+      [...document.querySelectorAll(".marketing-project")].every(
+        (card) =>
+          card.querySelector(".project-facts") &&
+          !card.querySelector("button"),
+      ) &&
+      document.querySelector(".marketing-project").textContent.includes("DistroKid"),
     ),
-    "Content detail shows the real scope",
-  );
-  await escape(page);
-  check(
-    await page.eval(() => !document.querySelector(".project-dialog").open),
-    "Escape closes project details",
+    "Marketing cards show problem, build and result inline",
   );
   await click(page, ".project-filters button:first-child");
   await page.eval(() =>
@@ -328,12 +321,12 @@ try {
   check(
     await page.eval(
       () =>
-        document.querySelectorAll(".screenshot-gallery img").length === 3 &&
-        [...document.querySelectorAll(".screenshot-gallery img")].every((i) =>
-          i.getAttribute("src").includes("inspector-"),
-        ),
+        [...document.querySelectorAll(".screenshot-gallery img")]
+          .map((i) => i.getAttribute("src").replace("/media/", ""))
+          .join() ===
+        "inspector-console.png,inspector-details.png,inspector-panel.png,auto-radio.png",
     ),
-    "Inspector detail uses three real store screenshots",
+    "Extensions detail uses the four real store screenshots",
   );
   await press(page, "Tab", "Tab", 9, 8);
   check(
@@ -384,37 +377,35 @@ try {
     ),
     "Project Escape restores trigger focus and page scrolling",
   );
-  await click(page, ".project-action");
+  check(
+    await page.eval(() => {
+      const row = document.querySelector(".featured-project");
+      return (
+        row.querySelector("h3").textContent === "Wortsuche" &&
+        !row.querySelector("img, button") &&
+        row.querySelector(".word-artwork[role='img']") !== null
+      );
+    }),
+    "Wortsuche shows labelled artwork, no fake screenshots or empty dialog",
+  );
+  check(
+    await page.eval(() => {
+      const values = [...document.querySelectorAll(".stats-row dd")].map((d) =>
+        d.getAttribute("aria-label"),
+      );
+      return values.join() === "2 M+,3,1,2 yrs";
+    }),
+    "Stats row settles on the real numbers",
+  );
   check(
     await page.eval(
       () =>
-        document.querySelector("#project-dialog-title").textContent ===
-          "Wortsuche" &&
-        !document.querySelector(".project-dialog img"),
+        [...document.querySelectorAll(".about-path strong")]
+          .map((e) => e.textContent)
+          .join() === "Physics,Diagnostics,Software,Marketing",
     ),
-    "Wortsuche does not invent app screenshot evidence",
+    "About path lists physics, diagnostics, software, marketing",
   );
-  await escape(page);
-  for (const title of ["E-commerce campaigns"]) {
-    await page.eval(
-      (title) =>
-        [...document.querySelectorAll(".additional-project")]
-          .find((e) => e.textContent.includes(title))
-          .click(),
-      title,
-    );
-    await sleep(100);
-    check(
-      await page.eval(
-        (title) =>
-          document.querySelector(".project-dialog").open &&
-          document.querySelector("#project-dialog-title").textContent === title,
-        title,
-      ),
-      `${title} opens its own details`,
-    );
-    await escape(page);
-  }
   await page.setViewport({ width: 390, height: 844, mobile: true });
   await page.eval(() => scrollTo({ top: 0, behavior: "instant" }));
   await click(page, ".menu-toggle");
@@ -475,6 +466,15 @@ try {
         document.querySelector(".motion-control").disabled,
     ),
     "Reduced motion keeps all content visible with no running animations",
+  );
+  check(
+    await calm.eval(
+      () =>
+        [...document.querySelectorAll(".stats-row dd > span")]
+          .map((e) => e.textContent)
+          .join() === "2,3,1,2",
+    ),
+    "Reduced motion shows final stats without counting",
   );
   await calm.screenshot({ path: `${output}/390-reduced-motion.jpg` });
   check(

@@ -16,23 +16,32 @@ export const profile = {
 export const home = {
   introduction:
     "I’m Mossab. I connect technology and marketing and build digital products from idea to launch.",
-  process: ["Understand", "Prioritize", "Build", "Improve"],
+  process: ["Diagnose", "Model", "Build", "Measure"],
   steps: [
     {
-      title: "Understand the need",
-      description:
-        "I start by listening, exploring context, and real user problems.",
+      title: "Diagnose",
+      description: "Find the real problem before choosing a solution.",
     },
     {
-      title: "Choose what matters",
+      title: "Model",
       description:
-        "I focus on the biggest opportunities and make clear, pragmatic decisions.",
+        "Plan the simplest version that could work, and decide what to measure.",
     },
     {
-      title: "Build and improve",
-      description:
-        "I turn ideas into real products and iterate based on what’s real, not guesswork.",
+      title: "Build",
+      description: "Ship a working product people can actually use.",
     },
+    {
+      title: "Measure",
+      description: "Read the results, keep what works, and fix what doesn’t.",
+    },
+  ],
+  // Real numbers only. Each one is backed by a project or a CV entry below.
+  stats: [
+    { value: 2, unit: "M+", label: "views on AI-made content" },
+    { value: 3, unit: "", label: "Chrome extensions" },
+    { value: 1, unit: "", label: "Android app on Google Play" },
+    { value: 2, unit: "yrs", label: "in email marketing" },
   ],
 };
 
@@ -41,12 +50,11 @@ export type Project = {
   title: string;
   category: string;
   group: "products" | "marketing";
-  description: string;
   featured?: boolean;
   media?: { src: string; alt: string; width: number; height: number };
-  status: string;
-  overview: string;
-  contribution: string;
+  problem: string;
+  built: string;
+  result?: string;
   links: { label: string; href: string }[];
 };
 
@@ -55,16 +63,14 @@ export const projects: Project[] = [
   {
     id: "wortsuche",
     title: "Wortsuche",
-    category: "Android app · Flutter",
+    category: "Android app, Flutter",
     group: "products",
     featured: true,
-    description: "Learning German vocabulary through word search.",
-    status: "Released on Google Play",
     // TODO: real phone screenshots (add `media`, files in public/media/).
-    overview:
-      "An Android app built with Flutter for learning German vocabulary through word search. Its public privacy information describes offline vocabulary and locally stored progress.",
-    contribution:
-      "Concept, development, and release on Google Play. GEO optimization is ongoing.",
+    problem: "Vocabulary lists are a dull way to learn German words.",
+    built:
+      "A Flutter app for Android that turns German vocabulary into word-search puzzles, with offline words and locally stored progress. Concept, development, and release.",
+    result: "Released on Google Play. GEO optimization ongoing.",
     links: [
       // TODO: Google Play link, e.g. { label: "Google Play", href: "https://play.google.com/store/apps/details?id=..." }
       {
@@ -79,19 +85,18 @@ export const projects: Project[] = [
     category: "Browser tools",
     group: "products",
     featured: true,
-    description:
-      "Smart Error Inspector, Auto Radio Button, and Prayer Timer.",
     media: {
       src: "/media/inspector-console.png",
       alt: "Smart Error Inspector showing a runtime exception on a local test page",
       width: 1280,
       height: 800,
     },
-    status: "Published on the Chrome Web Store",
-    overview:
-      "Smart Error Inspector makes console messages, runtime exceptions, and network failures easier to inspect, group, and copy. Auto Radio Button detects and selects YES/NO radio options to speed up repetitive form work. Prayer Timer shows prayer times with location detection, manual city selection, and notifications.",
-    contribution:
-      "Independent product work on all three: concept, AI-assisted development, testing, store release, and iteration.",
+    problem:
+      "Small browser chores cost time every day: noisy console errors, repeated form clicks, checking prayer times.",
+    built:
+      "Smart Error Inspector groups and copies console and network errors. Auto Radio Button fills YES/NO forms. Prayer Timer shows prayer times with notifications.",
+    result:
+      "3 extensions. Smart Error Inspector and Auto Radio Button are live on the Chrome Web Store.",
     links: [
       {
         label: "Smart Error Inspector",
@@ -103,7 +108,7 @@ export const projects: Project[] = [
       },
       // TODO: Prayer Timer Chrome Web Store link; replace the privacy link below.
       {
-        label: "Prayer Timer (privacy information)",
+        label: "Prayer Timer (privacy)",
         href: "https://github.com/idmossab/prayer-timer-privacy",
       },
       {
@@ -115,30 +120,26 @@ export const projects: Project[] = [
   {
     id: "content",
     title: "Content production with AI",
-    category: "Video · audio · social",
+    category: "Video and audio",
     group: "marketing",
-    description:
-      "AI-made videos and audio for YouTube, TikTok, Instagram, and Facebook.",
-    status: "Over 2 million views",
-    overview:
-      "Videos and audio produced with AI tools and published on YouTube, TikTok, Instagram, and Facebook, with over 2 million views.",
-    contribution:
-      "Production and publishing, YouTube Ads, and music distribution via DistroKid.",
+    problem:
+      "Regular video and audio for four platforms needs a fast, repeatable production process.",
+    built:
+      "AI-made videos and audio for YouTube, TikTok, Instagram, and Facebook, promoted with YouTube Ads and distributed via DistroKid.",
+    result: "Over 2 million views.",
     // TODO: channel links (YouTube, TikTok, Instagram, Facebook).
     links: [],
   },
   {
     id: "ecommerce",
     title: "E-commerce campaigns",
-    category: "Paid social · COD",
+    category: "Paid social",
     group: "marketing",
-    description:
-      "Cash-on-delivery campaigns with Facebook, Instagram, and WhatsApp ads.",
-    // TODO: start year, e.g. "Since 20XX".
-    status: "Independent work",
-    overview:
-      "Cash-on-delivery (COD) e-commerce campaigns run with ads on Facebook, Instagram, and WhatsApp.",
-    contribution: "Planning and running the ad campaigns across the three channels.",
+    // TODO: start year, e.g. "Since 20XX", and a result only if you have a real number.
+    problem:
+      "Cash-on-delivery products have to reach buyers on the channels they already use.",
+    built:
+      "Cash-on-delivery (COD) campaigns with Facebook, Instagram, and WhatsApp ads.",
     links: [],
   },
 ];
@@ -164,6 +165,29 @@ export const about = {
     "I turn practical problems into useful digital experiences, combining technology, user experience, and marketing. My work spans apps, websites, browser extensions, and content creation, alongside automation that simplifies repetitive tasks.",
   approach:
     "I use AI-assisted development, with a focus on the decisions, testing, and improvements behind each product.",
+  // Sequence of the path; one lesson each. Years match the entries below.
+  path: [
+    {
+      year: "2017",
+      title: "Physics",
+      lesson: "Form a hypothesis, then trust the measurement.",
+    },
+    {
+      year: "2017",
+      title: "Diagnostics",
+      lesson: "Trace a fault step by step until the cause is proven.",
+    },
+    {
+      year: "2019",
+      title: "Software",
+      lesson: "Turn a fix into something repeatable that ships.",
+    },
+    {
+      year: "2022",
+      title: "Marketing",
+      lesson: "Measure what people actually do, then improve it.",
+    },
+  ],
   experience: [
     {
       title: "Content & product work",

@@ -1,6 +1,68 @@
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../../content/portfolio";
+
+// Screenshots open the detail dialog; artwork is a plain, non-interactive cover.
+function MediaFrame({
+  project,
+  onOpen,
+  children,
+}: {
+  project: Project;
+  onOpen: (project: Project) => void;
+  children: ReactNode;
+}) {
+  return project.media ? (
+    <button
+      className="project-media has-screenshot"
+      onClick={() => onOpen(project)}
+      aria-label={`View ${project.title} screenshots`}
+    >
+      {children}
+    </button>
+  ) : (
+    <div className="project-media is-artwork">{children}</div>
+  );
+}
+
+// Entry numbers within section 02, independent of the active filter.
+const entryNumber = (project: Project) =>
+  `2.${projects.indexOf(project) + 1}`;
+
+export function ProjectFacts({ project }: { project: Project }) {
+  return (
+    <>
+      <dl className="project-facts">
+        <div>
+          <dt>Problem</dt>
+          <dd>{project.problem}</dd>
+        </div>
+        <div>
+          <dt>Built</dt>
+          <dd>{project.built}</dd>
+        </div>
+        {project.result && (
+          <div className="is-result">
+            <dt>Result</dt>
+            <dd>{project.result}</dd>
+          </div>
+        )}
+      </dl>
+      {project.links.length > 0 && (
+        <ul className="project-links">
+          {project.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
 
 export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
   const [filter, setFilter] = useState<"all" | "products" | "marketing">("all");
@@ -16,8 +78,10 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
       aria-labelledby="projects-title"
     >
       <p className="section-overline">
-        <span aria-hidden="true" />
+        <span className="section-number">02</span>
         Selected work
+        <span className="section-rule" aria-hidden="true" />
+        <span className="section-reading">{projects.length} projects</span>
       </p>
       <div className="projects-heading">
         <h2 id="projects-title">
@@ -47,11 +111,7 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
             className={`featured-project ${index % 2 ? "is-reversed" : ""}`}
             key={project.id}
           >
-            <button
-              className={`project-media ${project.media ? "has-screenshot" : "is-artwork"}`}
-              onClick={() => onOpen(project)}
-              aria-label={`View ${project.title} project details`}
-            >
+            <MediaFrame project={project} onOpen={onOpen}>
               <span className="media-caption">
                 {project.media
                   ? "Product screenshot · cropped"
@@ -69,6 +129,7 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
               ) : (
                 <div
                   className="word-artwork"
+                  role="img"
                   aria-label="Typographic project cover, not an app screenshot"
                 >
                   <div className="word-paper">
@@ -102,46 +163,48 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
                   </svg>
                 </div>
               )}
-            </button>
+            </MediaFrame>
             <div className="project-copy">
               <p className="project-index-number">
-                {String(index + 1).padStart(2, "0")}
+                {entryNumber(project)}
                 <span aria-hidden="true" />
               </p>
               <p className="project-category">{project.category}</p>
               <h3>{project.title}</h3>
-              <p className="project-description">{project.description}</p>
-              <button
-                className="project-action"
-                onClick={() => onOpen(project)}
-              >
-                View project
-                <span className="arrow-circle">
-                  <ArrowRight size={22} aria-hidden="true" />
-                </span>
-              </button>
+              <ProjectFacts project={project} />
+              {project.media && (
+                <button
+                  className="project-action"
+                  onClick={() => onOpen(project)}
+                >
+                  View screenshots
+                  <span className="arrow-circle">
+                    <ArrowRight size={22} aria-hidden="true" />
+                  </span>
+                </button>
+              )}
             </div>
           </article>
         ))}
         {additional.length > 0 && (
           <div className="additional-work">
             <div className="additional-label">
-              <span>{filter === "marketing" ? "Marketing" : "03"}</span>
-              <span>Additional work</span>
+              <span>Marketing work</span>
             </div>
             <div className="additional-grid">
               {additional.map((project) => (
-                <button
+                <article
                   className={`additional-project ${project.group === "marketing" ? "marketing-project" : ""}`}
-                  onClick={() => onOpen(project)}
                   key={project.id}
                 >
-                  <span>
-                    <strong>{project.title}</strong>
-                    <span>{project.description}</span>
-                  </span>
-                  <ArrowRight size={20} aria-hidden="true" />
-                </button>
+                  <p className="project-index-number">
+                    {entryNumber(project)}
+                    <span aria-hidden="true" />
+                  </p>
+                  <p className="project-category">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <ProjectFacts project={project} />
+                </article>
               ))}
             </div>
           </div>

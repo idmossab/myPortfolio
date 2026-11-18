@@ -6,6 +6,25 @@ This implementation follows that fixed specification; no new design draw or
 alternative theme was introduced. Employment, freelance work, and collaborations
 remain equally welcome.
 
+## Lab-notebook layer (portfolio v2)
+
+The path physics → vehicle diagnostics → software → marketing shares one habit:
+test, measure, improve. It is expressed with a single device, a measuring scale
+(hairline plus tick marks), used in three places only: the stats row under the
+hero, the section headers (`02 Selected work ——— 4 projects`: number, name, rule,
+one factual reading), and the Path timeline in About. Project entries are numbered
+2.1–2.4 inside section 02. New labels are sentence case with tabular numerals.
+
+- Process: Diagnose / Model / Build / Measure, four columns (2×2 on tablet,
+  stacked on phone).
+- Stats: real numbers only (2M+ views, 3 extensions, 1 Android app, 2 years in
+  email marketing). They count up once over 600ms like an instrument settling;
+  with reduced motion the final value is rendered directly.
+- Project entries: Problem → Built → Result (only when real) → links. Only
+  projects with real screenshots open a dialog; artwork is non-interactive.
+- Motion: reveals and the section-rule draw-in run 600ms; hover lifts are
+  200–300ms. All of it is disabled by `prefers-reduced-motion`.
+
 ## Identity and tokens
 
 | Role | Value |
@@ -40,8 +59,8 @@ fallback. There are no serif headings or stretched text.
   on the right. The illustration is a decorative object, never a screenshot of
   the whole reference. People, Purpose, and Product are real HTML labels. Only
   the sculpture appears in Home; all project media lives in Projects.
-- The warm-white process band uses three equal columns and neutral separators.
-  It stacks into three full-width steps on phone.
+- The warm-white process band uses four equal columns and neutral separators.
+  It becomes 2×2 on tablet and stacks on phone.
 - Projects: large two-line heading, supporting sentence, rounded All / Products /
   Content controls. Two alternating rows use a roughly 2:1 media/text ratio with
   44px gaps and subtle horizontal rules. The remaining work uses compact entries.
