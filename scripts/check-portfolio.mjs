@@ -222,13 +222,23 @@ try {
   await page.goto(url, { settleMs: 1400 });
   check(
     await page.eval(
-      () =>
-        getComputedStyle(document.querySelector(".nav-active"))
-          .backgroundColor === "rgb(21, 21, 21)" &&
-        getComputedStyle(document.querySelector("nav [aria-current] .nav-text"))
-          .color === "rgb(244, 241, 235)",
+      () => {
+        const active = getComputedStyle(document.querySelector("nav [aria-current]"));
+        const idle = getComputedStyle(document.querySelector("nav a:not([aria-current])"));
+        const name = getComputedStyle(document.querySelector(".brand-name"));
+        const talk = getComputedStyle(document.querySelector(".header-contact"));
+        return (
+          !document.querySelector(".nav-number, .nav-diamond") &&
+          (innerWidth > 1000 ? active.fontSize === "16px" : innerWidth < 768 || active.fontSize === "15px") &&
+          active.fontWeight === "600" &&
+          active.color === "rgb(244, 241, 235)" &&
+          idle.color === "rgba(244, 241, 235, 0.75)" &&
+          name.fontSize === "15px" && name.fontWeight === "600" &&
+          (innerWidth < 768 || (talk.fontSize === "15px" && talk.fontWeight === "600"))
+        );
+      },
     ),
-    "Active navigation has warm-white text on the actual dark capsule",
+    "Readable navbar: 16px/600 links (active 100%, inactive 75%), name and Let's talk 15px/600",
   );
   check(
     await page.eval(() =>
@@ -788,6 +798,109 @@ try {
     ),
     "On phones the card is on top (not sticky) and the path is a scrolling chip row",
   );
+  const bar = await browser.newPage({ width: 1440, height: 900 });
+  await bar.goto(url, { settleMs: 1200 });
+  const marker = () =>
+    bar.eval(() => {
+      const d = document.querySelector(".nav-disc").getBoundingClientRect();
+      const header = document.querySelector(".site-header");
+      return {
+        x: d.left + d.width / 2,
+        links: [...document.querySelectorAll("nav a")].map((a) => {
+          const r = a.getBoundingClientRect();
+          return r.left + r.width / 2;
+        }),
+        active: document.querySelector("nav [aria-current]")?.textContent.trim(),
+        scrolled: header.classList.contains("is-scrolled"),
+        glass: getComputedStyle(header, "::after").opacity,
+        headerTop: header.getBoundingClientRect().top,
+      };
+    });
+  const scrollInSteps = async (target) => {
+    const from = await bar.eval(() => scrollY);
+    for (let s = 1; s <= 10; s++) {
+      await bar.eval((y) => scrollTo({ top: y, behavior: "instant" }), from + ((target - from) * s) / 10);
+      await sleep(40);
+    }
+    await sleep(900);
+  };
+  let m = await marker();
+  check(
+    Math.abs(m.x - m.links[0]) < 3 && m.active === "Home" && !m.scrolled && m.glass === "0",
+    "Top of page: transparent navbar, marker under 01 Home",
+  );
+  const mid = await bar.eval(() => {
+    const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY - 180;
+    return (top("projects") + top("about")) / 2;
+  });
+  await scrollInSteps(mid);
+  m = await marker();
+  check(
+    m.x > m.links[1] + 20 && m.x < m.links[2] - 20 && m.active === "Projects" && m.scrolled && m.glass === "1",
+    "Mid-scroll the marker glides between Projects and About; glass background",
+  );
+  const aboutTop = await bar.eval(() => document.getElementById("about").getBoundingClientRect().top + scrollY - 170);
+  await scrollInSteps(aboutTop);
+  m = await marker();
+  check(Math.abs(m.x - m.links[2]) < 3 && m.active === "About", "At the About section the marker sits under 03 About");
+  for (let y = aboutTop; y > aboutTop - 1500; y -= 300) {
+    await bar.eval((y) => scrollTo({ top: y, behavior: "instant" }), y);
+    await sleep(40);
+  }
+  for (let y = aboutTop - 1500; y < aboutTop + 600; y += 300) {
+    await bar.eval((y) => scrollTo({ top: y, behavior: "instant" }), y);
+    await sleep(40);
+  }
+  await sleep(400);
+  check((await marker()).headerTop >= -10, "The navbar never hides while scrolling down or up");
+  const contactCenter = await bar.eval(() => {
+    const r = document.querySelector('nav a[href="#contact"]').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  const beforeHover = (await marker()).x;
+  await bar.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...contactCenter });
+  await sleep(900);
+  m = await marker();
+  check(
+    Math.abs(m.x - m.links[3]) < 3 && m.active !== "Contact" &&
+      (await bar.eval(() => {
+        const d = document.querySelector(".nav-line path").getAttribute("d");
+        return / C/.test(d) && document.querySelector(".nav-track").getAttribute("aria-hidden") === "true";
+      })),
+    "Hovering Contact pulls the black hole under it (active link unchanged); the line bends around it",
+  );
+  await bar.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 700, y: 600 });
+  await sleep(900);
+  m = await marker();
+  check(Math.abs(m.x - beforeHover) < 3, "Leaving the links returns the black hole to its scroll position");
+  await click(bar, 'nav a[href="#contact"]');
+  await sleep(1800);
+  m = await marker();
+  check(Math.abs(m.x - m.links[3]) < 3 && m.active === "Contact", "Clicking Contact scrolls there and the black hole follows");
+  await bar.setViewport({ width: 375, height: 812, mobile: true });
+  await bar.eval(() => scrollTo({ top: 0, behavior: "instant" }));
+  await sleep(500);
+  check(
+    await bar.eval(() => getComputedStyle(document.querySelector("nav")).visibility === "hidden"),
+    "Closed phone menu is hidden from view and keyboard",
+  );
+  await click(bar, ".menu-toggle");
+  await sleep(500);
+  check(
+    await bar.eval(() => {
+      const links = [...document.querySelectorAll("nav a")];
+      const current = document.querySelector("nav [aria-current]");
+      return (
+        getComputedStyle(document.querySelector("nav")).visibility === "visible" &&
+        links.every((a) => a.getBoundingClientRect().width > innerWidth - 60) &&
+        getComputedStyle(current, "::before").content === '""' &&
+        getComputedStyle(current, "::before").borderRadius === "50%" &&
+        getComputedStyle(links[0]).fontSize === "18px" &&
+        getComputedStyle(document.querySelector(".menu-icon svg:last-child")).opacity === "1"
+      );
+    }),
+    "Phone menu opens full width, stacked (18px), with a black hole dot on the active link",
+  );
   const calm = await browser.newPage({
     width: 390,
     height: 844,
@@ -814,6 +927,7 @@ try {
     ),
     "Reduced motion shows final stats without counting",
   );
+
   const calmArc = await calm.eval(() => document.querySelector(".wv-arc")?.getAttribute("transform"));
   await sleep(400);
   check(
@@ -858,6 +972,23 @@ try {
       );
     }),
     "Reduced motion on desktop: no pinning, tabs switch instantly, nothing floats",
+  );
+  await calmDesktop.eval(() => {
+    const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY - 180;
+    scrollTo({ top: (top("projects") + top("about")) / 2, behavior: "instant" });
+  });
+  await sleep(300);
+  check(
+    await calmDesktop.eval(() => {
+      const d = document.querySelector(".nav-disc").getBoundingClientRect();
+      const a = document.querySelector("nav [aria-current]").getBoundingClientRect();
+      return (
+        Math.abs(d.left + d.width / 2 - (a.left + a.width / 2)) < 2 &&
+        getComputedStyle(document.querySelector(".nav-trail")).opacity === "0" &&
+        getComputedStyle(document.querySelector(".nav-ring")).animationName === "none"
+      );
+    }),
+    "Reduced motion: the black hole sits on the active link; no trail, no rotation",
   );
 
   await calm.screenshot({ path: `${output}/390-reduced-motion.jpg` });
