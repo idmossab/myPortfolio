@@ -8,7 +8,7 @@ const reduceMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
 
 // Settles from 0 like an instrument reading; shows the final value without motion.
-function CountUp({ value }: { value: number }) {
+export function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const [shown, setShown] = useState(() =>

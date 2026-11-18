@@ -60,14 +60,19 @@ export type ProjectEntry = {
   links: ProjectLink[];
   shots: Media[];
 };
+// Icon keys map to lucide icons in the Projects component.
+export type Chip = { icon: string; label: string };
 export type Project = {
   id: string;
   title: string;
+  tab: string;
+  icon: string;
   category: string;
   group: "products" | "marketing";
-  frame?: "phone" | "browser";
+  visual: "phone" | "browser" | "stats" | "funnel";
   summary: string;
   metric?: string;
+  chips: Chip[];
   entries: ProjectEntry[];
 };
 
@@ -89,9 +94,17 @@ export const projects: Project[] = [
   {
     id: "wortsuche",
     title: "Wortsuche",
+    tab: "Wortsuche",
+    icon: "smartphone",
     category: "Android app, Flutter",
     group: "products",
-    frame: "phone",
+    visual: "phone",
+    chips: [
+      { icon: "levels", label: "A1 → B2" },
+      { icon: "offline", label: "Offline" },
+      { icon: "languages", label: "EN / AR meanings" },
+      { icon: "store", label: "Google Play" },
+    ],
     summary: "Learning German vocabulary through word search.",
     entries: [
       {
@@ -126,9 +139,18 @@ export const projects: Project[] = [
   {
     id: "extensions",
     title: "Chrome extensions",
+    tab: "Chrome extensions",
+    icon: "puzzle",
     category: "Browser tools",
     group: "products",
-    frame: "browser",
+    visual: "browser",
+    chips: [
+      { icon: "terminal", label: "Console + Network" },
+      { icon: "layers", label: "Grouped errors" },
+      { icon: "copy", label: "1-click copy" },
+      // Two are confirmed live; Prayer Timer's store link is still a TODO.
+      { icon: "puzzle", label: "3 extensions" },
+    ],
     summary: "Smart Error Inspector, Auto Radio Button, and Prayer Timer.",
     entries: [
       {
@@ -206,8 +228,16 @@ export const projects: Project[] = [
   {
     id: "content",
     title: "Content production with AI",
+    tab: "AI content production",
+    icon: "clapperboard",
     category: "Video and audio",
     group: "marketing",
+    visual: "stats",
+    chips: [
+      { icon: "views", label: "2M+ views" },
+      { icon: "share", label: "YouTube · TikTok · Instagram · Facebook" },
+      { icon: "sparkles", label: "AI video + audio" },
+    ],
     summary: "AI-made videos and audio for YouTube, TikTok, Instagram, and Facebook.",
     metric: "2M+ views",
     entries: [
@@ -230,8 +260,15 @@ export const projects: Project[] = [
   {
     id: "ecommerce",
     title: "E-commerce campaigns",
+    tab: "E-commerce",
+    icon: "bag",
     category: "Paid social",
     group: "marketing",
+    visual: "funnel",
+    chips: [
+      { icon: "cash", label: "COD campaigns" },
+      { icon: "megaphone", label: "Facebook · Instagram · WhatsApp ads" },
+    ],
     summary: "Cash-on-delivery campaigns with Facebook, Instagram, and WhatsApp ads.",
     // TODO: start year, e.g. "Since 20XX", and a metric only if you have a real number.
     entries: [

@@ -59,7 +59,7 @@ export function ProjectDialog({
               {entry.shots.length > 0 && (
                 <ProductScreenshots
                   shots={entry.shots}
-                  portrait={project.frame === "phone"}
+                  portrait={project.visual === "phone"}
                 />
               )}
             </section>

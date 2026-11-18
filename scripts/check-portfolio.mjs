@@ -263,39 +263,75 @@ try {
     ),
     "Offscreen sculpture pauses",
   );
+  const tabSelected = () =>
+    page.eval(() => document.querySelector(".switcher-tab[aria-selected=true] strong")?.textContent);
+  const copyTitle = () =>
+    page.eval(() => document.querySelector(".switcher-copy h3")?.textContent);
   check(
     await page.eval(
       () =>
-        document.querySelectorAll(".case-study").length === 2 &&
-        document.querySelectorAll(".compact-card").length === 2 &&
+        document.querySelector(".switcher.is-pinned") &&
+        [...document.querySelectorAll(".switcher-tabs [role=tab]")]
+          .map((t) => t.querySelector("strong").textContent)
+          .join() === "Wortsuche,Chrome extensions,AI content production,E-commerce" &&
+        document.querySelector("[role=tablist]").getAttribute("aria-orientation") === "vertical" &&
+        document.getElementById("project-tabpanel").getAttribute("aria-labelledby") ===
+          document.querySelector("[role=tab][aria-selected=true]").id &&
         !/TODO|limitation/i.test(document.getElementById("projects").textContent),
     ),
-    "Two case studies and two compact cards, no TODO or limitation text",
+    "Pinned switcher has four ARIA tabs and a labelled tabpanel",
+  );
+  const segments = await page.eval(() => {
+    const el = document.querySelector(".switcher-scroller");
+    const top = el.getBoundingClientRect().top + scrollY;
+    const range = el.offsetHeight - innerHeight;
+    return [0, 1, 2, 3].map((i) => top + ((i + 0.5) / 4) * range);
+  });
+  const seen = [];
+  for (const y of segments) {
+    await page.eval((y) => scrollTo({ top: y, behavior: "instant" }), y);
+    await sleep(700);
+    seen.push(await tabSelected());
+  }
+  check(
+    seen.join() === "Wortsuche,Chrome extensions,AI content production,E-commerce",
+    "Scrolling through the section switches projects one by one",
   );
   check(
     await page.eval(() => {
-      const slides = [...document.querySelectorAll(".phone-slide img")];
-      return (
-        slides.length === 4 &&
-        slides.every((i) => i.src.includes("/media/wortsuche/") && i.width && i.height) &&
-        document
-          .querySelector(".is-phone .play-badge")
-          .href.startsWith("https://play.google.com/store/apps/details?id=com.idmossab.wortsuche")
-      );
+      const sticky = document.querySelector(".switcher-sticky").getBoundingClientRect();
+      return sticky.top >= 80 && sticky.top <= 110;
     }),
-    "Wortsuche phone shows the four real listing screenshots and the Play badge",
+    "Panel stays pinned below the header while scrolling through",
   );
-  await page.eval(() => document.querySelectorAll(".carousel-dots button")[2].click());
-  await sleep(900);
   check(
-    await page.eval(() => {
-      const track = document.querySelector(".phone-track");
-      return (
-        Math.round(track.scrollLeft / track.clientWidth) === 2 &&
-        document.querySelectorAll(".carousel-dots button")[2].getAttribute("aria-current") === "true"
-      );
-    }),
-    "Carousel dots move to the chosen screenshot",
+    await page.eval(
+      () =>
+        document.querySelectorAll(".funnel-visual li").length === 3 &&
+        document.querySelectorAll(".switcher-stage .chip").length === 2,
+    ),
+    "E-commerce shows the Ad, Message, Order funnel and its two chips",
+  );
+  await click(page, ".switcher-tab:nth-child(3)");
+  await sleep(1800);
+  check(
+    (await tabSelected()) === "AI content production" &&
+      (await page.eval(
+        () =>
+          document.querySelector(".stats-visual-value span").textContent === "2" &&
+          document.querySelector(".stats-visual-value").getAttribute("aria-label") === "Over 2 million" &&
+          document.querySelectorAll(".switcher-stage .chip").length === 3,
+      )),
+    "Clicking a tab switches; AI content counts up to the real 2M+",
+  );
+  await page.eval(() => document.querySelector(".switcher-tab[aria-selected=true]").focus());
+  await press(page, "ArrowUp", "ArrowUp", 38);
+  await sleep(1800);
+  check(
+    (await tabSelected()) === "Chrome extensions" &&
+      (await copyTitle()) === "Chrome extensions" &&
+      (await page.eval(() => document.activeElement.id === "project-tab-extensions")),
+    "Arrow keys move between project tabs and keep focus",
   );
   check(
     await page.eval(() => {
@@ -303,47 +339,44 @@ try {
       return (
         tabs.map((t) => t.textContent).join() ===
           "Smart Error Inspector,Auto Radio Button,Prayer Timer" &&
-        tabs[0].getAttribute("aria-selected") === "true" &&
-        [...document.querySelectorAll(".is-browser .link-button.is-primary")].every((a) =>
+        [...document.querySelectorAll(".switcher-copy .link-button.is-primary")].every((a) =>
           a.href.startsWith("https://chromewebstore.google.com/"),
         )
       );
     }),
-    "Browser frame has one tab per extension and Chrome Web Store buttons",
+    "Chrome visual keeps one tab per extension and store buttons",
   );
   await click(page, ".browser-tabs [role=tab]:nth-child(2)");
-  await sleep(500);
+  await sleep(600);
   check(
     await page.eval(
       () =>
-        document.querySelector(".browser-tabs [role=tab]:nth-child(2)").getAttribute("aria-selected") === "true" &&
-        document.querySelector(".is-browser .case-entry-name").textContent === "Auto Radio Button" &&
+        document.querySelector(".switcher-copy .case-entry-name").textContent === "Auto Radio Button" &&
         document.querySelector(".browser-shot:last-child img").src.includes("auto-radio"),
     ),
-    "Clicking a tab switches the screenshot and the text",
+    "Extension tab switches the screenshot and the text",
   );
   await page.eval(() => document.querySelector(".browser-tabs [aria-selected=true]").focus());
   await press(page, "ArrowRight", "ArrowRight", 39);
-  await sleep(500);
+  await sleep(600);
   check(
     await page.eval(
       () =>
         document.activeElement.textContent === "Prayer Timer" &&
-        document.activeElement.getAttribute("aria-selected") === "true" &&
         document.querySelector(".browser-empty").textContent.includes("Screenshot coming soon"),
     ),
-    "Arrow keys move between tabs; Prayer Timer shows a labelled empty state",
+    "Prayer Timer tab shows a labelled empty state",
   );
   await click(page, ".browser-tabs [role=tab]:first-child");
-  await page.eval(() => document.querySelector(".is-browser .case-details").focus());
-  await click(page, ".is-browser .case-details");
+  await sleep(400);
+  await page.eval(() => document.querySelector(".switcher-copy .case-details").focus());
+  await click(page, ".switcher-copy .case-details");
   await sleep(450);
   check(
     await page.eval(
       () =>
         document.querySelector(".project-panel").open &&
-        document.querySelector("#project-dialog-title").textContent ===
-          "Chrome extensions" &&
+        document.querySelector("#project-dialog-title").textContent === "Chrome extensions" &&
         document.querySelectorAll(".panel-entry").length === 3,
     ),
     "Details open the side panel with every extension",
@@ -370,9 +403,7 @@ try {
   );
   await press(page, "Tab", "Tab", 9);
   check(
-    await page.eval(() =>
-      document.activeElement.classList.contains("dialog-close"),
-    ),
+    await page.eval(() => document.activeElement.classList.contains("dialog-close")),
     "Tab wraps to the panel close button",
   );
   await page.screenshot({ path: `${output}/1440-project-dialog.jpg` });
@@ -391,8 +422,7 @@ try {
     await page.eval(
       () =>
         !document.querySelector(".image-dialog").open &&
-        document.activeElement ===
-          document.querySelector(".screenshot-gallery button"),
+        document.activeElement === document.querySelector(".screenshot-gallery button"),
     ),
     "Screenshot Escape restores gallery focus",
   );
@@ -402,26 +432,47 @@ try {
     await page.eval(
       () =>
         !document.querySelector(".project-panel").open &&
-        document.activeElement ===
-          document.querySelector(".is-browser .case-details") &&
+        document.activeElement === document.querySelector(".switcher-copy .case-details") &&
         document.body.style.overflow !== "hidden",
     ),
     "Panel Escape restores trigger focus and page scrolling",
   );
-  await click(page, ".compact-open");
-  await sleep(450);
+  await click(page, ".switcher-tab:first-child");
+  await sleep(1800);
   check(
-    await page.eval(
-      () =>
-        document.querySelector(".project-panel").open &&
-        document.querySelector("#project-dialog-title").textContent ===
-          "Content production with AI" &&
-        document.querySelector(".project-panel").textContent.includes("DistroKid"),
-    ),
-    "Compact card opens its own panel",
+    await page.eval(() => {
+      const slides = [...document.querySelectorAll(".phone-slide img")];
+      const stage = document.querySelector(".switcher-stage").getBoundingClientRect();
+      const phone = document.querySelector(".switcher-stage .phone").getBoundingClientRect();
+      return (
+        slides.length === 4 &&
+        slides.every((i) => i.src.includes("/media/wortsuche/") && i.width && i.height) &&
+        phone.height / stage.height > 0.7 &&
+        document
+          .querySelector(".switcher-copy .play-badge")
+          .href.startsWith("https://play.google.com/store/apps/details?id=com.idmossab.wortsuche")
+      );
+    }),
+    "Wortsuche phone is large, shows the four real screenshots and the Play badge",
   );
-  await escape(page);
-  await sleep(450);
+  await page.eval(() => document.querySelectorAll(".carousel-dots button")[2].click());
+  await sleep(900);
+  check(
+    await page.eval(() => {
+      const track = document.querySelector(".phone-track");
+      return (
+        Math.round(track.scrollLeft / track.clientWidth) === 2 &&
+        document.querySelectorAll(".carousel-dots button")[2].getAttribute("aria-current") === "true"
+      );
+    }),
+    "Phone carousel keeps working inside the switcher",
+  );
+  await page.eval(() => scrollTo({ top: document.getElementById("about").offsetTop, behavior: "instant" }));
+  await sleep(400);
+  check(
+    await page.eval(() => document.querySelector(".switcher-sticky").getBoundingClientRect().bottom < 120),
+    "After the section the page continues normally",
+  );
   check(
     await page.eval(() => {
       const values = [...document.querySelectorAll(".stats-row dd")].map((d) =>
@@ -510,6 +561,33 @@ try {
     ),
     "Reduced motion shows final stats without counting",
   );
+  check(
+    await calm.eval(
+      () =>
+        !document.querySelector(".switcher-scroller") &&
+        document.querySelectorAll(".swipe-card").length === 4 &&
+        document.querySelectorAll(".swipe-dots button").length === 4 &&
+        document.querySelectorAll(".swipe-card .chips.is-row").length === 4,
+    ),
+    "Under 900px projects are swipe cards with dots, chips in a row, no pinning",
+  );
+  const calmDesktop = await browser.newPage({ width: 1440, height: 900, reducedMotion: true });
+  await calmDesktop.goto(url, { settleMs: 800 });
+  await calmDesktop.eval(() => document.getElementById("projects").scrollIntoView({ behavior: "instant" }));
+  await sleep(300);
+  check(
+    await calmDesktop.eval(async () => {
+      if (document.querySelector(".switcher-scroller, .switcher.is-pinned, .tab-progress")) return false;
+      document.querySelectorAll(".switcher-tab")[3].click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return (
+        document.querySelector(".switcher-copy h3").textContent === "E-commerce campaigns" &&
+        document.getAnimations().filter((a) => a.playState === "running").length === 0
+      );
+    }),
+    "Reduced motion on desktop: no pinning, tabs switch instantly, nothing floats",
+  );
+
   await calm.screenshot({ path: `${output}/390-reduced-motion.jpg` });
   check(
     page.consoleErrors.length === 0 && calm.consoleErrors.length === 0,

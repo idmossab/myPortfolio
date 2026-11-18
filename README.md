@@ -25,16 +25,18 @@ pnpm preview
 ## Update the portfolio
 
 - `src/content/portfolio.ts`: typed profile, About copy, process, stats, and projects.
-  A project with `frame: "phone"` or `"browser"` becomes a full-width case study;
-  others are compact cards. Each project has `entries` (one per product: problem,
-  three "built" bullets, optional result, links, real screenshots). Link `kind`
-  `play` renders the official Google Play badge, `store` a primary Chrome Web Store
-  button, `github` a secondary button. Put images in `public/media/` and record
-  their source in that directory's README.
-- `CaseStudy.tsx`: case-study layout, scroll gauge, parallax, pointer tilt, the
-  phone carousel and the browser frame with one tab per extension.
-  `Projects.tsx` places case studies and compact cards. `ProjectDialog.tsx` is the
-  side panel; `ProductScreenshots.tsx` is its gallery with native enlargement.
+  Each project has a `visual` (`phone`, `browser`, `stats`, `funnel`), a tab label
+  and icon, floating `chips`, and `entries` (one per product: problem, three
+  "built" bullets, optional result, links, real screenshots). Link `kind` `play`
+  renders the official Google Play badge, `store` a primary Chrome Web Store button,
+  `github` a secondary button. Put images in `public/media/` and record their source
+  in that directory's README.
+- `Projects.tsx`: the project switcher. At 900px and wider it is one sticky panel
+  (tabs, copy, visual) pinned while the section scrolls; scroll, clicks and arrow
+  keys switch projects. With reduced motion it is a plain tab panel; under 900px
+  it becomes swipe cards with dots. `ProjectVisuals.tsx` holds the phone carousel,
+  browser frame, stats card, ad funnel and chips. `ProjectDialog.tsx` is the side
+  panel; `ProductScreenshots.tsx` is its gallery with native enlargement.
 - `Hero.tsx`, `About.tsx`, and `Contact.tsx` contain the fixed reference headings and
   composition. `RibbonSculpture.tsx` owns animation, pointer tilt, pause state,
   offscreen suspension, and document-visibility suspension.

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Check, Github } from "lucide-react";
 import type { ProjectEntry, ProjectLink } from "../../content/portfolio";
 
 export function EntryFacts({ entry }: { entry: ProjectEntry }) {
@@ -8,7 +8,10 @@ export function EntryFacts({ entry }: { entry: ProjectEntry }) {
       <h4>What I built</h4>
       <ul className="entry-built">
         {entry.built.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <Check size={15} aria-hidden="true" />
+            {item}
+          </li>
         ))}
       </ul>
       {entry.result && (

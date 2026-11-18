@@ -1,161 +1,61 @@
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import {
-  useEffect,
-  useRef,
-  useState,
-  type FocusEvent,
-  type KeyboardEvent,
-  type PointerEvent,
-  type ReactNode,
-} from "react";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import type { Project } from "../../content/portfolio";
-import { EntryFacts, ProjectLinks } from "./ProjectParts";
+  ArrowLeft,
+  ArrowRight,
+  Banknote,
+  Clapperboard,
+  Copy,
+  Eye,
+  Facebook,
+  GraduationCap,
+  Instagram,
+  Languages,
+  Layers,
+  Megaphone,
+  MessageCircle,
+  Music2,
+  Package,
+  Pause,
+  Play,
+  Puzzle,
+  Share2,
+  ShoppingBag,
+  Smartphone,
+  Sparkles,
+  Store,
+  Terminal,
+  WifiOff,
+  Youtube,
+} from "lucide-react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import type { Chip, Project } from "../../content/portfolio";
+import { CountUp } from "./Hero";
+
+export const icons = {
+  smartphone: Smartphone,
+  puzzle: Puzzle,
+  clapperboard: Clapperboard,
+  bag: ShoppingBag,
+  levels: GraduationCap,
+  offline: WifiOff,
+  languages: Languages,
+  store: Store,
+  terminal: Terminal,
+  layers: Layers,
+  copy: Copy,
+  views: Eye,
+  share: Share2,
+  sparkles: Sparkles,
+  cash: Banknote,
+  megaphone: Megaphone,
+} as const;
+export const iconFor = (key: string) => icons[key as keyof typeof icons] ?? Sparkles;
 
 // Ease-out without overshoot, shared by every case-study transition.
 export const easeOut = [0.22, 1, 0.36, 1] as const;
-export const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.45, ease: easeOut } },
-};
 const SLIDE_MS = 3500;
 
-export function CaseStudy({
-  project,
-  number,
-  onOpen,
-}: {
-  project: Project;
-  number: string;
-  onOpen: (project: Project) => void;
-}) {
-  const root = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const entry = project.entries[active];
-  const { scrollYProgress } = useScroll({
-    target: root,
-    offset: ["start end", "end start"],
-  });
-  const { scrollYProgress: gauge } = useScroll({
-    target: root,
-    offset: ["start 0.75", "end 0.5"],
-  });
-  const parallax = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [20, -20]);
-  return (
-    <motion.article
-      ref={root}
-      className={`case-study is-${project.frame}`}
-      aria-labelledby={`${project.id}-title`}
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      <div className="case-gauge" aria-hidden="true">
-        <motion.span style={{ scaleY: gauge }} />
-      </div>
-      <motion.div
-        className="case-copy"
-        variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.08 } } }}
-      >
-        <motion.p className="case-label" variants={fadeUp}>
-          <span>{number}</span>
-          {project.category}
-        </motion.p>
-        <motion.h3 id={`${project.id}-title`} variants={fadeUp}>
-          {project.title}
-        </motion.h3>
-        <motion.div variants={fadeUp}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25, ease: easeOut }}
-            >
-              {project.entries.length > 1 && (
-                <p className="case-entry-name" aria-live="polite">
-                  {entry.name}
-                </p>
-              )}
-              <EntryFacts entry={entry} />
-              <ProjectLinks links={entry.links} />
-            </motion.div>
-          </AnimatePresence>
-        </motion.div>
-        <motion.button
-          className="case-details"
-          variants={fadeUp}
-          onClick={() => onOpen(project)}
-        >
-          All details and screenshots
-          <ArrowRight size={18} aria-hidden="true" />
-        </motion.button>
-      </motion.div>
-      <motion.div
-        className="case-device"
-        style={{ y: parallax }}
-        variants={{
-          hidden: { opacity: 0, x: 24, scale: 0.96 },
-          shown: {
-            opacity: 1,
-            x: 0,
-            scale: 1,
-            transition: { duration: 0.6, ease: easeOut, delay: 0.24 },
-          },
-        }}
-      >
-        <Tilt>
-          {project.frame === "phone" ? (
-            <PhoneFrame project={project} />
-          ) : (
-            <BrowserFrame project={project} active={active} onSelect={setActive} />
-          )}
-        </Tilt>
-      </motion.div>
-    </motion.article>
-  );
-}
-
-// Pointer tilt, desktop pointers only, at most 4 degrees on each axis.
-function Tilt({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const fine =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
-  const set = (x: number, y: number) => {
-    ref.current?.style.setProperty("--tilt-x", `${(-y * 8).toFixed(2)}deg`);
-    ref.current?.style.setProperty("--tilt-y", `${(x * 8).toFixed(2)}deg`);
-  };
-  if (reduce || !fine) return <div className="case-tilt">{children}</div>;
-  return (
-    <div
-      ref={ref}
-      className="case-tilt"
-      onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
-        const box = event.currentTarget.getBoundingClientRect();
-        set(
-          (event.clientX - box.left) / box.width - 0.5,
-          (event.clientY - box.top) / box.height - 0.5,
-        );
-      }}
-      onPointerLeave={() => set(0, 0)}
-    >
-      {children}
-    </div>
-  );
-}
-
-function PhoneFrame({ project }: { project: Project }) {
+export function PhoneFrame({ project }: { project: Project }) {
   const shots = project.entries[0].shots;
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -264,7 +164,7 @@ function PhoneFrame({ project }: { project: Project }) {
   );
 }
 
-function BrowserFrame({
+export function BrowserFrame({
   project,
   active,
   onSelect,
@@ -347,5 +247,131 @@ function BrowserFrame({
         </AnimatePresence>
       </div>
     </div>
+  );
+}
+
+// Real numbers only: the 2M+ views and the four platforms from the CV.
+function StatsVisual() {
+  const reduce = useReducedMotion();
+  const platforms = [
+    { name: "YouTube", Icon: Youtube },
+    { name: "TikTok", Icon: Music2 },
+    { name: "Instagram", Icon: Instagram },
+    { name: "Facebook", Icon: Facebook },
+  ];
+  return (
+    <div className="stats-visual">
+      <p className="stats-visual-label">
+        <Eye size={16} aria-hidden="true" />
+        Views on AI-made content
+      </p>
+      <p className="stats-visual-value" aria-label="Over 2 million">
+        <CountUp value={2} />
+        <small aria-hidden="true">M+</small>
+      </p>
+      <ul className="stats-visual-platforms">
+        {platforms.map(({ name, Icon }, i) => (
+          <motion.li
+            key={name}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: easeOut, delay: 0.25 + i * 0.06 }}
+          >
+            <Icon size={18} aria-hidden="true" />
+            {name}
+          </motion.li>
+        ))}
+      </ul>
+      <p className="stats-visual-foot">
+        <Sparkles size={15} aria-hidden="true" />
+        AI video + audio · YouTube Ads · DistroKid
+      </p>
+    </div>
+  );
+}
+
+// Diagram of the campaign flow; no figures, because none are confirmed.
+function FunnelVisual() {
+  const reduce = useReducedMotion();
+  const steps = [
+    { name: "Ad", note: "Facebook · Instagram · WhatsApp", Icon: Megaphone },
+    { name: "Message", note: "Buyer gets in touch", Icon: MessageCircle },
+    { name: "Order", note: "Cash on delivery", Icon: Package },
+  ];
+  return (
+    <ol className="funnel-visual" aria-label="Campaign flow: Ad, Message, Order">
+      {steps.map(({ name, note, Icon }, i) => (
+        <motion.li
+          key={name}
+          initial={reduce ? false : { opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.35, ease: easeOut, delay: 0.1 + i * 0.12 }}
+        >
+          <span className="funnel-icon">
+            <Icon size={22} aria-hidden="true" />
+          </span>
+          <span>
+            <strong>{name}</strong>
+            <small>{note}</small>
+          </span>
+          {i < steps.length - 1 && <i className="funnel-link" aria-hidden="true" />}
+        </motion.li>
+      ))}
+    </ol>
+  );
+}
+
+export function Visual({
+  project,
+  entry,
+  onEntry,
+}: {
+  project: Project;
+  entry: number;
+  onEntry: (index: number) => void;
+}) {
+  if (project.visual === "phone") return <PhoneFrame project={project} />;
+  if (project.visual === "browser")
+    return <BrowserFrame project={project} active={entry} onSelect={onEntry} />;
+  if (project.visual === "stats") return <StatsVisual />;
+  return <FunnelVisual />;
+}
+
+// Chips leave fast and enter last; the inner span floats 2–4px in CSS.
+export function Chips({ chips, still = false }: { chips: Chip[]; still?: boolean }) {
+  const reduce = useReducedMotion();
+  const animated = !still && !reduce;
+  return (
+    <motion.ul
+      className={`chips${still ? " is-row" : ""}`}
+      aria-label="Highlights"
+      initial={animated ? "hidden" : false}
+      animate="shown"
+      exit={animated ? "exit" : undefined}
+      variants={{
+        hidden: {},
+        shown: { transition: { delayChildren: 0.3, staggerChildren: 0.06 } },
+        exit: { opacity: 0, transition: { duration: 0.15 } },
+      }}
+    >
+      {chips.map((chip, i) => {
+        const Icon = iconFor(chip.icon);
+        return (
+          <motion.li
+            key={chip.label}
+            className={`chip chip-${i}`}
+            variants={{
+              hidden: { opacity: 0, y: 8, scale: 0.96 },
+              shown: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, ease: easeOut } },
+            }}
+          >
+            <span className="chip-float">
+              <Icon size={15} aria-hidden="true" />
+              {chip.label}
+            </span>
+          </motion.li>
+        );
+      })}
+    </motion.ul>
   );
 }

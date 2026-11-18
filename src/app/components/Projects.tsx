@@ -1,19 +1,52 @@
-import { ArrowRight, Clapperboard, ShoppingBag } from "lucide-react";
-import { motion } from "motion/react";
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from "react";
+import { ArrowRight } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { projects, type Project } from "../../content/portfolio";
-import { CaseStudy, easeOut } from "./CaseStudy";
-import { ProjectLinks } from "./ProjectParts";
+import { EntryFacts, ProjectLinks } from "./ProjectParts";
+import { Chips, Visual, easeOut, iconFor } from "./ProjectVisuals";
 
+type Open = (project: Project) => void;
+const count = projects.length;
 // Entry numbers within section 02.
 const entryNumber = (project: Project) => `2.${projects.indexOf(project) + 1}`;
-const icons: Record<string, typeof Clapperboard> = {
-  content: Clapperboard,
-  ecommerce: ShoppingBag,
-};
 
-export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
-  const featured = projects.filter((project) => project.frame);
-  const compact = projects.filter((project) => !project.frame);
+function useMedia(query: string) {
+  return useSyncExternalStore(
+    (notify) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", notify);
+      return () => list.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+// Which extension tab each project shows (only the browser visual has several).
+function useEntries() {
+  const [entries, setEntries] = useState<Record<string, number>>({});
+  const entryOf = (project: Project) => entries[project.id] ?? 0;
+  const setEntry = (project: Project) => (index: number) =>
+    setEntries((current) => ({ ...current, [project.id]: index }));
+  return { entryOf, setEntry };
+}
+
+export function Projects({ onOpen }: { onOpen: Open }) {
+  const wide = useMedia("(min-width: 900px)");
+  const reduce = useReducedMotion();
   return (
     <section
       id="projects"
@@ -24,7 +57,7 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
         <span className="section-number">02</span>
         Selected work
         <span className="section-rule" aria-hidden="true" />
-        <span className="section-reading">{projects.length} projects</span>
+        <span className="section-reading">{count} projects</span>
       </p>
       <div className="projects-heading">
         <h2 id="projects-title">
@@ -37,55 +70,278 @@ export function Projects({ onOpen }: { onOpen: (project: Project) => void }) {
           <br className="desktop-break" /> tools, and marketing work.
         </p>
       </div>
-      {featured.map((project) => (
-        <CaseStudy
-          key={project.id}
-          project={project}
-          number={entryNumber(project)}
-          onOpen={onOpen}
-        />
-      ))}
-      <div className="compact-work">
-        <p className="compact-label">Marketing work</p>
-        <div className="compact-grid">
-          {compact.map((project, i) => {
-            const Icon = icons[project.id] ?? Clapperboard;
-            return (
-              <motion.article
-                key={project.id}
-                className="compact-card"
-                aria-labelledby={`${project.id}-title`}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -4 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, ease: easeOut, delay: i * 0.08 }}
-              >
-                <div className="compact-top">
-                  <span className="compact-icon" aria-hidden="true">
-                    <Icon size={22} />
-                  </span>
-                  <span className="case-label">
-                    <span>{entryNumber(project)}</span>
-                    {project.category}
-                  </span>
-                </div>
-                <h3 id={`${project.id}-title`}>{project.title}</h3>
-                <p className="compact-summary">{project.summary}</p>
-                {project.metric && (
-                  <p className="compact-metric">{project.metric}</p>
-                )}
-                <ProjectLinks links={project.entries[0].links} />
-                <button className="compact-open" onClick={() => onOpen(project)}>
-                  Details
-                  <span className="contact-sr-only">: {project.title}</span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </button>
-              </motion.article>
-            );
-          })}
+      {wide ? (
+        <Switcher pinned={!reduce} onOpen={onOpen} />
+      ) : (
+        <SwipeCards onOpen={onOpen} />
+      )}
+    </section>
+  );
+}
+
+function ProjectCopy({
+  project,
+  entry,
+  onOpen,
+  animate,
+}: {
+  project: Project;
+  entry: number;
+  onOpen: Open;
+  animate: boolean;
+}) {
+  const current = project.entries[entry];
+  const line = {
+    hidden: { opacity: 0, y: 16 },
+    shown: { opacity: 1, y: 0, transition: { duration: 0.35, ease: easeOut } },
+  };
+  return (
+    <motion.div
+      className="project-copy"
+      initial={animate ? "hidden" : false}
+      animate="shown"
+      exit={animate ? "exit" : undefined}
+      variants={{
+        hidden: {},
+        shown: { transition: { staggerChildren: 0.06 } },
+        exit: { opacity: 0, y: -16, transition: { duration: 0.2, ease: easeOut } },
+      }}
+    >
+      <motion.p className="case-label" variants={line}>
+        <span>{entryNumber(project)}</span>
+        {project.category}
+      </motion.p>
+      <motion.h3 variants={line}>{project.title}</motion.h3>
+      {project.entries.length > 1 && (
+        <motion.p className="case-entry-name" variants={line}>
+          {current.name}
+        </motion.p>
+      )}
+      <motion.div variants={line}>
+        <EntryFacts entry={current} />
+      </motion.div>
+      <motion.div variants={line}>
+        <ProjectLinks links={current.links} />
+      </motion.div>
+      <motion.button
+        className="case-details"
+        variants={line}
+        onClick={() => onOpen(project)}
+      >
+        All details and screenshots
+        <ArrowRight size={18} aria-hidden="true" />
+      </motion.button>
+    </motion.div>
+  );
+}
+
+function TabProgress({ progress, index }: { progress: MotionValue<number>; index: number }) {
+  const fill = useTransform(progress, (v) => Math.min(1, Math.max(0, v - index)));
+  return (
+    <span className="tab-progress" aria-hidden="true">
+      <motion.span style={{ scaleX: fill }} />
+    </span>
+  );
+}
+
+// Desktop: one sticky panel. Pinned, scroll position picks the project;
+// with reduced motion it is a plain tab panel that switches instantly.
+function Switcher({ pinned, onOpen }: { pinned: boolean; onOpen: Open }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const target = useRef<{ index: number; until: number } | null>(null);
+  const [active, setActive] = useState(0);
+  const { entryOf, setEntry } = useEntries();
+  const { scrollYProgress } = useScroll({
+    target: scroller,
+    offset: ["start start", "end end"],
+  });
+  const position = useTransform(scrollYProgress, (v) => v * count);
+  useMotionValueEvent(position, "change", (v) => {
+    if (!pinned) return;
+    const index = Math.min(count - 1, Math.max(0, Math.floor(v)));
+    // While a tab click scrolls the page, skip the projects passed on the way.
+    const goal = target.current;
+    if (goal && index !== goal.index && performance.now() < goal.until) return;
+    target.current = null;
+    setActive(index);
+  });
+  const select = (index: number) => {
+    setActive(index);
+    const el = scroller.current;
+    if (!pinned || !el) return;
+    target.current = { index, until: performance.now() + 1500 };
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + ((index + 0.5) / count) * range, behavior: "smooth" });
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const keys: Record<string, number> = {
+      ArrowDown: active + 1,
+      ArrowRight: active + 1,
+      ArrowUp: active - 1,
+      ArrowLeft: active - 1,
+      Home: 0,
+      End: count - 1,
+    };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    const next = (keys[event.key] + count) % count;
+    select(next);
+    document.getElementById(`project-tab-${projects[next].id}`)?.focus();
+  };
+  const project = projects[active];
+  const entry = entryOf(project);
+  const panel = (
+    <div className={`switcher${pinned ? " is-pinned" : ""}`}>
+      <div
+        className="switcher-tabs"
+        role="tablist"
+        aria-label="Projects"
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
+      >
+        {projects.map((item, i) => {
+          const Icon = iconFor(item.icon);
+          const selected = i === active;
+          return (
+            <button
+              key={item.id}
+              id={`project-tab-${item.id}`}
+              className="switcher-tab"
+              role="tab"
+              aria-selected={selected}
+              aria-controls="project-tabpanel"
+              tabIndex={selected ? 0 : -1}
+              onClick={() => select(i)}
+            >
+              {selected && (
+                <motion.span
+                  className="tab-indicator"
+                  layoutId="project-tab-indicator"
+                  transition={{ duration: 0.3, ease: easeOut }}
+                />
+              )}
+              <span className="tab-icon">
+                <Icon size={19} aria-hidden="true" />
+              </span>
+              <span className="tab-text">
+                <strong>{item.tab}</strong>
+                <small>{item.category}</small>
+              </span>
+              {pinned && <TabProgress progress={position} index={i} />}
+            </button>
+          );
+        })}
+      </div>
+      <div
+        className="switcher-panel"
+        id="project-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`project-tab-${project.id}`}
+      >
+        <div className="switcher-copy">
+          <AnimatePresence mode="wait" initial={false}>
+            <ProjectCopy
+              key={`${project.id}-${entry}`}
+              project={project}
+              entry={entry}
+              onOpen={onOpen}
+              animate={pinned}
+            />
+          </AnimatePresence>
+        </div>
+        <div className={`switcher-stage is-${project.visual}`}>
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={project.id}
+              className="stage-visual"
+              initial={pinned ? { opacity: 0, scale: 0.96, rotateY: -8 } : false}
+              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+              exit={pinned ? { opacity: 0, scale: 0.98 } : undefined}
+              transition={{ duration: 0.4, ease: easeOut }}
+            >
+              <Visual project={project} entry={entry} onEntry={setEntry(project)} />
+            </motion.div>
+          </AnimatePresence>
+          <AnimatePresence initial={false}>
+            <Chips key={project.id} chips={project.chips} />
+          </AnimatePresence>
         </div>
       </div>
-    </section>
+    </div>
+  );
+  if (!pinned) return panel;
+  return (
+    <div
+      ref={scroller}
+      className="switcher-scroller"
+      style={{ height: `calc(${count} * 70svh + 100svh)` }}
+    >
+      <div className="switcher-sticky">{panel}</div>
+    </div>
+  );
+}
+
+// Under 900px: one swipe card per project, visual on top, text below.
+function SwipeCards({ onOpen }: { onOpen: Open }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const { entryOf, setEntry } = useEntries();
+  const step = () => {
+    const cards = track.current?.children;
+    return cards && cards.length > 1
+      ? (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft
+      : 1;
+  };
+  return (
+    <div className="swipe">
+      <div
+        ref={track}
+        className="swipe-track"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Projects"
+        onScroll={(event) =>
+          setIndex(Math.round(event.currentTarget.scrollLeft / step()))
+        }
+      >
+        {projects.map((project, i) => (
+          <article
+            key={project.id}
+            className="swipe-card"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${count}: ${project.title}`}
+          >
+            <div className={`swipe-stage is-${project.visual}`}>
+              <Visual
+                project={project}
+                entry={entryOf(project)}
+                onEntry={setEntry(project)}
+              />
+            </div>
+            <Chips chips={project.chips} still />
+            <ProjectCopy
+              project={project}
+              entry={entryOf(project)}
+              onOpen={onOpen}
+              animate={false}
+            />
+          </article>
+        ))}
+      </div>
+      <div className="swipe-dots">
+        {projects.map((project, i) => (
+          <button
+            key={project.id}
+            aria-label={`Show project ${i + 1}: ${project.title}`}
+            aria-current={i === index ? "true" : undefined}
+            onClick={() =>
+              track.current?.scrollTo({ left: i * step(), behavior: "smooth" })
+            }
+          />
+        ))}
+      </div>
+    </div>
   );
 }
