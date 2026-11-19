@@ -20,7 +20,7 @@ const en = {
       "Mossab Idbenkellal is a Digital Product Builder in Oujda, Morocco, connecting technology, user experience, and marketing to build useful digital products.",
   },
   profile: {
-    headline: "Digital Product Builder | Content Creation & Email Marketing",
+    headline: "Digital Product Builder | AI-Content Creation & Email Marketing",
     location: "Oujda, Morocco",
   },
   ui: {
@@ -402,7 +402,7 @@ const de: Dictionary = {
       "Mossab Idbenkellal ist Digital Product Builder in Oujda, Marokko, und verbindet Technologie, User Experience und Marketing zu nützlichen digitalen Produkten.",
   },
   profile: {
-    headline: "Digital Product Builder | Content-Erstellung & E-Mail-Marketing",
+    headline: "Digital Product Builder | KI-Content-Erstellung & E-Mail-Marketing",
     location: "Oujda, Marokko",
   },
   ui: {
