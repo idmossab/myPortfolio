@@ -78,3 +78,87 @@ export const links = {
   prayerPrivacy: "https://github.com/idmossab/prayer-timer-privacy",
 };
 export const portrait = { src: "/media/profile.png", width: 1254, height: 1254 };
+
+// Zone01 Oujda projects, in carousel order. Texts per language live in i18n.ts (zone01, engineering, caseStudy).
+export type Zone01Id = "social" | "01blog" | "seamstress" | "java-localserver" | "0-shell" | "make-your-game";
+export type EngineeringId = Exclude<Zone01Id, "seamstress">;
+export type Zone01Project = {
+  id: Zone01Id;
+  title: string;
+  initials: string;
+  repo?: string; // left out while a repo is private
+  play?: string; // live demo; the Play button shows only when set
+  stack: string[];
+  team: boolean;
+};
+export const zone01: Zone01Project[] = [
+  {
+    id: "social",
+    title: "Social Network",
+    initials: "SN",
+    // Repo is private: no GitHub link until it is public.
+    // TODO: add the frontend framework (Next.js / Vue / Svelte…) to the stack.
+    stack: ["Go", "SQLite", "WebSockets", "Docker"],
+    // TODO: team size (number of people) — not stated yet.
+    // TODO: your role on Social Network — add it as `role` in i18n.ts (engineering.items.social, EN + DE).
+    team: true,
+  },
+  {
+    id: "01blog",
+    title: "01Blog",
+    initials: "01",
+    repo: "https://github.com/idmossab/01blog",
+    stack: ["Spring Boot", "Angular", "PostgreSQL", "JWT"],
+    team: false,
+  },
+  {
+    id: "seamstress",
+    title: "Seamstress",
+    initials: "SE",
+    repo: "https://github.com/idmossab/seamstress",
+    stack: ["Figma", "Miro", "User research", "Usability testing"],
+    team: false,
+  },
+  {
+    id: "java-localserver",
+    title: "LocalServer",
+    initials: "LS",
+    repo: "https://github.com/idmossab/java-localserver",
+    stack: ["Java", "NIO", "HTTP/1.1", "CGI"],
+    team: true,
+  },
+  {
+    id: "0-shell",
+    title: "0-shell",
+    initials: "0$",
+    repo: "https://github.com/idmossab/0-shell",
+    stack: ["Rust", "Unix", "Docker"],
+    team: true,
+  },
+  {
+    id: "make-your-game",
+    title: "Make Your Game",
+    initials: "MG",
+    repo: "https://github.com/idmossab/make-your-game",
+    // TODO: hosted URL of the game, if any (not on GitHub Pages) — enables the Play button.
+    stack: ["JavaScript", "DOM", "CSS"],
+    team: false,
+  },
+];
+// Files in public/media/engineering/, listed at build time (vite.config.ts).
+declare const __ENGINEERING_IMAGES__: string[];
+export const engineeringImage = (id: string) =>
+  __ENGINEERING_IMAGES__.includes(`${id}.webp`) ? `/media/engineering/${id}.webp` : null;
+
+export const seamstress = {
+  repo: "https://github.com/idmossab/seamstress",
+  figjam: "https://www.figma.com/board/59LKDF1IrCMnfB3WnQnCkQ/Untitled?node-id=1-2&t=A2wa5m72gJfTVxXJ-1",
+  image: (name: string) => `/media/ux/seamstress/${name}.webp`,
+  sizes: {
+    interviews: [1400, 766],
+    persona: [900, 1013],
+    ideation: [1000, 1453],
+    "user-flow": [1200, 962],
+    screen: [600, 1300],
+  } as Record<string, [number, number]>,
+};

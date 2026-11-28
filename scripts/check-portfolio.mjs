@@ -1196,6 +1196,274 @@ try {
     ),
     "Keyboard activation follows Contact and closes the menu",
   );
+  // Zone01 projects: one carousel after the switcher, inside Projects.
+  const zSub = await browser.newPage({ width: 1440, height: 900 });
+  await zSub.goto(url, { settleMs: 800 });
+  await zSub.eval(() => document.querySelector(".zone01").scrollIntoView({ behavior: "instant" }));
+  await sleep(1200);
+  check(
+    await zSub.eval(() => {
+      const blocks = [...document.getElementById("projects").children].map((el) => el.className);
+      const at = (name) => blocks.findIndex((c) => c.includes(name));
+      return (
+        at("switcher") > -1 &&
+        at("switcher") < at("zone01") &&
+        !document.querySelector(".case-study, .engineering, .eng-card, .cs-card") &&
+        document.querySelectorAll(".navigation a").length === 4 &&
+        document.querySelectorAll(".switcher-tab").length === 4
+      );
+    }),
+    "Zone01 carousel follows the switcher inside Projects; old blocks gone; nav and tabs unchanged",
+  );
+  check(
+    await zSub.eval(() => {
+      const region = document.querySelector(".z-carousel");
+      const head = document.querySelector(".z-head").textContent;
+      const cards = [...document.querySelectorAll(".z-card")];
+      const title = (c) => c.querySelector(".z-open").textContent;
+      const team = cards.filter((c) => c.querySelector(".z-team")).map(title);
+      const text = document.querySelector(".zone01").textContent;
+      return (
+        region.getAttribute("role") === "region" &&
+        document.getElementById(region.getAttribute("aria-labelledby")).textContent === "Zone01 projects" &&
+        head.includes("02.5") &&
+        head.includes("Built at Zone01 Oujda") &&
+        [...document.querySelectorAll(".z-arrows button")].map((b) => b.getAttribute("aria-label")).join() ===
+          "Previous project,Next project" &&
+        cards.map(title).join() === "Social Network,01Blog,Seamstress,LocalServer,0-shell,Make Your Game" &&
+        cards.map((c) => c.querySelector(".z-number").textContent).join() === "2.1,2.2,2.3,2.4,2.5,2.6" &&
+        cards.map((c) => c.querySelector(".z-category").textContent).join("|") ===
+          "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game" &&
+        cards.every((c) => c.querySelector(".z-open").getAttribute("aria-label") === "Details: " + title(c)) &&
+        team.join() === "Social Network,LocalServer,0-shell" &&
+        cards.filter((c) => c.querySelector(".z-github")).length === 5 &&
+        !cards[0].querySelector(".z-github") &&
+        cards[2].querySelectorAll(".z-shot.is-phones .z-phone img").length === 3 &&
+        [...cards[2].querySelectorAll(".z-tech li")].map((li) => li.textContent).join() ===
+          "Figma,Miro,User research,Usability testing" &&
+        cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&
+        !/fork|execve|pipes?\b/i.test(text) &&
+        document.querySelector(".z-more").href === "https://github.com/idmossab" &&
+        document.querySelectorAll(".z-dots button").length === 6 &&
+        document.querySelector(".z-dots [aria-current]") === document.querySelector(".z-dots button") &&
+        document.querySelector(".z-arrows button").disabled &&
+        document.querySelector(".z-track").classList.contains("is-entered") &&
+        cards.slice(0, 3).every((c) => getComputedStyle(c).opacity === "1")
+      );
+    }),
+    "Six Zone01 cards in order with numbers, categories, team pills, GitHub buttons, dots and arrows",
+  );
+  const zVisible = (page) =>
+    page.eval(() => {
+      const track = document.querySelector(".z-track").getBoundingClientRect();
+      const rects = [...document.querySelectorAll(".z-card")].map((c) => c.getBoundingClientRect());
+      return {
+        full: rects.filter((r) => r.left >= track.left - 1 && r.right <= track.right + 1).length,
+        partial: rects.filter((r) => r.left < track.right - 1 && r.right > track.right + 1).length,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+  let zSeen = await zVisible(zSub);
+  check(zSeen.full === 3 && zSeen.partial === 1 && !zSeen.overflow, "1440px: three cards visible, the fourth cut off at the edge");
+  check(
+    await zSub.eval(() => {
+      const zCard = document.querySelectorAll(".z-card")[1];
+      zCard.scrollIntoView({ block: "center", behavior: "instant" });
+      return [...document.querySelectorAll(".z-github")].every((a) => {
+        const r = a.getBoundingClientRect();
+        if (r.right > innerWidth) return true;
+        return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("a") === a;
+      });
+    }),
+    "Card GitHub buttons sit above the card's click area",
+  );
+  const zPosition = () =>
+    zSub.eval(() => ({
+      left: Math.round(document.querySelector(".z-track").scrollLeft),
+      step: (() => {
+        const c = document.querySelectorAll(".z-card");
+        return c[1].offsetLeft - c[0].offsetLeft;
+      })(),
+      dot: [...document.querySelectorAll(".z-dots button")].findIndex((b) => b.hasAttribute("aria-current")),
+    }));
+  await click(zSub, ".z-arrows button:last-child");
+  await sleep(900);
+  let zPos = await zPosition();
+  check(Math.abs(zPos.left - zPos.step) <= 2 && zPos.dot === 1, "Next arrow scrolls one card and moves the dot");
+  await zSub.eval(() => document.querySelectorAll(".z-dots button")[5].click());
+  await sleep(1100);
+  check(
+    await zSub.eval(() => {
+      const t = document.querySelector(".z-track");
+      return (
+        t.scrollLeft >= t.scrollWidth - t.clientWidth - 2 &&
+        document.querySelectorAll(".z-dots button")[5].getAttribute("aria-current") === "true" &&
+        document.querySelector(".z-arrows button:last-child").disabled
+      );
+    }),
+    "Last dot scrolls to the end; next arrow disables",
+  );
+  await zSub.eval(() => document.querySelectorAll(".z-dots button")[0].click());
+  await sleep(1100);
+  await zSub.eval(() => document.querySelector(".z-open").focus({ preventScroll: true }));
+  await press(zSub, "ArrowRight", "ArrowRight", 39);
+  await sleep(900);
+  zPos = await zPosition();
+  check(
+    (await zSub.eval(() => document.activeElement === document.querySelectorAll(".z-open")[1])) && zPos.dot === 1,
+    "Arrow keys move focus to the next card and scroll it",
+  );
+  await zSub.eval(() => document.querySelectorAll(".z-dots button")[0].click());
+  await sleep(1100);
+  // Mouse drag scrolls the track and does not open a panel.
+  const zBox = await zSub.eval(() => {
+    const r = document.querySelectorAll(".z-card")[1].getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + 60 };
+  });
+  const zMouse = (type, x, buttons = 1) =>
+    zSub.send("Input.dispatchMouseEvent", { type, x, y: zBox.y, button: "left", buttons, clickCount: 1 });
+  await zMouse("mousePressed", zBox.x);
+  for (let dx = 20; dx <= 300; dx += 20) await zMouse("mouseMoved", zBox.x - dx);
+  await zMouse("mouseReleased", zBox.x - 300, 0);
+  await sleep(1000);
+  zPos = await zPosition();
+  check(
+    zPos.left > 0 && !(await zSub.eval(() => document.querySelector(".zone01-panel").open)),
+    "Mouse drag scrolls the carousel without opening a card",
+  );
+  await zSub.eval(() => document.querySelectorAll(".z-dots button")[0].click());
+  await sleep(1100);
+  // Hover tilt follows the pointer (desktop).
+  await zSub.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: zBox.x - 100, y: zBox.y, buttons: 0 });
+  await sleep(400);
+  check(
+    await zSub.eval(() => {
+      const zCard = document.querySelectorAll(".z-card")[1];
+      const ry = parseFloat(zCard.style.getPropertyValue("--ry"));
+      return zCard.matches(":hover") && Math.abs(ry) > 0 && Math.abs(ry) <= 4;
+    }),
+    "Hovered card tilts with the pointer, at most 4 degrees",
+  );
+  await zSub.eval(() => document.querySelectorAll(".z-open")[1].focus());
+  await zSub.eval(() => document.querySelectorAll(".z-open")[1].click());
+  await sleep(500);
+  check(
+    await zSub.eval(() => {
+      const panel = document.querySelector(".zone01-panel");
+      const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
+      return (
+        panel.open &&
+        panel.querySelector("h2").textContent === "01Blog" &&
+        heads.join() === "Architecture,Tech stack,Key features,Links" &&
+        panel.querySelectorAll(".arch-diagram li").length >= 3 &&
+        panel.querySelectorAll(".entry-built li").length === 5 &&
+        document.activeElement.className === "dialog-close"
+      );
+    }),
+    "A card opens its side panel: architecture, diagram, stack, features, links",
+  );
+  await escape(zSub);
+  await sleep(450);
+  check(
+    await zSub.eval(
+      () =>
+        !document.querySelector(".zone01-panel").open &&
+        document.activeElement === document.querySelectorAll(".z-open")[1] &&
+        document.body.style.overflow !== "hidden",
+    ),
+    "Escape closes the panel and returns focus to the card",
+  );
+  await zSub.eval(() => document.querySelectorAll(".z-open")[4].click());
+  await sleep(500);
+  check(
+    await zSub.eval(() => {
+      const panel = document.querySelector(".zone01-panel");
+      const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
+      return panel.open && heads.join() === "Architecture,Tech stack,Key features,My role,Links" && !/fork|execve|pipe/i.test(panel.textContent);
+    }),
+    "0-shell panel shows the role and no fork/pipe claims",
+  );
+  await escape(zSub);
+  await sleep(450);
+  await zSub.eval(() => document.querySelectorAll(".z-open")[0].click());
+  await sleep(500);
+  check(
+    await zSub.eval(() => {
+      const panel = document.querySelector(".zone01-panel");
+      const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
+      return panel.open && heads.join() === "Architecture,Tech stack,Key features" && !panel.querySelector("a[href*=github]");
+    }),
+    "Social Network panel shows no role or GitHub link until they exist",
+  );
+  await escape(zSub);
+  await sleep(450);
+  await zSub.eval(() => document.querySelectorAll(".z-open")[2].click());
+  await sleep(500);
+  await zSub.eval(() => {
+    for (const img of document.querySelectorAll(".zone01-panel img, .z-card img")) img.loading = "eager";
+  });
+  await sleep(900);
+  check(
+    await zSub.eval(() => {
+      const panel = document.querySelector(".zone01-panel");
+      const text = panel.textContent;
+      const links = [...panel.querySelectorAll(".project-links a")].map((a) => a.href);
+      const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
+      return (
+        panel.open &&
+        heads.join() === "Context,Persona,Problem statement,Ideation,Solution,Usability test" &&
+        [...document.querySelectorAll(".zone01-panel img, .z-card img")].every((i) => i.complete && i.naturalWidth) &&
+        panel.querySelectorAll(".cs-screens img").length === 4 &&
+        panel.querySelectorAll(".panel-block:last-child .cs-numbered li").length === 5 &&
+        text.includes("5 of 5 participants completed the order.") &&
+        text.includes("Key learnings") &&
+        !/students learned|Sarah|marketing specialist|Idbenkellal/i.test(text + document.querySelector(".zone01").textContent) &&
+        links.join() ===
+          "https://github.com/idmossab/seamstress,https://www.figma.com/board/59LKDF1IrCMnfB3WnQnCkQ/Untitled?node-id=1-2&t=A2wa5m72gJfTVxXJ-1"
+      );
+    }),
+    "Seamstress card opens the full case study: images load, 4 screens, 5 learnings, no Sarah/student wording/file names",
+  );
+  await escape(zSub);
+  await sleep(450);
+  await zSub.setViewport({ width: 768, height: 1024 });
+  await sleep(600);
+  zSeen = await zVisible(zSub);
+  check(zSeen.full === 2 && zSeen.partial === 1 && !zSeen.overflow, "768px: two cards visible, the third peeking");
+  await zSub.setViewport({ width: 375, height: 812, mobile: true });
+  await sleep(600);
+  zSeen = await zVisible(zSub);
+  check(zSeen.full === 1 && zSeen.partial === 1 && !zSeen.overflow, "375px: one card visible, the next peeking, no page overflow");
+  // Reduced motion: no tilt or zoom, instant scrolling.
+  const zCalmZone = await browser.newPage({ width: 1440, height: 900, reducedMotion: true });
+  await zCalmZone.goto(url, { settleMs: 800 });
+  await zCalmZone.eval(() => document.querySelector(".zone01").scrollIntoView({ behavior: "instant" }));
+  await sleep(600);
+  await zCalmZone.eval(() => document.querySelector(".z-arrows button:last-child").click());
+  const zInstant = await zCalmZone.eval(() => {
+    const c = document.querySelectorAll(".z-card");
+    return Math.abs(document.querySelector(".z-track").scrollLeft - (c[1].offsetLeft - c[0].offsetLeft)) <= 2;
+  });
+  const zCard = await zCalmZone.eval(() => {
+    const r = document.querySelectorAll(".z-card")[1].getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + 60 };
+  });
+  await zCalmZone.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: zCard.x - 100, y: zCard.y, buttons: 0 });
+  await sleep(300);
+  check(
+    zInstant &&
+      (await zCalmZone.eval(() => {
+        const el = document.querySelectorAll(".z-card")[1];
+        return (
+          el.matches(":hover") &&
+          getComputedStyle(el).transform === "none" &&
+          getComputedStyle(el.querySelector(".z-window, .z-phones")).transform === "none" &&
+          getComputedStyle(el).opacity === "1"
+        );
+      })),
+    "Reduced motion: instant scrolling, no tilt, no zoom, cards visible",
+  );
+  await zCalmZone.close();
   writeFileSync(
     `${output}/checks.json`,
     JSON.stringify({ url, at: new Date().toISOString(), checks }, null, 2),

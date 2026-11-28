@@ -19,6 +19,7 @@ import { dictionaries } from "../../content/i18n";
 import { useI18n } from "../i18n";
 import { EntryFacts, ProjectLinks } from "./ProjectParts";
 import { Chips, Visual, easeOut, iconFor } from "./ProjectVisuals";
+import { Zone01 } from "./Zone01";
 
 type Open = (project: Project) => void;
 const order = dictionaries.en.projects.map((p) => p.id); // same order in every language
@@ -79,6 +80,7 @@ export function Projects({ onOpen }: { onOpen: Open }) {
       ) : (
         <SwipeCards onOpen={onOpen} />
       )}
+      <Zone01 number={`02.${count + 1}`} />
     </section>
   );
 }

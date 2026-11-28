@@ -4,12 +4,21 @@ import {
   phone,
   profile,
   type BackgroundEntry,
+  type EngineeringId,
+  type Zone01Id,
   type Language,
   type PathStep,
   type Project,
 } from "./portfolio";
 
 export type Lang = "en" | "de";
+
+type EngineeringText = {
+  architecture: string;
+  diagram: string[];
+  features: string[];
+  role?: string;
+};
 
 // Every visible string, per language. `de` is typed as `Dictionary`,
 // so a missing or extra key in either language fails the TypeScript build.
@@ -330,6 +339,181 @@ const en = {
       ],
     },
   ] as Project[],
+  zone01: {
+    title: "Zone01 projects",
+    reading: "Built at Zone01 Oujda",
+    region: "Zone01 projects",
+    prev: "Previous project",
+    next: "Next project",
+    dots: "Carousel position",
+    dot: (i: number, n: number, title: string) => `${i} of ${n}: ${title}`,
+    details: (title: string) => `Details: ${title}`,
+    team: "Team project",
+    play: "Play",
+    more: "More projects on GitHub",
+    github: (title: string) => `${title} on GitHub`,
+    // Badge names that are words, not product names.
+    tech: { "User research": "User research", "Usability testing": "Usability testing" } as Record<string, string>,
+    cards: {
+      social: { category: "Full stack · Real-time", line: "Social network with groups, events, real-time chat and notifications." },
+      "01blog": { category: "Full stack · Java", line: "Blogging platform with JWT auth, roles and an admin moderation panel." },
+      seamstress: {
+        category: "UX design · Case study",
+        line: "Smart order form for a one-person swimwear business: research, persona, user flow, prototype and a usability test with 5 participants.",
+      },
+      "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server in Java: one thread, non-blocking I/O, sessions and CGI." },
+      "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands." },
+      "make-your-game": { category: "Front end · Game", line: "Brick Breaker in plain JavaScript and DOM elements, without canvas." },
+    } as Record<Zone01Id, { category: string; line: string }>,
+  },
+  caseStudy: {
+    title: "Seamstress",
+    close: "Close case study",
+    meta: ["Solo project", "4 days", "UX module, Zone01 Oujda"],
+    hmw: "How might we help Elsa reduce time spent on order communication while ensuring clients can easily customize their swimsuits?",
+    alts: {
+      interviews: "Interview notes from five customers, A to E",
+      persona: "Persona photo: Elsa, 28, seamstress",
+      ideation: "Ideation board: worst ideas and the good ideas they were flipped into",
+      userFlow: "User flow from start through the form to order confirmed",
+      card: "Three screens of the order form prototype",
+    },
+    sections: {
+      context: "Context",
+      persona: "Persona",
+      insights: "Key insights from the interviews",
+      problem: "Problem statement",
+      ideation: "Ideation",
+      solution: "Solution",
+      test: "Usability test",
+      learnings: "Key learnings",
+      change: "Change",
+    },
+    context:
+      "Elsa sells custom swimsuits on Instagram. Every order means a long DM conversation to collect the shape, size, colors and delivery date, and customers often forget one of them. I interviewed five of her customers to understand where the time goes.",
+    persona: {
+      about:
+        "Elsa is a 28-year-old seamstress who makes custom swimsuits and sells them on Instagram. She loses time in long DM conversations collecting shape, size, color and delivery details, and wants a more organized, faster way to take orders.",
+      lists: [
+        { title: "Goals", items: ["Save time during the ordering process.", "Have a clear overview of upcoming orders and delivery deadlines."] },
+        { title: "Frustrations", items: ["No centralized system to track or summarize orders.", "Loses a lot of time asking every new customer the same questions: shape, size, color, delivery date."] },
+        { title: "Behaviors", items: ["Uses Instagram as her main channel for communication and sales.", "Keeps notes in her phone or notebook but often forgets details."] },
+        { title: "Needs", items: ["Less back-and-forth communication with customers.", "A structured form that gathers size, shape, colors and delivery expectations.", "A simple way to collect customer details automatically."] },
+      ],
+    },
+    insights: [
+      { title: "Communication is slow and repetitive", text: "Elsa explains the same things to every customer." },
+      { title: "Customers don't know what to provide", text: "Shape, size, colors, delivery date: most customers forget at least one." },
+      { title: "Delivery expectations are unclear", text: "Clients don't know that each piece takes 6 hours to make." },
+    ],
+    ideation: {
+      text: "Two techniques: first the worst possible ideas, each flipped into a good one; then brainwriting 6-3-5. The ideas were clustered into themes and dot-voted.",
+      concept: "Chosen concept: Elsa's Smart Order Form",
+      features: [
+        "Opens from the Instagram bio link, built mobile-first",
+        "Visual choice of type, shape and colors",
+        "Calendar with Elsa's availability",
+        "Delivery date calculated from the number of pieces (6 hours each)",
+        "Order summary before confirming, confirmation in Elsa's DMs",
+      ],
+    },
+    solution: {
+      flow: ["Welcome", "Details", "Measurements", "Delivery & Contact", "Summary", "Confirmation"],
+      text: "A mid-fidelity mobile prototype in black, white and grey, to focus on structure and flow rather than visuals.",
+      screens: [
+        { n: 2, alt: "Swimsuit details: type, shape and colors" },
+        { n: 3, alt: "Measurements: bust, waist, hips, height and an optional photo" },
+        { n: 4, alt: "Delivery and contact: production time and a calendar" },
+        { n: 5, alt: "Order summary with Edit and Confirm" },
+      ],
+    },
+    test: {
+      text: "Moderated test of the mobile prototype with 5 participants who match Elsa's customers: women aged 18–35 who use Instagram and have shopped online. Task: order a custom swimsuit from the welcome screen to the confirmation.",
+      result: "5 of 5 participants completed the order.",
+      learnings: [
+        { title: "The main action buttons need to be more visible", text: "Some users hesitated before pressing Next or Confirm.", change: "Larger buttons, more spacing, stronger contrast." },
+        { title: "Some measurement fields need clarification", text: "Words like Bust, Chest or Torso confused some users.", change: "Tooltips or a \"How to measure\" visual guide." },
+        { title: "The calendar is a highly valued feature", text: "Every participant said the delivery calendar made the process feel more reassuring.", change: "Keep it at the center of the experience." },
+        { title: "The summary screen builds trust", text: "Users liked reviewing their choices before confirming.", change: "Keep it; show the most important items first and group related information." },
+        { title: "Microcopy reduces stress", text: "A few users were afraid of entering measurements wrong; reassuring messages made a big difference.", change: "Keep messages like \"You can adjust this later with Elsa\"." },
+      ],
+    },
+    links: { github: "GitHub", figjam: "User flow (FigJam)" },
+  },
+  engineering: {
+    close: "Close project details",
+    architecture: "Architecture",
+    diagram: "Architecture diagram",
+    stack: "Tech stack",
+    features: "Key features",
+    role: "My role",
+    links: "Links",
+    items: {
+      "make-your-game": {
+        architecture:
+          "Four classes share the game state. GameManager runs the flow (start, pause, restart, timer) and the keyboard input. Ball moves on requestAnimationFrame and checks collisions with getBoundingClientRect(). Paddle and bricks are plain <div> elements that the classes move or remove.",
+        diagram: ["Keyboard", "GameManager", "Ball · Paddle · Bricks", "DOM elements"],
+        features: [
+          "Ball physics with angle-based bounces off the paddle",
+          "Score (XP), 3 lives and a 3-minute countdown",
+          "Pause menu with Resume and Restart",
+          "Collision detection with getBoundingClientRect()",
+          "Responsive layout for tablet and phone",
+        ],
+      },
+      "01blog": {
+        architecture:
+          "An Angular single-page app talks to a Spring Boot REST API. A JWT filter authenticates each request, and Angular route guards protect the user and admin pages. Controllers call services, services use Spring Data JPA repositories on PostgreSQL, and uploaded media is stored on disk.",
+        diagram: ["Angular SPA", "JWT filter", "REST controllers", "Services", "JPA · PostgreSQL"],
+        features: [
+          "Register and log in with JWT; user and admin roles",
+          "Posts with image and video uploads, likes and comments",
+          "Follow users, with notifications for likes, comments, follows and new posts",
+          "Report posts and users",
+          "Admin dashboard: ban users, hide posts, change roles, review reports",
+        ],
+      },
+      "0-shell": {
+        architecture:
+          "A read–parse–run loop. The parser reads the input character by character, handles single and double quotes, backslash escapes and ~, and asks for another line while a quote is open. Every command is written in Rust in its own module; the shell does not start external programs.",
+        diagram: ["Prompt", "Parser (quotes, \\, ~)", "Command dispatch", "Built-in commands"],
+        features: [
+          "12 built-in commands: cat, cd, clear, cp, echo, exit, ls, mkdir, mv, pwd, rm, touch",
+          "ls with -l, -a and -F",
+          "Single and double quotes, backslash escapes, multi-line input",
+          "Tilde expansion and cd -",
+          "Runs in Docker",
+        ],
+        role: "Implemented the cat, rm, pwd, clear and touch commands and worked on the shell loop.",
+      },
+      "java-localserver": {
+        architecture:
+          "Main loads and validates config.json, then binds every host and port. One thread runs a java.nio Selector loop that accepts connections and reads requests without blocking. A virtual-host router picks the server by the Host header; its router serves static files and directory listings, handles uploads, login sessions and CGI, or returns the configured error page.",
+        diagram: ["config.json", "Selector event loop", "Virtual-host router", "Static · Upload · Session · CGI", "HTTP response"],
+        features: [
+          "Several ports and server names from one JSON config",
+          "Static files, default files and directory listings",
+          "Multipart file uploads with a body size limit",
+          "Cookie sessions for login, profile and logout",
+          "Python CGI with a timeout; custom pages for 400, 403, 404, 405, 413 and 500",
+        ],
+        role: "Built most of the server: the configuration parser and validation, the server core and router, and the CGI handler.",
+      },
+      social: {
+        architecture:
+          "A Go backend on SQLite, with schema migrations through golang-migrate, and a separate frontend. Each runs in its own Docker image. Login uses sessions and cookies; private and group chat run over Gorilla WebSocket.",
+        diagram: ["Frontend (Docker)", "Go backend (Docker)", "Gorilla WebSocket", "SQLite · golang-migrate"],
+        features: [
+          "Register and log in with sessions and cookies",
+          "Followers with follow requests; public and private profiles",
+          "Posts with images and three privacy levels",
+          "Groups with invitations, and events (going / not going)",
+          "Private and group chat over WebSockets, and notifications",
+        ],
+        // TODO: role — what you built on Social Network (shown once filled in).
+      },
+    } as Record<EngineeringId, EngineeringText>,
+  },
   about: {
     label: "A little about me",
     heading: ["I like understanding", "how things work."],
@@ -715,6 +899,180 @@ const de: Dictionary = {
       ],
     },
   ],
+  zone01: {
+    title: "Zone01-Projekte",
+    reading: "Entwickelt bei Zone01 Oujda",
+    region: "Zone01-Projekte",
+    prev: "Vorheriges Projekt",
+    next: "Nächstes Projekt",
+    dots: "Position im Karussell",
+    dot: (i, n, title) => `${i} von ${n}: ${title}`,
+    details: (title) => `Details: ${title}`,
+    team: "Teamprojekt",
+    play: "Spielen",
+    more: "Weitere Projekte auf GitHub",
+    github: (title) => `${title} auf GitHub`,
+    tech: { "User research": "Nutzerforschung", "Usability testing": "Usability-Tests" },
+    cards: {
+      social: { category: "Full Stack · Echtzeit", line: "Soziales Netzwerk mit Gruppen, Events, Echtzeit-Chat und Benachrichtigungen." },
+      "01blog": { category: "Full Stack · Java", line: "Blogplattform mit JWT-Login, Rollen und einem Admin-Bereich zur Moderation." },
+      seamstress: {
+        category: "UX-Design · Fallstudie",
+        line: "Smartes Bestellformular für ein Ein-Personen-Bademodenlabel: Recherche, Persona, User Flow, Prototyp und ein Usability-Test mit 5 Teilnehmerinnen.",
+      },
+      "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server in Java: ein Thread, nicht blockierende I/O, Sessions und CGI." },
+      "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen." },
+      "make-your-game": { category: "Frontend · Spiel", line: "Brick Breaker in reinem JavaScript mit DOM-Elementen, ohne Canvas." },
+    },
+  },
+  caseStudy: {
+    title: "Seamstress",
+    close: "Fallstudie schließen",
+    meta: ["Soloprojekt", "4 Tage", "UX-Modul, Zone01 Oujda"],
+    hmw: "Wie könnten wir Elsa helfen, weniger Zeit mit Bestellkommunikation zu verbringen, während Kundinnen ihre Badeanzüge trotzdem leicht anpassen können?",
+    alts: {
+      interviews: "Interviewnotizen von fünf Kundinnen, A bis E",
+      persona: "Persona-Foto: Elsa, 28, Schneiderin",
+      ideation: "Ideation-Board: schlechteste Ideen und die guten Ideen daraus (Englisch)",
+      userFlow: "User Flow vom Start über das Formular bis zur bestätigten Bestellung (Englisch)",
+      card: "Drei Screens des Bestellformular-Prototyps (Englisch)",
+    },
+    sections: {
+      context: "Kontext",
+      persona: "Persona",
+      insights: "Wichtigste Erkenntnisse aus den Interviews",
+      problem: "Problemstellung",
+      ideation: "Ideenfindung",
+      solution: "Lösung",
+      test: "Usability-Test",
+      learnings: "Wichtigste Erkenntnisse",
+      change: "Änderung",
+    },
+    context:
+      "Elsa verkauft maßgeschneiderte Badeanzüge auf Instagram. Jede Bestellung bedeutet ein langes DM-Gespräch, um Schnitt, Größe, Farben und Liefertermin zu klären, und oft fehlt eine dieser Angaben. Ich habe fünf ihrer Kundinnen interviewt, um zu verstehen, wo die Zeit verloren geht.",
+    persona: {
+      about:
+        "Elsa ist eine 28-jährige Schneiderin, die maßgeschneiderte Badeanzüge herstellt und auf Instagram verkauft. Sie verliert Zeit in langen DM-Gesprächen, um Schnitt, Größe, Farbe und Lieferdetails zu sammeln, und wünscht sich einen geordneteren, schnelleren Weg, Bestellungen anzunehmen.",
+      lists: [
+        { title: "Ziele", items: ["Beim Bestellprozess Zeit sparen.", "Einen klaren Überblick über anstehende Bestellungen und Liefertermine haben."] },
+        { title: "Frustrationen", items: ["Kein zentrales System, um Bestellungen zu verfolgen oder zusammenzufassen.", "Verliert viel Zeit, weil sie jeder neuen Kundin dieselben Fragen stellt: Schnitt, Größe, Farbe, Liefertermin."] },
+        { title: "Verhalten", items: ["Nutzt Instagram als wichtigsten Kanal für Kommunikation und Verkauf.", "Macht Notizen im Handy oder Notizbuch, vergisst aber oft Details."] },
+        { title: "Bedürfnisse", items: ["Weniger Hin und Her mit Kundinnen.", "Ein strukturiertes Formular, das Größe, Schnitt, Farben und Liefererwartungen abfragt.", "Ein einfacher Weg, Kundendaten automatisch zu sammeln."] },
+      ],
+    },
+    insights: [
+      { title: "Die Kommunikation ist langsam und wiederholt sich", text: "Elsa erklärt jeder Kundin dieselben Dinge." },
+      { title: "Kundinnen wissen nicht, welche Angaben nötig sind", text: "Schnitt, Größe, Farben, Liefertermin: Die meisten vergessen mindestens eine Angabe." },
+      { title: "Die Lieferzeit ist unklar", text: "Kundinnen wissen nicht, dass jedes Stück 6 Stunden Arbeit braucht." },
+    ],
+    ideation: {
+      text: "Zwei Techniken: zuerst die schlechtesten Ideen, jede ins Gute gedreht; dann Brainwriting 6-3-5. Die Ideen wurden zu Themen geclustert und per Punktabstimmung bewertet.",
+      concept: "Gewähltes Konzept: Elsas smartes Bestellformular",
+      features: [
+        "Erreichbar über den Link in der Instagram-Bio, mobile first",
+        "Visuelle Auswahl von Modell, Schnitt und Farben",
+        "Kalender mit Elsas Verfügbarkeit",
+        "Liefertermin aus der Anzahl der Teile berechnet (je 6 Stunden)",
+        "Zusammenfassung vor dem Bestätigen, Bestätigung in Elsas DMs",
+      ],
+    },
+    solution: {
+      flow: ["Willkommen", "Details", "Maße", "Lieferung & Kontakt", "Zusammenfassung", "Bestätigung"],
+      text: "Ein mobiler Mid-Fidelity-Prototyp in Schwarz, Weiß und Grau, damit der Fokus auf Struktur und Ablauf liegt statt auf der Optik.",
+      screens: [
+        { n: 2, alt: "Badeanzug-Details: Modell, Schnitt und Farben (Englisch)" },
+        { n: 3, alt: "Maße: Brust, Taille, Hüfte, Größe und optional ein Foto (Englisch)" },
+        { n: 4, alt: "Lieferung und Kontakt: Produktionszeit und Kalender (Englisch)" },
+        { n: 5, alt: "Bestellübersicht mit Bearbeiten und Bestätigen (Englisch)" },
+      ],
+    },
+    test: {
+      text: "Moderierter Test des mobilen Prototyps mit 5 Teilnehmerinnen, die Elsas Kundinnen entsprechen: Frauen zwischen 18 und 35, die Instagram nutzen und schon online eingekauft haben. Aufgabe: einen maßgeschneiderten Badeanzug bestellen, vom Willkommens-Screen bis zur Bestätigung.",
+      result: "5 von 5 Teilnehmerinnen haben die Bestellung abgeschlossen.",
+      learnings: [
+        { title: "Die Haupt-Buttons müssen sichtbarer sein", text: "Einige zögerten, bevor sie auf Weiter oder Bestätigen tippten.", change: "Größere Buttons, mehr Abstand, stärkerer Kontrast." },
+        { title: "Einige Maßfelder brauchen Erklärungen", text: "Begriffe wie Brust, Oberweite oder Torso verwirrten manche.", change: "Tooltips oder eine bebilderte Anleitung zum Messen." },
+        { title: "Der Kalender ist besonders wertvoll", text: "Alle sagten, der Lieferkalender habe den Ablauf beruhigender gemacht.", change: "Im Mittelpunkt des Ablaufs behalten." },
+        { title: "Die Zusammenfassung schafft Vertrauen", text: "Die Teilnehmerinnen prüften ihre Auswahl gern vor dem Bestätigen.", change: "Behalten; das Wichtigste zuerst zeigen und Zusammengehöriges gruppieren." },
+        { title: "Microcopy nimmt Stress", text: "Einige hatten Angst, Maße falsch einzugeben; beruhigende Hinweise machten einen großen Unterschied.", change: "Hinweise wie „Das kannst du später mit Elsa anpassen“ beibehalten." },
+      ],
+    },
+    links: { github: "GitHub", figjam: "User Flow (FigJam)" },
+  },
+  engineering: {
+    close: "Projektdetails schließen",
+    architecture: "Architektur",
+    diagram: "Architekturdiagramm",
+    stack: "Tech-Stack",
+    features: "Wichtigste Funktionen",
+    role: "Meine Rolle",
+    links: "Links",
+    items: {
+      "make-your-game": {
+        architecture:
+          "Vier Klassen teilen sich den Spielzustand. GameManager steuert den Ablauf (Start, Pause, Neustart, Timer) und die Tastatureingaben. Ball bewegt sich per requestAnimationFrame und prüft Kollisionen mit getBoundingClientRect(). Schläger und Steine sind einfache <div>-Elemente, die die Klassen bewegen oder entfernen.",
+        diagram: ["Tastatur", "GameManager", "Ball · Schläger · Steine", "DOM-Elemente"],
+        features: [
+          "Ballphysik mit winkelabhängigem Abprall am Schläger",
+          "Punkte (XP), 3 Leben und ein 3-Minuten-Countdown",
+          "Pausenmenü mit Fortsetzen und Neustart",
+          "Kollisionserkennung mit getBoundingClientRect()",
+          "Responsives Layout für Tablet und Handy",
+        ],
+      },
+      "01blog": {
+        architecture:
+          "Eine Angular-Single-Page-App spricht mit einer Spring-Boot-REST-API. Ein JWT-Filter authentifiziert jede Anfrage, Angular-Route-Guards schützen Nutzer- und Admin-Seiten. Controller rufen Services auf, Services nutzen Spring-Data-JPA-Repositories auf PostgreSQL, hochgeladene Medien liegen auf der Festplatte.",
+        diagram: ["Angular-SPA", "JWT-Filter", "REST-Controller", "Services", "JPA · PostgreSQL"],
+        features: [
+          "Registrierung und Login mit JWT; Nutzer- und Admin-Rolle",
+          "Beiträge mit Bild- und Video-Uploads, Likes und Kommentaren",
+          "Nutzern folgen, mit Benachrichtigungen zu Likes, Kommentaren, Followern und neuen Beiträgen",
+          "Beiträge und Nutzer melden",
+          "Admin-Dashboard: Nutzer sperren, Beiträge ausblenden, Rollen ändern, Meldungen prüfen",
+        ],
+      },
+      "0-shell": {
+        architecture:
+          "Eine Lesen–Parsen–Ausführen-Schleife. Der Parser liest die Eingabe Zeichen für Zeichen, verarbeitet einfache und doppelte Anführungszeichen, Backslash-Escapes und ~ und fragt nach einer weiteren Zeile, solange ein Anführungszeichen offen ist. Jeder Befehl ist in Rust in einem eigenen Modul geschrieben; die Shell startet keine externen Programme.",
+        diagram: ["Prompt", "Parser (Quotes, \\, ~)", "Befehlsauswahl", "Eingebaute Befehle"],
+        features: [
+          "12 eingebaute Befehle: cat, cd, clear, cp, echo, exit, ls, mkdir, mv, pwd, rm, touch",
+          "ls mit -l, -a und -F",
+          "Einfache und doppelte Anführungszeichen, Backslash-Escapes, mehrzeilige Eingabe",
+          "Tilde-Erweiterung und cd -",
+          "Läuft in Docker",
+        ],
+        role: "Habe die Befehle cat, rm, pwd, clear und touch umgesetzt und an der Shell-Schleife mitgearbeitet.",
+      },
+      "java-localserver": {
+        architecture:
+          "Main lädt und prüft config.json und bindet dann jeden Host und Port. Ein einziger Thread führt eine java.nio-Selector-Schleife aus, die Verbindungen annimmt und Anfragen ohne Blockieren liest. Ein Virtual-Host-Router wählt den Server anhand des Host-Headers; dessen Router liefert statische Dateien und Verzeichnislisten, verarbeitet Uploads, Login-Sessions und CGI oder gibt die konfigurierte Fehlerseite zurück.",
+        diagram: ["config.json", "Selector-Event-Loop", "Virtual-Host-Router", "Statisch · Upload · Session · CGI", "HTTP-Antwort"],
+        features: [
+          "Mehrere Ports und Servernamen aus einer JSON-Konfiguration",
+          "Statische Dateien, Standarddateien und Verzeichnislisten",
+          "Multipart-Datei-Uploads mit Größenlimit",
+          "Cookie-Sessions für Login, Profil und Logout",
+          "Python-CGI mit Timeout; eigene Seiten für 400, 403, 404, 405, 413 und 500",
+        ],
+        role: "Habe den Großteil des Servers gebaut: Konfigurationsparser und -prüfung, Serverkern und Router sowie den CGI-Handler.",
+      },
+      social: {
+        architecture:
+          "Ein Go-Backend auf SQLite mit Schema-Migrationen über golang-migrate und ein separates Frontend, jeweils in einem eigenen Docker-Image. Der Login läuft über Sessions und Cookies; Privat- und Gruppenchat laufen über Gorilla WebSocket.",
+        diagram: ["Frontend (Docker)", "Go-Backend (Docker)", "Gorilla WebSocket", "SQLite · golang-migrate"],
+        features: [
+          "Registrierung und Login mit Sessions und Cookies",
+          "Follower mit Folgeanfragen; öffentliche und private Profile",
+          "Beiträge mit Bildern und drei Sichtbarkeitsstufen",
+          "Gruppen mit Einladungen und Events (dabei / nicht dabei)",
+          "Privat- und Gruppenchat über WebSockets sowie Benachrichtigungen",
+        ],
+        // TODO: Rolle – was du bei Social Network gebaut hast (wird angezeigt, sobald ausgefüllt).
+      },
+    },
+  },
   about: {
     label: "Ein wenig über mich",
     heading: ["Ich will verstehen,", "wie Dinge funktionieren."],

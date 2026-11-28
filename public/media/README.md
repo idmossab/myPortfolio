@@ -96,3 +96,6 @@ same size, no other edits. Other extensions' tiles on that page were not used.
   X2onvfsqj7d0r2_o9qkWHrLj2K-TZ8yXWBNpio-Pd28wNOE976xFGwQ7XAsC07FtBVffpRyLovfTk_kfBqsAd0Od
 - icon.webp: extension icon. Media ID
   xaekuQPHhGNQPkx1GIV6KJskWzJAIy_xuHZanuR2NC1oJoITKc1FWew10s2CsihnN_yfaZ8OWVRETl7xjkNktqLr
+
+- `ux/seamstress/`: pages rendered from the Seamstress UX deliverables (github.com/idmossab/seamstress) with pdftoppm, cropped, converted to WebP. The persona image is the photo only; its text is on the page, corrected.
+- `engineering/`: project screenshots supplied by Mossab (make-your-game, 01blog, 0-shell, java-localserver, social .webp). Missing files show an initials placeholder.
