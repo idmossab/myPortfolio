@@ -1,32 +1,27 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { useReducedMotion } from "motion/react";
 import {
+  siAngular,
+  siCss,
+  siDocker,
+  siFigma,
+  siGo,
+  siHtml5,
+  siJavascript,
+  siMiro,
+  siOpenjdk,
+  siPostgresql,
+  siRust,
+  siSpringboot,
+  siSqlite,
+  type SimpleIcon,
+} from "simple-icons";
+import {
   ArrowLeft,
-  ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
-  Braces,
-  ClipboardCheck,
-  Coffee,
-  Cog,
-  Container,
-  Database,
-  Figma,
-  FileCode,
   Github,
-  Globe,
-  LayoutTemplate,
-  Leaf,
-  Network,
-  Paintbrush,
   Play,
-  ShieldCheck,
-  SquareTerminal,
-  StickyNote,
-  Terminal,
-  Triangle,
-  Users,
-  type LucideIcon,
 } from "lucide-react";
 import { engineeringImage, profile, zone01, type Zone01Id, type Zone01Project } from "../../content/portfolio";
 import { useI18n } from "../i18n";
@@ -34,30 +29,51 @@ import { CaseImg, CaseStudyDetails } from "./CaseStudy";
 import { EngineeringDetails } from "./Engineering";
 import { SidePanel } from "./SidePanel";
 
-// Generic glyphs per technology (no brand logos); the name is always shown next to it.
-const techIcons: Record<string, LucideIcon> = {
-  Go: FileCode,
-  SQLite: Database,
-  WebSockets: ArrowLeftRight,
-  Docker: Container,
-  "Spring Boot": Leaf,
-  Angular: Triangle,
-  PostgreSQL: Database,
-  JWT: ShieldCheck,
-  Figma,
-  Miro: StickyNote,
-  "User research": Users,
-  "Usability testing": ClipboardCheck,
-  Java: Coffee,
-  NIO: Network,
-  "HTTP/1.1": Globe,
-  CGI: Terminal,
-  Rust: Cog,
-  Unix: SquareTerminal,
-  JavaScript: Braces,
-  DOM: LayoutTemplate,
-  CSS: Paintbrush,
+// Official logos from simple-icons. Brand colors too dark for the card fall back to warm white on hover.
+const logos: Record<string, SimpleIcon> = {
+  Go: siGo,
+  SQLite: siSqlite,
+  Docker: siDocker,
+  "Spring Boot": siSpringboot,
+  Angular: siAngular,
+  PostgreSQL: siPostgresql,
+  Java: siOpenjdk,
+  Figma: siFigma,
+  Miro: siMiro,
+  Rust: siRust,
+  JavaScript: siJavascript,
+  HTML5: siHtml5,
+  CSS: siCss,
 };
+const hoverColor = (hex: string) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance < 0.22 ? "var(--foreground)" : `#${hex}`;
+};
+
+function Logo({ name }: { name: string }) {
+  const icon = logos[name];
+  if (!icon)
+    return (
+      <li className="z-badge" title={name}>
+        {name}
+      </li>
+    );
+  return (
+    <li title={name}>
+      <svg
+        role="img"
+        aria-label={name}
+        viewBox="0 0 24 24"
+        width={26}
+        height={26}
+        style={{ "--brand": hoverColor(icon.hex) } as CSSProperties}
+      >
+        <path d={icon.path} />
+      </svg>
+    </li>
+  );
+}
 const count = zone01.length;
 
 // Frame per project type; the image inside is the real screenshot, or initials until it exists.
@@ -267,21 +283,13 @@ export function Zone01({ number }: { number: string }) {
                     </h4>
                     {project.team && <span className="z-team">{ui.team}</span>}
                   </div>
-                  <span className="z-rule" aria-hidden="true" />
                   <p className="z-category">{card.category}</p>
                   <p className="z-line">{card.line}</p>
                   <div className="z-foot">
                     <ul className="z-tech">
-                      {project.stack.map((tech) => {
-                        const Icon = techIcons[tech] ?? Braces;
-                        const label = ui.tech[tech] ?? tech;
-                        return (
-                          <li key={tech} title={label}>
-                            <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-                            <span className="contact-sr-only">{label}</span>
-                          </li>
-                        );
-                      })}
+                      {project.logos.map((name) => (
+                        <Logo key={name} name={name} />
+                      ))}
                     </ul>
                     {project.play && (
                       <a className="z-play" href={project.play} target="_blank" rel="noopener noreferrer">

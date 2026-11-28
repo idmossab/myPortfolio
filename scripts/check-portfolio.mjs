@@ -1239,8 +1239,6 @@ try {
         cards.filter((c) => c.querySelector(".z-github")).length === 5 &&
         !cards[0].querySelector(".z-github") &&
         cards[2].querySelectorAll(".z-shot.is-phones .z-phone img").length === 3 &&
-        [...cards[2].querySelectorAll(".z-tech li")].map((li) => li.textContent).join() ===
-          "Figma,Miro,User research,Usability testing" &&
         cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&
         !/fork|execve|pipes?\b/i.test(text) &&
         document.querySelector(".z-more").href === "https://github.com/idmossab" &&
@@ -1252,6 +1250,24 @@ try {
       );
     }),
     "Six Zone01 cards in order with numbers, categories, team pills, GitHub buttons, dots and arrows",
+  );
+  check(
+    await zSub.eval(() => {
+      const rows = [...document.querySelectorAll(".z-tech")].map((row) =>
+        [...row.children].map((li) => (li.classList.contains("z-badge") ? "[" + li.textContent + "]" : li.querySelector("svg")?.getAttribute("aria-label"))).join(" "),
+      );
+      const items = [...document.querySelectorAll(".z-tech li")];
+      return (
+        rows.join(" | ") ===
+          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust Docker | JavaScript HTML5 CSS" &&
+        items.every((li) => li.title) &&
+        !document.querySelector(".z-tech .lucide") &&
+        [...document.querySelectorAll(".z-tech svg")].every(
+          (svg) => svg.getAttribute("role") === "img" && svg.getBoundingClientRect().width === 26 && getComputedStyle(svg).fill === "rgba(244, 241, 235, 0.7)",
+        )
+      );
+    }),
+    "Card logo rows: official logos (26px, warm white 70%) with names and tooltips; NIO and HTTP as text badges",
   );
   const zVisible = (page) =>
     page.eval(() => {
@@ -1340,9 +1356,10 @@ try {
     await zSub.eval(() => {
       const zCard = document.querySelectorAll(".z-card")[1];
       const ry = parseFloat(zCard.style.getPropertyValue("--ry"));
-      return zCard.matches(":hover") && Math.abs(ry) > 0 && Math.abs(ry) <= 4;
+      const spring = getComputedStyle(zCard.querySelector(".z-tech svg")).fill;
+      return zCard.matches(":hover") && Math.abs(ry) > 0 && Math.abs(ry) <= 4 && spring === "rgb(109, 179, 63)";
     }),
-    "Hovered card tilts with the pointer, at most 4 degrees",
+    "Hovered card tilts with the pointer (at most 4 degrees) and its logos take their brand colors",
   );
   await zSub.eval(() => document.querySelectorAll(".z-open")[1].focus());
   await zSub.eval(() => document.querySelectorAll(".z-open")[1].click());

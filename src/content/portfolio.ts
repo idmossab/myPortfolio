@@ -88,7 +88,8 @@ export type Zone01Project = {
   initials: string;
   repo?: string; // left out while a repo is private
   play?: string; // live demo; the Play button shows only when set
-  stack: string[];
+  stack: string[]; // tags in the side panel
+  logos: string[]; // card logo row: simple-icons names; anything else shows as a text badge
   team: boolean;
 };
 export const zone01: Zone01Project[] = [
@@ -99,6 +100,7 @@ export const zone01: Zone01Project[] = [
     // Repo is private: no GitHub link until it is public.
     // TODO: add the frontend framework (Next.js / Vue / Svelte…) to the stack.
     stack: ["Go", "SQLite", "WebSockets", "Docker"],
+    logos: ["Go", "SQLite", "Docker"], // TODO: add the JS framework logo once known
     // TODO: team size (number of people) — not stated yet.
     // TODO: your role on Social Network — add it as `role` in i18n.ts (engineering.items.social, EN + DE).
     team: true,
@@ -109,6 +111,7 @@ export const zone01: Zone01Project[] = [
     initials: "01",
     repo: "https://github.com/idmossab/01blog",
     stack: ["Spring Boot", "Angular", "PostgreSQL", "JWT"],
+    logos: ["Spring Boot", "Angular", "PostgreSQL", "Java"],
     team: false,
   },
   {
@@ -117,6 +120,7 @@ export const zone01: Zone01Project[] = [
     initials: "SE",
     repo: "https://github.com/idmossab/seamstress",
     stack: ["Figma", "Miro", "User research", "Usability testing"],
+    logos: ["Figma", "Miro"],
     team: false,
   },
   {
@@ -125,6 +129,7 @@ export const zone01: Zone01Project[] = [
     initials: "LS",
     repo: "https://github.com/idmossab/java-localserver",
     stack: ["Java", "NIO", "HTTP/1.1", "CGI"],
+    logos: ["Java", "NIO", "HTTP"],
     team: true,
   },
   {
@@ -133,6 +138,7 @@ export const zone01: Zone01Project[] = [
     initials: "0$",
     repo: "https://github.com/idmossab/0-shell",
     stack: ["Rust", "Unix", "Docker"],
+    logos: ["Rust", "Docker"], // the repo ships a Dockerfile
     team: true,
   },
   {
@@ -142,6 +148,7 @@ export const zone01: Zone01Project[] = [
     repo: "https://github.com/idmossab/make-your-game",
     // TODO: hosted URL of the game, if any (not on GitHub Pages) — enables the Play button.
     stack: ["JavaScript", "DOM", "CSS"],
+    logos: ["JavaScript", "HTML5", "CSS"],
     team: false,
   },
 ];
