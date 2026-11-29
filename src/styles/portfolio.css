@@ -3530,31 +3530,33 @@ a:focus-visible {
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
 }
-.z-tech li {
+/* Logo tiles: plain labels (no hover state), full-color logo on a surface a step lighter than the card. */
+.z-tile {
+  position: relative;
+  z-index: 1; /* above the card's click area, so the tooltip shows; not focusable */
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   display: grid;
+  place-items: center;
+  border: 1px solid rgba(244, 241, 235, 0.12);
+  border-radius: 12px;
+  background: #222;
 }
-/* Logos: warm white at 70% until the card is hovered, then the official brand color. */
-.z-tech svg {
-  fill: rgba(244, 241, 235, 0.7);
-  transition: fill 0.25s ease-out;
+.z-tile img,
+.z-tile svg {
+  width: 26px;
+  height: 26px;
 }
-.z-card:hover .z-tech svg,
-.z-card:focus-within .z-tech svg {
-  fill: var(--brand);
-}
-.z-badge {
-  padding: 3px 7px;
-  border: 1px solid rgba(244, 241, 235, 0.45);
-  border-radius: 6px;
+.z-tile.is-text {
   font-family: var(--z-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1.2;
-  color: rgba(244, 241, 235, 0.7);
+  letter-spacing: -0.02em;
+  color: rgba(244, 241, 235, 0.85);
 }
 .z-github,
 .z-play {
@@ -3707,6 +3709,25 @@ a:focus-visible {
   }
   .z-body {
     padding: 4px 18px 18px;
+  }
+  .z-tile {
+    width: 40px;
+    height: 40px;
+  }
+  .z-tile img,
+  .z-tile svg {
+    width: 24px;
+    height: 24px;
+  }
+  .z-foot {
+    gap: 12px;
+  }
+  .z-github {
+    width: 48px;
+    height: 48px;
+  }
+  .z-github::before {
+    left: -7px;
   }
   .z-shot {
     padding: 18px 18px 0;

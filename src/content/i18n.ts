@@ -351,6 +351,7 @@ const en = {
     team: "Team project",
     play: "Play",
     more: "More projects on GitHub",
+    moreTech: "More technologies",
     github: (title: string) => `${title} on GitHub`,
     // Badge names that are words, not product names.
     tech: { "User research": "User research", "Usability testing": "Usability testing" } as Record<string, string>,
@@ -911,6 +912,7 @@ const de: Dictionary = {
     team: "Teamprojekt",
     play: "Spielen",
     more: "Weitere Projekte auf GitHub",
+    moreTech: "Weitere Technologien",
     github: (title) => `${title} auf GitHub`,
     tech: { "User research": "Nutzerforschung", "Usability testing": "Usability-Tests" },
     cards: {

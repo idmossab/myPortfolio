@@ -148,7 +148,7 @@ export const zone01: Zone01Project[] = [
     repo: "https://github.com/idmossab/make-your-game",
     // TODO: hosted URL of the game, if any (not on GitHub Pages) — enables the Play button.
     stack: ["JavaScript", "DOM", "CSS"],
-    logos: ["JavaScript", "HTML5", "CSS"],
+    logos: ["JavaScript", "HTML5", "CSS3"],
     team: false,
   },
 ];

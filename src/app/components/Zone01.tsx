@@ -1,21 +1,15 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { useReducedMotion } from "motion/react";
-import {
-  siAngular,
-  siCss,
-  siDocker,
-  siFigma,
-  siGo,
-  siHtml5,
-  siJavascript,
-  siMiro,
-  siOpenjdk,
-  siPostgresql,
-  siRust,
-  siSpringboot,
-  siSqlite,
-  type SimpleIcon,
-} from "simple-icons";
+import { siGo, siMiro, siRust, siSpringboot, type SimpleIcon } from "simple-icons";
+import angularLogo from "devicon/icons/angular/angular-original.svg";
+import css3Logo from "devicon/icons/css3/css3-original.svg";
+import dockerLogo from "devicon/icons/docker/docker-original.svg";
+import figmaLogo from "devicon/icons/figma/figma-original.svg";
+import html5Logo from "devicon/icons/html5/html5-original.svg";
+import javaLogo from "devicon/icons/java/java-original.svg";
+import javascriptLogo from "devicon/icons/javascript/javascript-original.svg";
+import postgresqlLogo from "devicon/icons/postgresql/postgresql-original.svg";
+import sqliteLogo from "devicon/icons/sqlite/sqlite-original.svg";
 import {
   ArrowLeft,
   ArrowRight,
@@ -29,51 +23,67 @@ import { CaseImg, CaseStudyDetails } from "./CaseStudy";
 import { EngineeringDetails } from "./Engineering";
 import { SidePanel } from "./SidePanel";
 
-// Official logos from simple-icons. Brand colors too dark for the card fall back to warm white on hover.
-const logos: Record<string, SimpleIcon> = {
-  Go: siGo,
-  SQLite: siSqlite,
-  Docker: siDocker,
-  "Spring Boot": siSpringboot,
-  Angular: siAngular,
-  PostgreSQL: siPostgresql,
-  Java: siOpenjdk,
-  Figma: siFigma,
-  Miro: siMiro,
-  Rust: siRust,
-  JavaScript: siJavascript,
-  HTML5: siHtml5,
-  CSS: siCss,
+// Full-color Devicon logos where they exist; otherwise simple-icons, tinted.
+// `color` tints the fallback. Rust's official black mark and Miro's near-black navy
+// use warm white so they stay visible on the dark card.
+type Logo = { color: string } & ({ src: string } | { icon: SimpleIcon });
+const WARM = "#f4f1eb";
+const logos: Record<string, Logo> = {
+  Go: { icon: siGo, color: "#00ADD8" },
+  SQLite: { src: sqliteLogo, color: "#0F80CC" },
+  Docker: { src: dockerLogo, color: "#2496ED" },
+  "Spring Boot": { icon: siSpringboot, color: "#6DB33F" },
+  Angular: { src: angularLogo, color: "#F20755" },
+  PostgreSQL: { src: postgresqlLogo, color: "#4169E1" },
+  Java: { src: javaLogo, color: "#E76F00" },
+  Figma: { src: figmaLogo, color: "#F24E1E" },
+  Miro: { icon: siMiro, color: WARM },
+  Rust: { icon: siRust, color: WARM },
+  JavaScript: { src: javascriptLogo, color: "#F7DF1E" },
+  HTML5: { src: html5Logo, color: "#E34F26" },
+  CSS3: { src: css3Logo, color: "#1572B6" },
 };
-const hoverColor = (hex: string) => {
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < 0.22 ? "var(--foreground)" : `#${hex}`;
-};
+const MAX_TILES = 5; // more than this: show 4 and a "+N" tile
 
-function Logo({ name }: { name: string }) {
-  const icon = logos[name];
-  if (!icon)
+function Tile({ name }: { name: string }) {
+  const logo = logos[name];
+  if (!logo)
     return (
-      <li className="z-badge" title={name}>
+      <li className="z-tile is-text" title={name}>
         {name}
       </li>
     );
   return (
-    <li title={name}>
-      <svg
-        role="img"
-        aria-label={name}
-        viewBox="0 0 24 24"
-        width={26}
-        height={26}
-        style={{ "--brand": hoverColor(icon.hex) } as CSSProperties}
-      >
-        <path d={icon.path} />
-      </svg>
+    <li className="z-tile" title={name}>
+      {"src" in logo ? (
+        <img src={logo.src} alt={name} width={26} height={26} draggable={false} />
+      ) : (
+        <svg role="img" aria-label={name} viewBox="0 0 24 24" width={26} height={26} fill={logo.color}>
+          <path d={logo.icon.path} />
+        </svg>
+      )}
     </li>
   );
 }
+
+function Tiles({ names }: { names: string[] }) {
+  const more = useI18n().t.zone01.moreTech;
+  const shown = names.length > MAX_TILES ? names.slice(0, 4) : names;
+  const rest = names.slice(shown.length);
+  return (
+    <ul className="z-tech">
+      {shown.map((name) => (
+        <Tile key={name} name={name} />
+      ))}
+      {rest.length > 0 && (
+        <li className="z-tile is-text" title={rest.join(", ")} aria-label={`${more}: ${rest.join(", ")}`}>
+          +{rest.length}
+        </li>
+      )}
+    </ul>
+  );
+}
+
 const count = zone01.length;
 
 // Frame per project type; the image inside is the real screenshot, or initials until it exists.
@@ -286,11 +296,7 @@ export function Zone01({ number }: { number: string }) {
                   <p className="z-category">{card.category}</p>
                   <p className="z-line">{card.line}</p>
                   <div className="z-foot">
-                    <ul className="z-tech">
-                      {project.logos.map((name) => (
-                        <Logo key={name} name={name} />
-                      ))}
-                    </ul>
+                    <Tiles names={project.logos} />
                     {project.play && (
                       <a className="z-play" href={project.play} target="_blank" rel="noopener noreferrer">
                         <Play size={15} aria-hidden="true" />

@@ -1254,20 +1254,21 @@ try {
   check(
     await zSub.eval(() => {
       const rows = [...document.querySelectorAll(".z-tech")].map((row) =>
-        [...row.children].map((li) => (li.classList.contains("z-badge") ? "[" + li.textContent + "]" : li.querySelector("svg")?.getAttribute("aria-label"))).join(" "),
+        [...row.children].map((li) => (li.classList.contains("is-text") ? "[" + li.textContent + "]" : li.querySelector("img, svg").getAttribute(li.querySelector("img") ? "alt" : "aria-label"))).join(" "),
       );
-      const items = [...document.querySelectorAll(".z-tech li")];
+      const tiles = [...document.querySelectorAll(".z-tile")];
       return (
         rows.join(" | ") ===
-          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust Docker | JavaScript HTML5 CSS" &&
-        items.every((li) => li.title) &&
+          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust Docker | JavaScript HTML5 CSS3" &&
+        tiles.every((li) => li.title && li.getBoundingClientRect().width === 44 && getComputedStyle(li).borderRadius === "12px") &&
+        [...document.querySelectorAll(".z-tile img, .z-tile svg")].every((el) => el.getBoundingClientRect().width === 26) &&
+        [...document.querySelectorAll(".z-tile img")].every((img) => img.complete && img.naturalWidth) &&
         !document.querySelector(".z-tech .lucide") &&
-        [...document.querySelectorAll(".z-tech svg")].every(
-          (svg) => svg.getAttribute("role") === "img" && svg.getBoundingClientRect().width === 26 && getComputedStyle(svg).fill === "rgba(244, 241, 235, 0.7)",
-        )
+        tiles.every((li) => !li.querySelector("a, button, [tabindex]") && !li.getAttribute("role") && li.tabIndex < 0) &&
+        [...document.querySelectorAll('.z-tile img[alt="Java"]')].every((img) => /#ea2d2e/i.test(decodeURIComponent(img.src)))
       );
     }),
-    "Card logo rows: official logos (26px, warm white 70%) with names and tooltips; NIO and HTTP as text badges",
+    "Card logo rows: full-color logos in 44px tiles with names and tooltips; NIO and HTTP as text tiles",
   );
   const zVisible = (page) =>
     page.eval(() => {
