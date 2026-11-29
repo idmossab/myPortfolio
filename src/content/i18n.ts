@@ -18,7 +18,8 @@ type EngineeringText = {
   challenges?: string[];
   performance?: string;
   gallery?: Record<string, string>; // alt text per gallery file
-  labels?: { overview?: string; architecture?: string; features?: string; challenges?: string }; // section title overrides
+  labels?: { overview?: string; architecture?: string; features?: string; challenges?: string; performance?: string }; // section title overrides
+  commands?: { title: string; names: string[]; note: string }; // shown as monospace chips
   architecture: string;
   diagram: string[];
   features: string[];
@@ -368,7 +369,7 @@ const en = {
         line: "Smart order form for a one-person swimwear business: research, persona, user flow, prototype and a usability test with 5 participants.",
       },
       "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server in Java: one thread, non-blocking I/O, sessions and CGI." },
-      "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands." },
+      "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands, quote handling and path expansion." },
       "make-your-game": { category: "Front end · Game", line: "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." },
       "lem-in": {
         category: "Algorithms · Go",
@@ -503,16 +504,25 @@ const en = {
         ],
       },
       "0-shell": {
+        labels: { architecture: "How it works", features: "Details worth showing", performance: "Scope" },
+        overview:
+          "A lightweight Unix-like shell written in Rust. Every command is implemented in Rust inside the shell itself; it does not start external programs.",
         architecture:
-          "A read–parse–run loop. The parser reads the input character by character, handles single and double quotes, backslash escapes and ~, and asks for another line while a quote is open. Every command is written in Rust in its own module; the shell does not start external programs.",
-        diagram: ["Prompt", "Parser (quotes, \\, ~)", "Command dispatch", "Built-in commands"],
+          "The shell loop shows a prompt with the current folder and reads a line. The parser splits it into arguments character by character: it handles single and double quotes, backslash escapes and ~, and asks for another line while a quote is still open. The command name is matched to one of the built-in modules, each in its own file under src/commands; an unknown command prints \"Command <name> not found\". Errors go to stderr, in the style of the usual Unix messages.",
+        diagram: ["Input loop", "Parser (quotes, \\, ~, multi-line)", "Command dispatch", "Built-in modules", "Output & errors"],
+        commands: {
+          title: "Commands",
+          names: ["cat", "cd", "clear", "cp", "echo", "exit", "ls", "mkdir", "mv", "pwd", "rm", "touch"],
+          note: "Options: ls -l, -a and -F; rm -r; cd - and cd ~. cp copies a whole folder when the source is a folder.",
+        },
         features: [
-          "12 built-in commands: cat, cd, clear, cp, echo, exit, ls, mkdir, mv, pwd, rm, touch",
-          "ls with -l, -a and -F",
-          "Single and double quotes, backslash escapes, multi-line input",
-          "Tilde expansion and cd -",
+          "Single and double quotes, and backslash escaping",
+          "Multi-line input: an open quote continues on the next line (quote> / dquote>)",
+          "Safe rm: refuses to remove . and ..",
+          "Clear error messages, e.g. \"rm: cannot remove 'x': No such file or directory\"",
           "Runs in Docker",
         ],
+        performance: "Pipes (|), redirections (>, <) and background job control were not part of this version.",
         role: "Implemented the cat, rm, pwd, clear and touch commands and worked on the shell loop.",
       },
       "java-localserver": {
@@ -972,7 +982,7 @@ const de: Dictionary = {
         line: "Smartes Bestellformular für ein Ein-Personen-Bademodenlabel: Recherche, Persona, User Flow, Prototyp und ein Usability-Test mit 5 Teilnehmerinnen.",
       },
       "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server in Java: ein Thread, nicht blockierende I/O, Sessions und CGI." },
-      "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen." },
+      "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen, Behandlung von Anführungszeichen und Pfaderweiterung." },
       "make-your-game": { category: "Frontend · Spiel", line: "Brick-Breaker-Spiel in reinem JavaScript und DOM, ohne Canvas oder Frameworks." },
       "lem-in": {
         category: "Algorithmen · Go",
@@ -1107,16 +1117,25 @@ const de: Dictionary = {
         ],
       },
       "0-shell": {
+        labels: { architecture: "So funktioniert es", features: "Details", performance: "Umfang" },
+        overview:
+          "Eine schlanke, Unix-ähnliche Shell in Rust. Jeder Befehl ist in Rust direkt in der Shell umgesetzt; sie startet keine externen Programme.",
         architecture:
-          "Eine Lesen–Parsen–Ausführen-Schleife. Der Parser liest die Eingabe Zeichen für Zeichen, verarbeitet einfache und doppelte Anführungszeichen, Backslash-Escapes und ~ und fragt nach einer weiteren Zeile, solange ein Anführungszeichen offen ist. Jeder Befehl ist in Rust in einem eigenen Modul geschrieben; die Shell startet keine externen Programme.",
-        diagram: ["Prompt", "Parser (Quotes, \\, ~)", "Befehlsauswahl", "Eingebaute Befehle"],
+          "Die Shell-Schleife zeigt einen Prompt mit dem aktuellen Ordner und liest eine Zeile. Der Parser zerlegt sie Zeichen für Zeichen in Argumente: er verarbeitet einfache und doppelte Anführungszeichen, Backslash-Escapes und ~ und fragt nach einer weiteren Zeile, solange ein Anführungszeichen offen ist. Der Befehlsname wird einem der eingebauten Module zugeordnet, jedes in einer eigenen Datei unter src/commands; ein unbekannter Befehl gibt „Command <name> not found“ aus. Fehler gehen nach stderr, im Stil der üblichen Unix-Meldungen.",
+        diagram: ["Eingabeschleife", "Parser (Quotes, \\, ~, mehrzeilig)", "Befehlsauswahl", "Eingebaute Module", "Ausgabe & Fehler"],
+        commands: {
+          title: "Befehle",
+          names: ["cat", "cd", "clear", "cp", "echo", "exit", "ls", "mkdir", "mv", "pwd", "rm", "touch"],
+          note: "Optionen: ls -l, -a und -F; rm -r; cd - und cd ~. cp kopiert einen ganzen Ordner, wenn die Quelle ein Ordner ist.",
+        },
         features: [
-          "12 eingebaute Befehle: cat, cd, clear, cp, echo, exit, ls, mkdir, mv, pwd, rm, touch",
-          "ls mit -l, -a und -F",
-          "Einfache und doppelte Anführungszeichen, Backslash-Escapes, mehrzeilige Eingabe",
-          "Tilde-Erweiterung und cd -",
+          "Einfache und doppelte Anführungszeichen sowie Backslash-Escapes",
+          "Mehrzeilige Eingabe: ein offenes Anführungszeichen geht in der nächsten Zeile weiter (quote> / dquote>)",
+          "Sicheres rm: verweigert das Löschen von . und ..",
+          "Klare Fehlermeldungen, z. B. „rm: cannot remove 'x': No such file or directory“",
           "Läuft in Docker",
         ],
+        performance: "Pipes (|), Umleitungen (>, <) und Hintergrund-Jobs waren nicht Teil dieser Version.",
         role: "Habe die Befehle cat, rm, pwd, clear und touch umgesetzt und an der Shell-Schleife mitgearbeitet.",
       },
       "java-localserver": {

@@ -1259,7 +1259,7 @@ try {
       const tiles = [...document.querySelectorAll(".z-tile")];
       return (
         rows.join(" | ") ===
-          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust Docker | JavaScript HTML5 CSS3 | Go" &&
+          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust | JavaScript HTML5 CSS3 | Go" &&
         tiles.every((li) => li.title && li.getBoundingClientRect().width === 44 && getComputedStyle(li).borderRadius === "12px") &&
         [...document.querySelectorAll(".z-tile img, .z-tile svg")].every((el) => el.getBoundingClientRect().width === 26) &&
         [...document.querySelectorAll(".z-tile img")].every((img) => img.complete && img.naturalWidth) &&
@@ -1405,9 +1405,16 @@ try {
     await zSub.eval(() => {
       const panel = document.querySelector(".zone01-panel");
       const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
-      return panel.open && heads.join() === "Architecture,Tech stack,Key features,My role,Links" && !/fork|execve|pipe/i.test(panel.textContent);
+      return (
+        panel.open &&
+        heads.join() === "Overview,How it works,Commands,Tech stack,Details worth showing,Scope,My role,Links" &&
+        [...panel.querySelectorAll(".command-grid li")].map((li) => li.textContent).join() === "cat,cd,clear,cp,echo,exit,ls,mkdir,mv,pwd,rm,touch" &&
+        !/fork|execve|cp -r/i.test(panel.textContent) &&
+        panel.textContent.includes("Pipes (|), redirections (>, <) and background job control were not part of this version.") &&
+        document.querySelectorAll(".z-card")[4].querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/engineering/0-shell/cover.webp"
+      );
     }),
-    "0-shell panel shows the role and no fork/pipe claims",
+    "0-shell: branded preview; panel with commands grid, details, honest scope and role; no fork/exec or cp -r claims",
   );
   await escape(zSub);
   await sleep(450);

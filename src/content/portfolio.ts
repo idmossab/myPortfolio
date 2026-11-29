@@ -141,7 +141,8 @@ const allZone01: Zone01Project[] = [
     initials: "0$",
     repo: "https://github.com/idmossab/0-shell",
     stack: ["Rust", "Unix", "Docker"],
-    logos: ["Rust", "Docker"], // the repo ships a Dockerfile
+    logos: ["Rust"],
+    cover: "0-shell/cover.webp", // branded preview: has its own window frame
     team: true,
   },
   {

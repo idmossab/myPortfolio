@@ -30,6 +30,17 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
           ))}
         </ol>
       </section>
+      {text.commands && (
+        <section className="panel-block">
+          <h3>{text.commands.title}</h3>
+          <ul className="command-grid">
+            {text.commands.names.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <p className="command-note">{text.commands.note}</p>
+        </section>
+      )}
       <section className="panel-block">
         <h3>{ui.stack}</h3>
         <ul className="tag-list">
@@ -65,7 +76,7 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
       )}
       {text.performance && (
         <section className="panel-block">
-          <h3>{ui.performance}</h3>
+          <h3>{text.labels?.performance ?? ui.performance}</h3>
           <p>{text.performance}</p>
         </section>
       )}

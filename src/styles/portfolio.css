@@ -3049,6 +3049,28 @@ a:focus-visible {
 }
 
 /* Shared side-panel content */
+.command-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+.command-grid li {
+  padding: 7px 0;
+  border: 1px solid rgba(244, 241, 235, 0.14);
+  border-radius: 8px;
+  background: #222;
+  text-align: center;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--foreground);
+}
+.panel-block .command-note {
+  margin-top: 12px;
+  font-size: 15px;
+}
 .panel-block.is-gallery .screenshot-gallery {
   grid-template-columns: repeat(3, 1fr);
 }

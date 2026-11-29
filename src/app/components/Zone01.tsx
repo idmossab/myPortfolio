@@ -90,9 +90,9 @@ const count = zone01.length;
 const frameOf = (id: Zone01Id) =>
   id === "seamstress"
     ? "phones"
-    : id === "make-your-game" || id === "lem-in"
+    : id === "make-your-game" || id === "lem-in" || id === "0-shell"
       ? "bare"
-    : id === "java-localserver" || id === "0-shell"
+    : id === "java-localserver"
       ? "terminal"
       : "browser";
 
