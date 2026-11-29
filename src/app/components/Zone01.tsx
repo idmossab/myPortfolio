@@ -88,10 +88,8 @@ const count = zone01.length;
 
 // Frame per project type; the image inside is the real screenshot, or initials until it exists.
 const frameOf = (id: Zone01Id) =>
-  id === "seamstress"
-    ? "phones"
-    : id === "make-your-game" || id === "lem-in" || id === "0-shell"
-      ? "bare"
+  id === "seamstress" || id === "make-your-game" || id === "lem-in" || id === "0-shell"
+    ? "bare"
     : id === "java-localserver"
       ? "terminal"
       : "browser";
@@ -99,14 +97,11 @@ const frameOf = (id: Zone01Id) =>
 function Shot({ project }: { project: Zone01Project }) {
   const alt = useI18n().t.caseStudy.alts.card;
   const frame = frameOf(project.id);
-  if (frame === "phones")
+  // Seamstress lives with its case-study images in /media/ux/seamstress/.
+  if (project.id === "seamstress")
     return (
-      <div className="z-shot is-phones" role="img" aria-label={alt}>
-        {[2, 3, 5].map((n) => (
-          <div key={n} className="z-phone">
-            <CaseImg name={`screen-${n}`} alt="" />
-          </div>
-        ))}
+      <div className="z-shot is-bare">
+        <CaseImg name="cover" alt={alt} />
       </div>
     );
   const src = engineeringImage(project);

@@ -120,9 +120,11 @@ export function CaseStudyDetails({ titleId }: { titleId: string }) {
             <li key={learning.title}>
               <strong>{learning.title}</strong>
               <span>{learning.text}</span>
-              <span className="cs-change">
-                <em>{cs.sections.change}:</em> {learning.change}
-              </span>
+              {learning.change && (
+                <span className="cs-change">
+                  <em>{cs.sections.change}:</em> {learning.change}
+                </span>
+              )}
             </li>
           ))}
         </ol>

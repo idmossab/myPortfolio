@@ -1238,7 +1238,7 @@ try {
         team.join() === "Social Network,LocalServer,0-shell" &&
         cards.filter((c) => c.querySelector(".z-github")).length === 6 &&
         !cards[0].querySelector(".z-github") &&
-        cards[2].querySelectorAll(".z-shot.is-phones .z-phone img").length === 3 &&
+        cards[2].querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/ux/seamstress/cover.webp" &&
         cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&
         !/fork|execve|pipes?\b/i.test(text) &&
         document.querySelector(".z-more").href === "https://github.com/idmossab" &&
@@ -1565,7 +1565,7 @@ try {
         return (
           el.matches(":hover") &&
           getComputedStyle(el).transform === "none" &&
-          getComputedStyle(el.querySelector(".z-window, .z-phones")).transform === "none" &&
+          getComputedStyle(el.querySelector(".z-window")).transform === "none" &&
           getComputedStyle(el).opacity === "1"
         );
       })),

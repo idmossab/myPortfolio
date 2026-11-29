@@ -192,5 +192,6 @@ export const seamstress = {
     ideation: [1000, 1453],
     "user-flow": [1200, 962],
     screen: [600, 1300],
+    cover: [1600, 900],
   } as Record<string, [number, number]>,
 };
