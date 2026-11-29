@@ -90,6 +90,8 @@ const count = zone01.length;
 const frameOf = (id: Zone01Id) =>
   id === "seamstress"
     ? "phones"
+    : id === "make-your-game"
+      ? "bare"
     : id === "java-localserver" || id === "0-shell" || id === "lem-in"
       ? "terminal"
       : "browser";
@@ -108,6 +110,12 @@ function Shot({ project }: { project: Zone01Project }) {
       </div>
     );
   const src = engineeringImage(project);
+  if (frame === "bare" && src)
+    return (
+      <div className="z-shot is-bare">
+        <img src={src} alt="" width={1672} height={941} loading="lazy" decoding="async" draggable={false} />
+      </div>
+    );
   return (
     <div className={`z-shot is-${frame}`}>
       <div className="z-window">

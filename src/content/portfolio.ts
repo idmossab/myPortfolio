@@ -150,7 +150,7 @@ const allZone01: Zone01Project[] = [
     initials: "MG",
     repo: "https://github.com/idmossab/make-your-game",
     // TODO: hosted URL of the game once it is on GitHub Pages — enables the Play button.
-    cover: "make-your-game/gameplay.webp",
+    cover: "make-your-game/home.webp", // branded preview: has its own window frame
     gallery: [
       { file: "make-your-game/gameplay.webp", width: 726, height: 706 },
       { file: "make-your-game/game-over.webp", width: 792, height: 801 },
@@ -174,8 +174,10 @@ const allZone01: Zone01Project[] = [
 export const zone01 = allZone01.filter((project) => !project.draft || import.meta.env.DEV);
 // Files in public/media/engineering/, listed at build time (vite.config.ts).
 declare const __ENGINEERING_IMAGES__: string[];
+// An explicit cover is always used; the default <id>.webp only if it existed when the dev server/build started.
 export const engineeringImage = (project: { id: string; cover?: string }) => {
-  const file = project.cover ?? `${project.id}.webp`;
+  if (project.cover) return `/media/engineering/${project.cover}`;
+  const file = `${project.id}.webp`;
   return __ENGINEERING_IMAGES__.includes(file) ? `/media/engineering/${file}` : null;
 };
 

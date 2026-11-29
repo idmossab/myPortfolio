@@ -3371,6 +3371,24 @@ a:focus-visible {
   background: linear-gradient(transparent, var(--surface));
   pointer-events: none;
 }
+/* Branded preview that already contains its own frame: show it whole. */
+.z-shot.is-bare {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  background: #121212;
+}
+.z-shot.is-bare::after {
+  content: none;
+}
+.z-shot.is-bare img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.z-card:hover .z-shot.is-bare img {
+  transform: scale(1.04);
+}
 .z-window,
 .z-phones {
   width: 100%;
@@ -3673,7 +3691,8 @@ a:focus-visible {
     transform: none;
   }
   .z-card:hover .z-window,
-  .z-card:hover .z-phones {
+  .z-card:hover .z-phones,
+  .z-card:hover .z-shot.is-bare img {
     transform: none;
   }
   .z-track:not(.is-entered) .z-card {
@@ -3739,6 +3758,9 @@ a:focus-visible {
   }
   .z-shot {
     padding: 18px 18px 0;
+  }
+  .z-shot.is-bare {
+    padding: 0;
   }
   .z-bottom {
     flex-direction: column;

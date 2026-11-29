@@ -1456,16 +1456,21 @@ try {
   check(
     await zSub.eval(() => {
       const card = [...document.querySelectorAll(".z-card")].find((c) => c.querySelector(".z-open").textContent === "Make Your Game");
-      const img = card.querySelector(".z-shot.is-browser .z-screen img");
+      const img = card.querySelector(".z-shot.is-bare > img");
+      const box = card.querySelector(".z-shot").getBoundingClientRect();
       return (
-        img?.getAttribute("src") === "/media/engineering/make-your-game/gameplay.webp" &&
+        img?.getAttribute("src") === "/media/engineering/make-your-game/home.webp" &&
+        img.complete && img.naturalWidth === 1672 &&
+        getComputedStyle(img).objectFit === "contain" &&
+        Math.abs(box.width / box.height - 16 / 9) < 0.02 &&
+        !card.querySelector(".z-window") &&
         card.querySelector(".z-line").textContent === "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." &&
         !card.querySelector(".z-play") &&
         !card.querySelector(".z-team") &&
         card.querySelector(".z-github").href === "https://github.com/idmossab/make-your-game"
       );
     }),
-    "Make Your Game card: real cover in the browser frame, solo, GitHub link, no Play button until hosted",
+    "Make Your Game card: branded 16:9 preview, uncropped, no extra frame; solo, GitHub link, no Play button until hosted",
   );
   await zSub.eval(() => [...document.querySelectorAll(".z-open")].find((b) => b.textContent === "Make Your Game").click());
   await sleep(500);
