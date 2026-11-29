@@ -4,7 +4,15 @@ import { useI18n } from "../i18n";
 
 
 // Real listing screenshots; each one enlarges in a nested native dialog.
-export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]; portrait?: boolean }) {
+export function ProductScreenshots({
+  shots,
+  portrait = false,
+  caption,
+}: {
+  shots: Media[];
+  portrait?: boolean;
+  caption?: string; // default: the store-listing note
+}) {
   const images = shots;
   const v = useI18n().t.ui.visuals;
   const [selected, setSelected] = useState<number | null>(null);
@@ -41,7 +49,7 @@ export function ProductScreenshots({ shots, portrait = false }: { shots: Media[]
         ))}
       </div>
       <p className="screenshot-source">
-        {v.gallery}
+        {caption ?? v.gallery}
       </p>
       <dialog
         ref={dialog}

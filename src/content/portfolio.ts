@@ -92,6 +92,8 @@ export type Zone01Project = {
   logos: string[]; // card logo row: simple-icons names; anything else shows as a text badge
   team: boolean;
   draft?: boolean; // shown in `pnpm dev` only, hidden in the production build
+  cover?: string; // card image in public/media/engineering/ (default: <id>.webp)
+  gallery?: { file: string; width: number; height: number }[]; // panel screenshots; alt texts in i18n.ts
 };
 const allZone01: Zone01Project[] = [
   {
@@ -147,7 +149,13 @@ const allZone01: Zone01Project[] = [
     title: "Make Your Game",
     initials: "MG",
     repo: "https://github.com/idmossab/make-your-game",
-    // TODO: hosted URL of the game, if any (not on GitHub Pages) — enables the Play button.
+    // TODO: hosted URL of the game once it is on GitHub Pages — enables the Play button.
+    cover: "make-your-game/gameplay.webp",
+    gallery: [
+      { file: "make-your-game/gameplay.webp", width: 726, height: 706 },
+      { file: "make-your-game/game-over.webp", width: 792, height: 801 },
+      { file: "make-your-game/how-to-play.webp", width: 780, height: 788 },
+    ],
     stack: ["JavaScript", "DOM", "CSS"],
     logos: ["JavaScript", "HTML5", "CSS3"],
     team: false,
@@ -166,8 +174,10 @@ const allZone01: Zone01Project[] = [
 export const zone01 = allZone01.filter((project) => !project.draft || import.meta.env.DEV);
 // Files in public/media/engineering/, listed at build time (vite.config.ts).
 declare const __ENGINEERING_IMAGES__: string[];
-export const engineeringImage = (id: string) =>
-  __ENGINEERING_IMAGES__.includes(`${id}.webp`) ? `/media/engineering/${id}.webp` : null;
+export const engineeringImage = (project: { id: string; cover?: string }) => {
+  const file = project.cover ?? `${project.id}.webp`;
+  return __ENGINEERING_IMAGES__.includes(file) ? `/media/engineering/${file}` : null;
+};
 
 export const seamstress = {
   repo: "https://github.com/idmossab/seamstress",

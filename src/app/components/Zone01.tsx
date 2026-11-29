@@ -107,7 +107,7 @@ function Shot({ project }: { project: Zone01Project }) {
         ))}
       </div>
     );
-  const src = engineeringImage(project.id);
+  const src = engineeringImage(project);
   return (
     <div className={`z-shot is-${frame}`}>
       <div className="z-window">

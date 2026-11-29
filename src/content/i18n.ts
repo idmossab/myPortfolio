@@ -14,6 +14,10 @@ import {
 export type Lang = "en" | "de";
 
 type EngineeringText = {
+  overview?: string;
+  challenges?: string[];
+  performance?: string;
+  gallery?: Record<string, string>; // alt text per gallery file
   architecture: string;
   diagram: string[];
   features: string[];
@@ -364,7 +368,7 @@ const en = {
       },
       "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server in Java: one thread, non-blocking I/O, sessions and CGI." },
       "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands." },
-      "make-your-game": { category: "Front end · Game", line: "Brick Breaker in plain JavaScript and DOM elements, without canvas." },
+      "make-your-game": { category: "Front end · Game", line: "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." },
       "lem-in": {
         category: "Algorithms · Go",
         line: "Moves a colony of ants from start to end in as few turns as possible, using several non-overlapping paths through a graph.",
@@ -453,18 +457,37 @@ const en = {
     features: "Key features",
     role: "My role",
     links: "Links",
+    overview: "Overview",
+    challenges: "Technical challenges",
+    performance: "Performance",
+    gallery: "Screenshots",
+    galleryNote: "Screenshots of the game. Select to enlarge.",
     items: {
       "make-your-game": {
+        overview:
+          "A Brick Breaker game for the Zone01 brief: plain JavaScript and DOM elements only, with no canvas and no framework, played with the keyboard and aiming for 60 FPS. The ball, the paddle and the 15 bricks are <div> elements that the code moves and removes.",
         architecture:
-          "Four classes share the game state. GameManager runs the flow (start, pause, restart, timer) and the keyboard input. Ball moves on requestAnimationFrame and checks collisions with getBoundingClientRect(). Paddle and bricks are plain <div> elements that the classes move or remove.",
-        diagram: ["Keyboard", "GameManager", "Ball · Paddle · Bricks", "DOM elements"],
+          "Five scripts, loaded in order. game.js keeps the shared state (score, hearts, time, pause and game-over flags) in global variables, creates the GameManager and listens to the keyboard. GameManager builds the 5 × 3 brick grid, starts, pauses, resumes and restarts the game, and runs the countdown on a 100 ms interval. There is no single game loop: Ball runs its own requestAnimationFrame loop that moves the ball, checks walls, paddle and bricks with getBoundingClientRect() and updates score and hearts, while Paddle runs a second loop only while an arrow key is held. Positions are written to style.left and style.top.",
+        diagram: ["Keyboard (Space, ← →)", "GameManager", "Ball loop · Paddle loop (requestAnimationFrame)", "Collisions (getBoundingClientRect)", "DOM (left / top)", "HUD · Pause menu"],
         features: [
-          "Ball physics with angle-based bounces off the paddle",
-          "Score (XP), 3 lives and a 3-minute countdown",
-          "Pause menu with Resume and Restart",
-          "Collision detection with getBoundingClientRect()",
-          "Responsive layout for tablet and phone",
+          "Ball physics: constant speed, with a bounce angle that depends on where the ball hits the paddle (up to ±45°)",
+          "Smooth held-key controls: holding an arrow key moves the paddle every frame until the key is released",
+          "Score (100 XP per brick), 3 hearts and a 3-minute countdown",
+          "Pause with Space or by opening How to Play; the pause menu offers Resume and Restart",
+          "Responsive layout: the game area scales with the viewport, with breakpoints at 768 px and 480 px",
         ],
+        challenges: [
+          "Two animation loops on requestAnimationFrame: the ball's runs during play, the paddle's only while a key is held, and holding the key does not start a second loop.",
+          "Pausing stops everything: it cancels the animation frame and clears the timer interval, and resuming restarts both, so the clock never runs while paused or after a lost heart.",
+          "Constant ball speed: after a paddle hit, the new direction comes from sin and cos of the impact angle, and the speed is kept with Pythagoras.",
+        ],
+        performance:
+          "Measured in Chrome (headless, version 149) on a Linux desktop, in two runs of about 30 seconds of play: 59.5 FPS on average, median frame time 16.7 ms, and 1–2 of about 1,700 frames longer than 20 ms. Next step: move elements with transform and cache sizes instead of reading the layout every frame.",
+        gallery: {
+          "make-your-game/gameplay.webp": "Gameplay: bricks, ball and paddle, with time, XP and hearts above",
+          "make-your-game/game-over.webp": "Game over screen with a Restart button",
+          "make-your-game/how-to-play.webp": "How to Play window listing the controls",
+        },
       },
       "01blog": {
         architecture:
@@ -939,7 +962,7 @@ const de: Dictionary = {
       },
       "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server in Java: ein Thread, nicht blockierende I/O, Sessions und CGI." },
       "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen." },
-      "make-your-game": { category: "Frontend · Spiel", line: "Brick Breaker in reinem JavaScript mit DOM-Elementen, ohne Canvas." },
+      "make-your-game": { category: "Frontend · Spiel", line: "Brick-Breaker-Spiel in reinem JavaScript und DOM, ohne Canvas oder Frameworks." },
       "lem-in": {
         category: "Algorithmen · Go",
         line: "Bringt eine Ameisenkolonie in möglichst wenigen Zügen vom Start zum Ziel, über mehrere sich nicht überschneidende Wege durch einen Graphen.",
@@ -1028,18 +1051,37 @@ const de: Dictionary = {
     features: "Wichtigste Funktionen",
     role: "Meine Rolle",
     links: "Links",
+    overview: "Überblick",
+    challenges: "Technische Herausforderungen",
+    performance: "Performance",
+    gallery: "Screenshots",
+    galleryNote: "Screenshots des Spiels. Zum Vergrößern auswählen.",
     items: {
       "make-your-game": {
+        overview:
+          "Ein Brick-Breaker-Spiel für die Zone01-Aufgabe: nur reines JavaScript und DOM-Elemente, ohne Canvas und ohne Framework, mit der Tastatur gespielt und mit dem Ziel von 60 FPS. Ball, Schläger und die 15 Steine sind <div>-Elemente, die der Code bewegt und entfernt.",
         architecture:
-          "Vier Klassen teilen sich den Spielzustand. GameManager steuert den Ablauf (Start, Pause, Neustart, Timer) und die Tastatureingaben. Ball bewegt sich per requestAnimationFrame und prüft Kollisionen mit getBoundingClientRect(). Schläger und Steine sind einfache <div>-Elemente, die die Klassen bewegen oder entfernen.",
-        diagram: ["Tastatur", "GameManager", "Ball · Schläger · Steine", "DOM-Elemente"],
+          "Fünf Skripte, der Reihe nach geladen. game.js hält den gemeinsamen Zustand (Punkte, Herzen, Zeit, Pause- und Game-over-Flags) in globalen Variablen, erzeugt den GameManager und hört auf die Tastatur. GameManager baut das 5 × 3 Steine große Raster, startet, pausiert, setzt fort und startet neu und lässt den Countdown in einem 100-ms-Intervall laufen. Es gibt keine einzelne Spielschleife: Ball hat eine eigene requestAnimationFrame-Schleife, die den Ball bewegt, Wände, Schläger und Steine mit getBoundingClientRect() prüft und Punkte und Herzen aktualisiert; Paddle hat eine zweite Schleife, die nur läuft, solange eine Pfeiltaste gedrückt ist. Positionen werden in style.left und style.top geschrieben.",
+        diagram: ["Tastatur (Leertaste, ← →)", "GameManager", "Ball- und Schläger-Schleife (requestAnimationFrame)", "Kollisionen (getBoundingClientRect)", "DOM (left / top)", "Anzeige · Pausenmenü"],
         features: [
-          "Ballphysik mit winkelabhängigem Abprall am Schläger",
-          "Punkte (XP), 3 Leben und ein 3-Minuten-Countdown",
-          "Pausenmenü mit Fortsetzen und Neustart",
-          "Kollisionserkennung mit getBoundingClientRect()",
-          "Responsives Layout für Tablet und Handy",
+          "Ballphysik: konstante Geschwindigkeit, der Abprallwinkel hängt davon ab, wo der Ball den Schläger trifft (bis ±45°)",
+          "Flüssige Steuerung bei gehaltener Taste: der Schläger bewegt sich jeden Frame, bis die Taste losgelassen wird",
+          "Punkte (100 XP pro Stein), 3 Herzen und ein 3-Minuten-Countdown",
+          "Pause mit der Leertaste oder beim Öffnen von „How to Play“; das Pausenmenü bietet Fortsetzen und Neustart",
+          "Responsives Layout: das Spielfeld skaliert mit dem Viewport, mit Breakpoints bei 768 px und 480 px",
         ],
+        challenges: [
+          "Zwei Animationsschleifen mit requestAnimationFrame: die des Balls läuft während des Spiels, die des Schlägers nur bei gedrückter Taste, und eine gehaltene Taste startet keine zweite Schleife.",
+          "Pause hält alles an: der Animation-Frame wird abgebrochen und das Timer-Intervall gelöscht, beim Fortsetzen startet beides neu – die Uhr läuft also weder in der Pause noch nach einem verlorenen Herz.",
+          "Konstante Ballgeschwindigkeit: nach einem Schlägertreffer ergibt sich die neue Richtung aus Sinus und Kosinus des Aufprallwinkels, die Geschwindigkeit bleibt per Pythagoras gleich.",
+        ],
+        performance:
+          "Gemessen in Chrome (headless, Version 149) auf einem Linux-Desktop, in zwei Durchläufen mit je etwa 30 Sekunden Spielzeit: durchschnittlich 59,5 FPS, Median der Frame-Zeit 16,7 ms, und 1–2 von etwa 1.700 Frames dauerten länger als 20 ms. Nächster Schritt: Elemente mit transform bewegen und Größen zwischenspeichern, statt das Layout in jedem Frame zu lesen.",
+        gallery: {
+          "make-your-game/gameplay.webp": "Spielszene: Steine, Ball und Schläger, darüber Zeit, XP und Herzen (Englisch)",
+          "make-your-game/game-over.webp": "Game-over-Bildschirm mit Restart-Button (Englisch)",
+          "make-your-game/how-to-play.webp": "„How to Play“-Fenster mit der Steuerung (Englisch)",
+        },
       },
       "01blog": {
         architecture:

@@ -1452,6 +1452,45 @@ try {
   );
   await escape(zSub);
   await sleep(450);
+  // Make Your Game: real cover in the browser frame, no Play button until it is hosted, full case-study panel.
+  check(
+    await zSub.eval(() => {
+      const card = [...document.querySelectorAll(".z-card")].find((c) => c.querySelector(".z-open").textContent === "Make Your Game");
+      const img = card.querySelector(".z-shot.is-browser .z-screen img");
+      return (
+        img?.getAttribute("src") === "/media/engineering/make-your-game/gameplay.webp" &&
+        card.querySelector(".z-line").textContent === "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." &&
+        !card.querySelector(".z-play") &&
+        !card.querySelector(".z-team") &&
+        card.querySelector(".z-github").href === "https://github.com/idmossab/make-your-game"
+      );
+    }),
+    "Make Your Game card: real cover in the browser frame, solo, GitHub link, no Play button until hosted",
+  );
+  await zSub.eval(() => [...document.querySelectorAll(".z-open")].find((b) => b.textContent === "Make Your Game").click());
+  await sleep(500);
+  await zSub.eval(() => document.querySelectorAll(".zone01-panel img").forEach((i) => (i.loading = "eager")));
+  await sleep(900);
+  check(
+    await zSub.eval(() => {
+      const panel = document.querySelector(".zone01-panel");
+      const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
+      const text = panel.textContent;
+      const shots = [...panel.querySelectorAll(".screenshot-gallery img")];
+      return (
+        heads.join() === "Overview,Architecture,Tech stack,Key features,Technical challenges,Performance,Screenshots,Links" &&
+        panel.querySelectorAll(".arch-diagram li").length === 6 &&
+        shots.length === 3 &&
+        shots.every((i) => i.complete && i.naturalWidth && i.alt) &&
+        text.includes("59.5 FPS") &&
+        !text.includes("store listings") &&
+        !/transform instead|layout thrashing|canvas-based/i.test(text)
+      );
+    }),
+    "Make Your Game panel: overview, architecture + diagram, features, challenges, measured performance, 3 screenshots, links",
+  );
+  await escape(zSub);
+  await sleep(450);
   await zSub.setViewport({ width: 768, height: 1024 });
   await sleep(600);
   zSeen = await zVisible(zSub);

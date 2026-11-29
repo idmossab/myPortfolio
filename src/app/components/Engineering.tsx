@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import type { EngineeringId, Zone01Project } from "../../content/portfolio";
 import { useI18n } from "../i18n";
 import { ProjectLinks } from "./ProjectParts";
+import { ProductScreenshots } from "./ProductScreenshots";
 
 // Engineering project details, shown in the Zone01 side panel.
 export function EngineeringDetails({ project, titleId }: { project: Zone01Project; titleId: string }) {
@@ -12,6 +13,12 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
     <>
       <h2 id={titleId}>{project.title}</h2>
       <p className="panel-summary">{t.zone01.cards[project.id].line}</p>
+      {text.overview && (
+        <section className="panel-block">
+          <h3>{ui.overview}</h3>
+          <p>{text.overview}</p>
+        </section>
+      )}
       <section className="panel-block">
         <h3>{ui.architecture}</h3>
         <p>{text.architecture}</p>
@@ -43,6 +50,39 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
           ))}
         </ul>
       </section>
+      {text.challenges && (
+        <section className="panel-block">
+          <h3>{ui.challenges}</h3>
+          <ul className="entry-built">
+            {text.challenges.map((item) => (
+              <li key={item}>
+                <Check size={15} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {text.performance && (
+        <section className="panel-block">
+          <h3>{ui.performance}</h3>
+          <p>{text.performance}</p>
+        </section>
+      )}
+      {project.gallery && text.gallery && (
+        <section className="panel-block is-gallery">
+          <h3>{ui.gallery}</h3>
+          <ProductScreenshots
+            caption={ui.galleryNote}
+            shots={project.gallery.map((shot) => ({
+              src: `/media/engineering/${shot.file}`,
+              alt: text.gallery?.[shot.file] ?? "",
+              width: shot.width,
+              height: shot.height,
+            }))}
+          />
+        </section>
+      )}
       {project.team && text.role && (
         <section className="panel-block">
           <h3>{ui.role}</h3>
