@@ -368,7 +368,7 @@ const en = {
         category: "UX design · Case study",
         line: "Smart order form for a one-person swimwear business: research, persona, user flow, prototype and a usability test with 5 participants.",
       },
-      "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server in Java: one thread, non-blocking I/O, sessions and CGI." },
+      "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server written from scratch with java.nio only: one thread, sessions and CGI." },
       "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands, quote handling and path expansion." },
       "make-your-game": { category: "Front end · Game", line: "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." },
       "lem-in": {
@@ -526,16 +526,22 @@ const en = {
         role: "Implemented the cat, rm, pwd, clear and touch commands and worked on the shell loop.",
       },
       "java-localserver": {
+        labels: { performance: "Limitations" },
+        overview:
+          "Written from scratch with java.nio only: no frameworks such as Netty or Jetty, and no external libraries. Even the JSON config parser is hand-written, and the config is validated at startup.",
         architecture:
-          "Main loads and validates config.json, then binds every host and port. One thread runs a java.nio Selector loop that accepts connections and reads requests without blocking. A virtual-host router picks the server by the Host header; its router serves static files and directory listings, handles uploads, login sessions and CGI, or returns the configured error page.",
-        diagram: ["config.json", "Selector event loop", "Virtual-host router", "Static · Upload · Session · CGI", "HTTP response"],
+          "Main reads config.json, creates one Router per server and binds every host and port. Server runs non-blocking sockets on a single thread with one Selector event loop. The Router matches the route (longest prefix wins), checks the method and serves static files and directory listings, uploads, deletes, CGI or the configured error page.",
+        diagram: ["config.json", "Selector event loop", "Router", "Static · Upload · Session · CGI", "HTTP response"],
         features: [
-          "Several ports and server names from one JSON config",
-          "Static files, default files and directory listings",
-          "Multipart file uploads with a body size limit",
-          "Cookie sessions for login, profile and logout",
-          "Python CGI with a timeout; custom pages for 400, 403, 404, 405, 413 and 500",
+          "GET, POST and DELETE allowed per route; any other method returns 405",
+          "Several ports per server and several servers in one config file",
+          "Static files with the MIME type from the file extension, autoindex and default files",
+          "Custom error pages for 400, 403, 404, 405, 413 and 500",
+          "Multipart upload with a request body size limit (413)",
+          "Cookie sessions: login, profile and logout",
+          "Python CGI with ProcessBuilder, CGI environment variables including PATH_INFO, and a timeout",
         ],
+        performance: "CGI blocks the event loop while a script runs. Large uploads split across several packets and chunked requests are not fully supported yet.",
         role: "Built most of the server: the configuration parser and validation, the server core and router, and the CGI handler.",
       },
       "lem-in": {
@@ -981,7 +987,7 @@ const de: Dictionary = {
         category: "UX-Design · Fallstudie",
         line: "Smartes Bestellformular für ein Ein-Personen-Bademodenlabel: Recherche, Persona, User Flow, Prototyp und ein Usability-Test mit 5 Teilnehmerinnen.",
       },
-      "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server in Java: ein Thread, nicht blockierende I/O, Sessions und CGI." },
+      "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server von Grund auf, nur mit java.nio: ein Thread, Sessions und CGI." },
       "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen, Behandlung von Anführungszeichen und Pfaderweiterung." },
       "make-your-game": { category: "Frontend · Spiel", line: "Brick-Breaker-Spiel in reinem JavaScript und DOM, ohne Canvas oder Frameworks." },
       "lem-in": {
@@ -1139,16 +1145,22 @@ const de: Dictionary = {
         role: "Habe die Befehle cat, rm, pwd, clear und touch umgesetzt und an der Shell-Schleife mitgearbeitet.",
       },
       "java-localserver": {
+        labels: { performance: "Einschränkungen" },
+        overview:
+          "Von Grund auf nur mit java.nio geschrieben: keine Frameworks wie Netty oder Jetty und keine externen Bibliotheken. Sogar der JSON-Konfigurationsparser ist selbst geschrieben, und die Konfiguration wird beim Start geprüft.",
         architecture:
-          "Main lädt und prüft config.json und bindet dann jeden Host und Port. Ein einziger Thread führt eine java.nio-Selector-Schleife aus, die Verbindungen annimmt und Anfragen ohne Blockieren liest. Ein Virtual-Host-Router wählt den Server anhand des Host-Headers; dessen Router liefert statische Dateien und Verzeichnislisten, verarbeitet Uploads, Login-Sessions und CGI oder gibt die konfigurierte Fehlerseite zurück.",
-        diagram: ["config.json", "Selector-Event-Loop", "Virtual-Host-Router", "Statisch · Upload · Session · CGI", "HTTP-Antwort"],
+          "Main liest config.json, erzeugt pro Server einen Router und bindet jeden Host und Port. Server betreibt nicht blockierende Sockets in einem einzigen Thread mit einer Selector-Event-Loop. Der Router wählt die Route (das längste passende Präfix gewinnt), prüft die Methode und liefert statische Dateien und Verzeichnislisten, Uploads, Löschungen, CGI oder die konfigurierte Fehlerseite.",
+        diagram: ["config.json", "Selector-Event-Loop", "Router", "Statisch · Upload · Session · CGI", "HTTP-Antwort"],
         features: [
-          "Mehrere Ports und Servernamen aus einer JSON-Konfiguration",
-          "Statische Dateien, Standarddateien und Verzeichnislisten",
-          "Multipart-Datei-Uploads mit Größenlimit",
-          "Cookie-Sessions für Login, Profil und Logout",
-          "Python-CGI mit Timeout; eigene Seiten für 400, 403, 404, 405, 413 und 500",
+          "GET, POST und DELETE pro Route erlaubt; jede andere Methode gibt 405 zurück",
+          "Mehrere Ports pro Server und mehrere Server in einer Konfigurationsdatei",
+          "Statische Dateien mit MIME-Typ nach Dateiendung, Autoindex und Standarddateien",
+          "Eigene Fehlerseiten für 400, 403, 404, 405, 413 und 500",
+          "Multipart-Upload mit Größenlimit für den Request-Body (413)",
+          "Cookie-Sessions: Login, Profil und Logout",
+          "Python-CGI mit ProcessBuilder, CGI-Umgebungsvariablen inklusive PATH_INFO und einem Timeout",
         ],
+        performance: "CGI blockiert die Event-Loop, solange ein Skript läuft. Große Uploads, die auf mehrere Pakete verteilt ankommen, und Chunked-Requests werden noch nicht vollständig unterstützt.",
         role: "Habe den Großteil des Servers gebaut: Konfigurationsparser und -prüfung, Serverkern und Router sowie den CGI-Handler.",
       },
       "lem-in": {

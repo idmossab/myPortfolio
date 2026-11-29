@@ -132,6 +132,7 @@ const allZone01: Zone01Project[] = [
     initials: "LS",
     repo: "https://github.com/idmossab/java-localserver",
     stack: ["Java", "NIO", "HTTP/1.1", "CGI"],
+    cover: "java-localserver/cover.webp", // branded preview: has its own window frame
     logos: ["Java", "NIO", "HTTP"],
     team: true,
   },

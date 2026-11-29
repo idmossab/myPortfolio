@@ -88,11 +88,9 @@ const count = zone01.length;
 
 // Frame per project type; the image inside is the real screenshot, or initials until it exists.
 const frameOf = (id: Zone01Id) =>
-  id === "seamstress" || id === "make-your-game" || id === "lem-in" || id === "0-shell"
+  id === "seamstress" || id === "make-your-game" || id === "lem-in" || id === "0-shell" || id === "java-localserver"
     ? "bare"
-    : id === "java-localserver"
-      ? "terminal"
-      : "browser";
+    : "browser";
 
 function Shot({ project }: { project: Zone01Project }) {
   const alt = useI18n().t.caseStudy.alts.card;
