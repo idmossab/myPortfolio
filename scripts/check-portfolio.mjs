@@ -1230,19 +1230,19 @@ try {
         head.includes("Built at Zone01 Oujda") &&
         [...document.querySelectorAll(".z-arrows button")].map((b) => b.getAttribute("aria-label")).join() ===
           "Previous project,Next project" &&
-        cards.map(title).join() === "Social Network,01Blog,Seamstress,LocalServer,0-shell,Make Your Game" &&
-        cards.map((c) => c.querySelector(".z-number").textContent).join() === "2.1,2.2,2.3,2.4,2.5,2.6" &&
+        cards.map(title).join() === "Social Network,01Blog,Seamstress,LocalServer,0-shell,Make Your Game,lem-in" &&
+        cards.map((c) => c.querySelector(".z-number").textContent).join() === "2.1,2.2,2.3,2.4,2.5,2.6,2.7" &&
         cards.map((c) => c.querySelector(".z-category").textContent).join("|") ===
-          "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game" &&
+          "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game|Algorithms · Go" &&
         cards.every((c) => c.querySelector(".z-open").getAttribute("aria-label") === "Details: " + title(c)) &&
         team.join() === "Social Network,LocalServer,0-shell" &&
-        cards.filter((c) => c.querySelector(".z-github")).length === 5 &&
+        cards.filter((c) => c.querySelector(".z-github")).length === 6 &&
         !cards[0].querySelector(".z-github") &&
         cards[2].querySelectorAll(".z-shot.is-phones .z-phone img").length === 3 &&
         cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&
         !/fork|execve|pipes?\b/i.test(text) &&
         document.querySelector(".z-more").href === "https://github.com/idmossab" &&
-        document.querySelectorAll(".z-dots button").length === 6 &&
+        document.querySelectorAll(".z-dots button").length === 7 &&
         document.querySelector(".z-dots [aria-current]") === document.querySelector(".z-dots button") &&
         document.querySelector(".z-arrows button").disabled &&
         document.querySelector(".z-track").classList.contains("is-entered") &&
@@ -1259,7 +1259,7 @@ try {
       const tiles = [...document.querySelectorAll(".z-tile")];
       return (
         rows.join(" | ") ===
-          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust Docker | JavaScript HTML5 CSS3" &&
+          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust Docker | JavaScript HTML5 CSS3 | Go" &&
         tiles.every((li) => li.title && li.getBoundingClientRect().width === 44 && getComputedStyle(li).borderRadius === "12px") &&
         [...document.querySelectorAll(".z-tile img, .z-tile svg")].every((el) => el.getBoundingClientRect().width === 26) &&
         [...document.querySelectorAll(".z-tile img")].every((img) => img.complete && img.naturalWidth) &&
@@ -1273,10 +1273,10 @@ try {
   check(
     await zSub.eval(
       () =>
-        ![...document.querySelectorAll(".z-open")].some((b) => b.textContent === "lem-in") &&
+        [...document.querySelectorAll(".z-open")].some((b) => b.textContent === "lem-in") &&
         document.querySelectorAll(".z-card").length === document.querySelectorAll(".z-dots button").length,
     ),
-    "Draft projects (lem-in) are hidden in the production build; dots count only visible cards",
+    "lem-in is published (no draft flag); dots count every visible card",
   );
   const zVisible = (page) =>
     page.eval(() => {
@@ -1315,14 +1315,14 @@ try {
   await sleep(900);
   let zPos = await zPosition();
   check(Math.abs(zPos.left - zPos.step) <= 2 && zPos.dot === 1, "Next arrow scrolls one card and moves the dot");
-  await zSub.eval(() => document.querySelectorAll(".z-dots button")[5].click());
+  await zSub.eval(() => [...document.querySelectorAll(".z-dots button")].at(-1).click());
   await sleep(1100);
   check(
     await zSub.eval(() => {
       const t = document.querySelector(".z-track");
       return (
         t.scrollLeft >= t.scrollWidth - t.clientWidth - 2 &&
-        document.querySelectorAll(".z-dots button")[5].getAttribute("aria-current") === "true" &&
+        [...document.querySelectorAll(".z-dots button")].at(-1).getAttribute("aria-current") === "true" &&
         document.querySelector(".z-arrows button:last-child").disabled
       );
     }),
@@ -1493,6 +1493,37 @@ try {
       );
     }),
     "Make Your Game panel: overview, architecture + diagram, features, challenges, measured performance, 3 screenshots, links",
+  );
+  await escape(zSub);
+  await sleep(450);
+  check(
+    await zSub.eval(() => {
+      const card = [...document.querySelectorAll(".z-card")].find((c) => c.querySelector(".z-open").textContent === "lem-in");
+      return (
+        card.querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/engineering/lem-in/cover.webp" &&
+        card.querySelector(".z-number").textContent === "2.7" &&
+        !card.querySelector(".z-team")
+      );
+    }),
+    "lem-in card: 2.7, branded 16:9 preview, solo",
+  );
+  await zSub.eval(() => [...document.querySelectorAll(".z-open")].find((b) => b.textContent === "lem-in").click());
+  await sleep(500);
+  check(
+    await zSub.eval(() => {
+      const panel = document.querySelector(".zone01-panel");
+      const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
+      const text = panel.textContent;
+      return (
+        heads.join() === "The problem,How it works,Tech stack,Two search strategies,Reliability,Performance,Links" &&
+        panel.querySelectorAll(".arch-diagram li").length === 5 &&
+        text.includes("511,305") &&
+        text.includes("ERROR: invalid data format") &&
+        !/checker/i.test(text) &&
+        !!panel.querySelector('a[href="https://github.com/idmossab/lem-in"]')
+      );
+    }),
+    "lem-in panel: problem, how it works + diagram, two strategies, reliability, README performance, GitHub",
   );
   await escape(zSub);
   await sleep(450);

@@ -18,6 +18,7 @@ type EngineeringText = {
   challenges?: string[];
   performance?: string;
   gallery?: Record<string, string>; // alt text per gallery file
+  labels?: { overview?: string; architecture?: string; features?: string; challenges?: string }; // section title overrides
   architecture: string;
   diagram: string[];
   features: string[];
@@ -371,7 +372,7 @@ const en = {
       "make-your-game": { category: "Front end · Game", line: "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." },
       "lem-in": {
         category: "Algorithms · Go",
-        line: "Moves a colony of ants from start to end in as few turns as possible, using several non-overlapping paths through a graph.",
+        line: "Moves a colony of ants through a graph in as few turns as possible, from small maps to 23,200 rooms.",
       },
     } as Record<Zone01Id, { category: string; line: string }>,
   },
@@ -528,15 +529,25 @@ const en = {
         role: "Built most of the server: the configuration parser and validation, the server core and router, and the CGI handler.",
       },
       "lem-in": {
+        labels: { overview: "The problem", architecture: "How it works", features: "Two search strategies", challenges: "Reliability" },
+        overview:
+          "All ants start in ##start and must reach ##end through rooms joined by tunnels. Each room holds one ant at a time (start and end excepted), each tunnel can be used once per turn, and each ant moves at most once per turn. The goal is the fewest turns, and with many ants several paths that share no room often beat the single shortest one.",
         architecture:
-          "A command-line program in four steps. It reads the ant farm file and validates it, then a recursive depth-first search lists every path from start to end. Paths that share no rooms are grouped, one group is kept per number of paths, and a group is chosen based on the number of ants. Finally the ants are spread over those paths and moved turn by turn.",
-        diagram: ["Parse & validate input", "Path search (DFS)", "Group & choose paths", "Send ants turn by turn"],
+          "A Go command-line program using only the standard library. It parses and validates the map, searches for paths, groups paths that share no room, counts the turns for every candidate group and keeps the one with the fewest, then splits the ants across those paths and prints the moves turn by turn. A path with k rooms takes k − 1 turns for its first ant, and each further ant arrives one turn later.",
+        diagram: ["Parse & validate", "Path search (DFS or BFS)", "Group paths", "Fewest turns", "Send ants"],
         features: [
-          "Validates the input: ant count, rooms with coordinates, ##start and ##end, tunnels; rejects duplicates, self-links and undeclared rooms",
-          "Lists every path from start to end with a recursive depth-first search",
-          "Groups paths that share no rooms and chooses a group for the number of ants",
-          "Assigns each ant to the path with the shortest queue and prints the moves turn by turn, one ant per tunnel per turn",
+          "Small maps (links − rooms ≤ 10): a DFS lists every path that never visits a room twice, and paths that share no room are grouped.",
+          "Big maps: BFS / Edmonds-Karp on a flow network where each room is split into in and out with capacity 1, so no two paths share a room; reverse edges let a new path reroute an earlier one.",
+          "Safety net: the DFS stops after 1,000 paths or 1 second, and the program switches to the BFS.",
+          "The BFS stops when no route is left, or when there are as many paths as ants.",
         ],
+        challenges: [
+          "Invalid input prints \"ERROR: invalid data format\" with a short reason and no moves; the code detects 17 cases, from bad ant counts to duplicate links and a missing path.",
+          "Room names, coordinates and links are stored in maps, so every duplicate check is a single lookup, which keeps parsing fast on large files.",
+          "A unit test (TestDFSSafetyNetFallsBackToBFS) runs a small map with 2,048 paths and checks that the DFS stops at the 1,000-path limit and the BFS finds the only valid path.",
+        ],
+        performance:
+          "From the README, measured on an Intel Core i5-13420H, three runs per map as a compiled binary: the 600k map (23,200 rooms, 511,305 links, 4,000 ants) takes 1.8 to 2.1 s and finishes in 137 turns; the 1k_400 map (289 rooms, 696 links, 400 ants) takes 7 to 18 ms and 48 turns. Both use the BFS search.",
       },
       social: {
         architecture:
@@ -965,7 +976,7 @@ const de: Dictionary = {
       "make-your-game": { category: "Frontend · Spiel", line: "Brick-Breaker-Spiel in reinem JavaScript und DOM, ohne Canvas oder Frameworks." },
       "lem-in": {
         category: "Algorithmen · Go",
-        line: "Bringt eine Ameisenkolonie in möglichst wenigen Zügen vom Start zum Ziel, über mehrere sich nicht überschneidende Wege durch einen Graphen.",
+        line: "Bringt eine Ameisenkolonie in möglichst wenigen Zügen durch einen Graphen, von kleinen Karten bis zu 23.200 Räumen.",
       },
     },
   },
@@ -1122,15 +1133,25 @@ const de: Dictionary = {
         role: "Habe den Großteil des Servers gebaut: Konfigurationsparser und -prüfung, Serverkern und Router sowie den CGI-Handler.",
       },
       "lem-in": {
+        labels: { overview: "Das Problem", architecture: "So funktioniert es", features: "Zwei Suchstrategien", challenges: "Zuverlässigkeit" },
+        overview:
+          "Alle Ameisen starten in ##start und müssen über Räume, die durch Tunnel verbunden sind, nach ##end. Jeder Raum fasst eine Ameise gleichzeitig (außer Start und Ziel), jeder Tunnel darf pro Zug einmal benutzt werden, und jede Ameise bewegt sich höchstens einmal pro Zug. Ziel sind möglichst wenige Züge – bei vielen Ameisen schlagen mehrere Wege ohne gemeinsame Räume oft den einen kürzesten Weg.",
         architecture:
-          "Ein Kommandozeilenprogramm in vier Schritten. Es liest die Datei mit dem Ameisenbau und prüft sie, dann listet eine rekursive Tiefensuche jeden Weg vom Start zum Ziel. Wege ohne gemeinsame Räume werden gruppiert, pro Anzahl an Wegen bleibt eine Gruppe, und anhand der Zahl der Ameisen wird eine Gruppe gewählt. Zum Schluss werden die Ameisen auf diese Wege verteilt und Zug um Zug bewegt.",
-        diagram: ["Eingabe parsen & prüfen", "Wegsuche (Tiefensuche)", "Wege gruppieren & wählen", "Ameisen Zug um Zug senden"],
+          "Ein Go-Kommandozeilenprogramm, das nur die Standardbibliothek nutzt. Es liest und prüft die Karte, sucht Wege, gruppiert Wege ohne gemeinsame Räume, zählt für jede Kandidatengruppe die Züge und behält die mit den wenigsten, verteilt dann die Ameisen auf diese Wege und gibt die Züge Runde für Runde aus. Ein Weg mit k Räumen braucht für die erste Ameise k − 1 Züge, jede weitere kommt einen Zug später an.",
+        diagram: ["Parsen & prüfen", "Wegsuche (DFS oder BFS)", "Wege gruppieren", "Wenigste Züge", "Ameisen senden"],
         features: [
-          "Prüft die Eingabe: Ameisenzahl, Räume mit Koordinaten, ##start und ##end, Tunnel; lehnt Duplikate, Selbstverbindungen und nicht deklarierte Räume ab",
-          "Listet jeden Weg vom Start zum Ziel per rekursiver Tiefensuche",
-          "Gruppiert Wege ohne gemeinsame Räume und wählt eine Gruppe passend zur Zahl der Ameisen",
-          "Schickt jede Ameise auf den Weg mit der kürzesten Warteschlange und gibt die Züge aus, pro Zug eine Ameise je Tunnel",
+          "Kleine Karten (Links − Räume ≤ 10): eine Tiefensuche listet jeden Weg, der keinen Raum doppelt besucht, und Wege ohne gemeinsame Räume werden gruppiert.",
+          "Große Karten: BFS / Edmonds-Karp auf einem Flussnetz, in dem jeder Raum in Ein- und Ausgang mit Kapazität 1 geteilt ist, sodass sich keine zwei Wege einen Raum teilen; Rückkanten erlauben es, einen früheren Weg umzuleiten.",
+          "Sicherheitsnetz: die Tiefensuche stoppt nach 1.000 Wegen oder 1 Sekunde, und das Programm wechselt zur BFS.",
+          "Die BFS endet, wenn keine Route mehr frei ist oder es so viele Wege wie Ameisen gibt.",
         ],
+        challenges: [
+          "Ungültige Eingaben geben „ERROR: invalid data format“ mit einem kurzen Grund aus und keine Züge; der Code erkennt 17 Fälle, von falschen Ameisenzahlen bis zu doppelten Links und fehlendem Weg.",
+          "Raumnamen, Koordinaten und Links liegen in Maps, sodass jede Duplikatprüfung ein einziger Zugriff ist – das hält das Parsen großer Dateien schnell.",
+          "Ein Unit-Test (TestDFSSafetyNetFallsBackToBFS) nutzt eine kleine Karte mit 2.048 Wegen und prüft, dass die Tiefensuche an der 1.000-Wege-Grenze stoppt und die BFS den einzigen gültigen Weg findet.",
+        ],
+        performance:
+          "Laut README, gemessen auf einem Intel Core i5-13420H, drei Läufe pro Karte als kompiliertes Programm: die 600k-Karte (23.200 Räume, 511.305 Links, 4.000 Ameisen) braucht 1,8 bis 2,1 s und endet nach 137 Zügen; die 1k_400-Karte (289 Räume, 696 Links, 400 Ameisen) braucht 7 bis 18 ms und 48 Züge. Beide nutzen die BFS-Suche.",
       },
       social: {
         architecture:

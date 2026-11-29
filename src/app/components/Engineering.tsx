@@ -15,12 +15,12 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
       <p className="panel-summary">{t.zone01.cards[project.id].line}</p>
       {text.overview && (
         <section className="panel-block">
-          <h3>{ui.overview}</h3>
+          <h3>{text.labels?.overview ?? ui.overview}</h3>
           <p>{text.overview}</p>
         </section>
       )}
       <section className="panel-block">
-        <h3>{ui.architecture}</h3>
+        <h3>{text.labels?.architecture ?? ui.architecture}</h3>
         <p>{text.architecture}</p>
         <ol className="arch-diagram" aria-label={ui.diagram}>
           {text.diagram.map((node) => (
@@ -40,7 +40,7 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
         </ul>
       </section>
       <section className="panel-block">
-        <h3>{ui.features}</h3>
+        <h3>{text.labels?.features ?? ui.features}</h3>
         <ul className="entry-built">
           {text.features.map((feature) => (
             <li key={feature}>
@@ -52,7 +52,7 @@ export function EngineeringDetails({ project, titleId }: { project: Zone01Projec
       </section>
       {text.challenges && (
         <section className="panel-block">
-          <h3>{ui.challenges}</h3>
+          <h3>{text.labels?.challenges ?? ui.challenges}</h3>
           <ul className="entry-built">
             {text.challenges.map((item) => (
               <li key={item}>

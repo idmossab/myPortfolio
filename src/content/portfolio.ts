@@ -168,7 +168,7 @@ const allZone01: Zone01Project[] = [
     stack: ["Go"],
     logos: ["Go"], // standard library only
     team: false,
-    draft: true, // still being fixed — remove this line when it's ready
+    cover: "lem-in/cover.webp", // branded preview: has its own window frame
   },
 ];
 export const zone01 = allZone01.filter((project) => !project.draft || import.meta.env.DEV);
