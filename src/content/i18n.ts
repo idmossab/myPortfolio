@@ -365,6 +365,10 @@ const en = {
       "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server in Java: one thread, non-blocking I/O, sessions and CGI." },
       "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands." },
       "make-your-game": { category: "Front end · Game", line: "Brick Breaker in plain JavaScript and DOM elements, without canvas." },
+      "lem-in": {
+        category: "Algorithms · Go",
+        line: "Moves a colony of ants from start to end in as few turns as possible, using several non-overlapping paths through a graph.",
+      },
     } as Record<Zone01Id, { category: string; line: string }>,
   },
   caseStudy: {
@@ -499,6 +503,17 @@ const en = {
           "Python CGI with a timeout; custom pages for 400, 403, 404, 405, 413 and 500",
         ],
         role: "Built most of the server: the configuration parser and validation, the server core and router, and the CGI handler.",
+      },
+      "lem-in": {
+        architecture:
+          "A command-line program in four steps. It reads the ant farm file and validates it, then a recursive depth-first search lists every path from start to end. Paths that share no rooms are grouped, one group is kept per number of paths, and a group is chosen based on the number of ants. Finally the ants are spread over those paths and moved turn by turn.",
+        diagram: ["Parse & validate input", "Path search (DFS)", "Group & choose paths", "Send ants turn by turn"],
+        features: [
+          "Validates the input: ant count, rooms with coordinates, ##start and ##end, tunnels; rejects duplicates, self-links and undeclared rooms",
+          "Lists every path from start to end with a recursive depth-first search",
+          "Groups paths that share no rooms and chooses a group for the number of ants",
+          "Assigns each ant to the path with the shortest queue and prints the moves turn by turn, one ant per tunnel per turn",
+        ],
       },
       social: {
         architecture:
@@ -925,6 +940,10 @@ const de: Dictionary = {
       "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server in Java: ein Thread, nicht blockierende I/O, Sessions und CGI." },
       "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen." },
       "make-your-game": { category: "Frontend · Spiel", line: "Brick Breaker in reinem JavaScript mit DOM-Elementen, ohne Canvas." },
+      "lem-in": {
+        category: "Algorithmen · Go",
+        line: "Bringt eine Ameisenkolonie in möglichst wenigen Zügen vom Start zum Ziel, über mehrere sich nicht überschneidende Wege durch einen Graphen.",
+      },
     },
   },
   caseStudy: {
@@ -1059,6 +1078,17 @@ const de: Dictionary = {
           "Python-CGI mit Timeout; eigene Seiten für 400, 403, 404, 405, 413 und 500",
         ],
         role: "Habe den Großteil des Servers gebaut: Konfigurationsparser und -prüfung, Serverkern und Router sowie den CGI-Handler.",
+      },
+      "lem-in": {
+        architecture:
+          "Ein Kommandozeilenprogramm in vier Schritten. Es liest die Datei mit dem Ameisenbau und prüft sie, dann listet eine rekursive Tiefensuche jeden Weg vom Start zum Ziel. Wege ohne gemeinsame Räume werden gruppiert, pro Anzahl an Wegen bleibt eine Gruppe, und anhand der Zahl der Ameisen wird eine Gruppe gewählt. Zum Schluss werden die Ameisen auf diese Wege verteilt und Zug um Zug bewegt.",
+        diagram: ["Eingabe parsen & prüfen", "Wegsuche (Tiefensuche)", "Wege gruppieren & wählen", "Ameisen Zug um Zug senden"],
+        features: [
+          "Prüft die Eingabe: Ameisenzahl, Räume mit Koordinaten, ##start und ##end, Tunnel; lehnt Duplikate, Selbstverbindungen und nicht deklarierte Räume ab",
+          "Listet jeden Weg vom Start zum Ziel per rekursiver Tiefensuche",
+          "Gruppiert Wege ohne gemeinsame Räume und wählt eine Gruppe passend zur Zahl der Ameisen",
+          "Schickt jede Ameise auf den Weg mit der kürzesten Warteschlange und gibt die Züge aus, pro Zug eine Ameise je Tunnel",
+        ],
       },
       social: {
         architecture:

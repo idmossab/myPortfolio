@@ -1270,6 +1270,14 @@ try {
     }),
     "Card logo rows: full-color logos in 44px tiles with names and tooltips; NIO and HTTP as text tiles",
   );
+  check(
+    await zSub.eval(
+      () =>
+        ![...document.querySelectorAll(".z-open")].some((b) => b.textContent === "lem-in") &&
+        document.querySelectorAll(".z-card").length === document.querySelectorAll(".z-dots button").length,
+    ),
+    "Draft projects (lem-in) are hidden in the production build; dots count only visible cards",
+  );
   const zVisible = (page) =>
     page.eval(() => {
       const track = document.querySelector(".z-track").getBoundingClientRect();

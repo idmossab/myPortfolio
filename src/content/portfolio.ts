@@ -80,7 +80,7 @@ export const links = {
 export const portrait = { src: "/media/profile.png", width: 1254, height: 1254 };
 
 // Zone01 Oujda projects, in carousel order. Texts per language live in i18n.ts (zone01, engineering, caseStudy).
-export type Zone01Id = "social" | "01blog" | "seamstress" | "java-localserver" | "0-shell" | "make-your-game";
+export type Zone01Id = "social" | "01blog" | "seamstress" | "java-localserver" | "0-shell" | "make-your-game" | "lem-in";
 export type EngineeringId = Exclude<Zone01Id, "seamstress">;
 export type Zone01Project = {
   id: Zone01Id;
@@ -91,8 +91,9 @@ export type Zone01Project = {
   stack: string[]; // tags in the side panel
   logos: string[]; // card logo row: simple-icons names; anything else shows as a text badge
   team: boolean;
+  draft?: boolean; // shown in `pnpm dev` only, hidden in the production build
 };
-export const zone01: Zone01Project[] = [
+const allZone01: Zone01Project[] = [
   {
     id: "social",
     title: "Social Network",
@@ -151,7 +152,18 @@ export const zone01: Zone01Project[] = [
     logos: ["JavaScript", "HTML5", "CSS3"],
     team: false,
   },
+  {
+    id: "lem-in",
+    title: "lem-in",
+    initials: "LI",
+    repo: "https://github.com/idmossab/lem-in",
+    stack: ["Go"],
+    logos: ["Go"], // standard library only
+    team: false,
+    draft: true, // still being fixed — remove this line when it's ready
+  },
 ];
+export const zone01 = allZone01.filter((project) => !project.draft || import.meta.env.DEV);
 // Files in public/media/engineering/, listed at build time (vite.config.ts).
 declare const __ENGINEERING_IMAGES__: string[];
 export const engineeringImage = (id: string) =>
