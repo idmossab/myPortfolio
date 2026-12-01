@@ -1,7 +1,7 @@
 import { useReducedMotion } from "motion/react";
 import { useI18n } from "../../i18n";
 import { useMediaQuery } from "../../useMediaQuery";
-import { Zone01 } from "../Zone01";
+import { Zone01 } from "../zone01/Zone01";
 import { SwipeCards } from "./SwipeCards";
 import { Switcher } from "./Switcher";
 import { projectCount, type OpenProject } from "./projectOrder";
