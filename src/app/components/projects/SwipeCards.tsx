@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import { cardStep } from "../../carousel";
-import { Chips, Visual } from "../ProjectVisuals";
 import { ProjectCopy } from "./ProjectCopy";
 import { projectCount, type OpenProject } from "./projectOrder";
 import { useEntries } from "./useEntries";
+import { Chips } from "./visuals/Chips";
+import { Visual } from "./visuals/Visual";
 
 // Under 900px: one swipe card per project (visual on top, text below) and a dot per card.
 export function SwipeCards({ onOpen }: { onOpen: OpenProject }) {

@@ -3,11 +3,13 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform }
 import { useI18n } from "../../i18n";
 import { onTabListKeyDown } from "../../keyboard";
 import { easeOut } from "../../motion";
-import { Chips, Visual, iconFor } from "../ProjectVisuals";
 import { ProjectCopy } from "./ProjectCopy";
 import { TabProgress } from "./TabProgress";
 import { projectCount, type OpenProject } from "./projectOrder";
 import { useEntries } from "./useEntries";
+import { Chips } from "./visuals/Chips";
+import { iconFor } from "./visuals/icons";
+import { Visual } from "./visuals/Visual";
 
 // Desktop: tabs | text | visual in one panel.
 // Pinned: the panel sticks while the section scrolls, and the scroll position picks the project.

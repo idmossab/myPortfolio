@@ -1,44 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { profile } from "../../content/portfolio";
 import { useI18n } from "../i18n";
+import { prefersReducedMotion } from "../motion";
+import { CountUp } from "./CountUp";
 import { RibbonSculpture } from "./RibbonSculpture";
 import { HeadlineField } from "./HeadlineField";
-
-const reduceMotion = () =>
-  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
-
-// Settles from 0 like an instrument reading; shows the final value without motion.
-export function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [shown, setShown] = useState(() =>
-    reduceMotion() || !("IntersectionObserver" in window) ? String(value) : "0",
-  );
-  useEffect(() => {
-    if (!inView || reduceMotion()) return setShown(String(value));
-    const controls = animate(0, value, {
-      duration: 0.6,
-      ease: "easeOut",
-      onUpdate: (v) => setShown(v.toFixed(1)),
-      onComplete: () => setShown(String(value)),
-    });
-    return () => controls.stop();
-  }, [inView, value]);
-  return (
-    <span ref={ref} aria-hidden="true">
-      {shown}
-    </span>
-  );
-}
 
 // Flat, then a few small waves; y = 10 is the baseline the wave settles onto.
 const WAVE =
@@ -63,7 +31,7 @@ function Letter({ char, x, head }: { char: string; x: number; head: MotionValue<
 // One motion value drives both the stroke and the letters so they never drift apart.
 function SignalName() {
   const name = profile.name;
-  const [play] = useState(() => !reduceMotion() && !playedSignal());
+  const [play] = useState(() => !prefersReducedMotion() && !playedSignal());
   const wave = useRef<SVGPathElement>(null);
   const table = useRef<number[]>([]);
   const draw = useMotionValue(play ? 0 : 1);
