@@ -3,7 +3,7 @@ import { MotionConfig } from "motion/react";
 import { Navigation } from "./components/Navigation";
 import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
-import { About } from "./components/About";
+import { About } from "./components/about/About";
 import { Contact } from "./components/Contact";
 import { ProjectDialog } from "./components/ProjectDialog";
 import { useSectionMotion } from "./useSectionMotion";
