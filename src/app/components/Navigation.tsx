@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
+import { LanguageToggle } from "./LanguageToggle";
 import { profile } from "../../content/portfolio";
-import type { Lang } from "../../content/i18n";
 import { useI18n } from "../i18n";
 const ids = ["home", "projects", "about", "contact"];
 const THRESHOLD = 180; // a section counts as reached when its top passes this line
@@ -33,42 +33,6 @@ function scrollProgress() {
   for (let i = 0; i < tops.length - 1; i++)
     if (y < tops[i + 1]) return i + Math.max(0, (y - tops[i]) / (tops[i + 1] - tops[i]));
   return tops.length - 1;
-}
-
-function LanguageToggle({ id }: { id: string }) {
-  const { lang, t, setLang } = useI18n();
-  const options: { code: Lang; label: string; name: string }[] = [
-    { code: "en", label: "EN", name: "English" },
-    { code: "de", label: "DE", name: "Deutsch" },
-  ];
-  return (
-    <div className="lang-toggle" role="group" aria-label={t.ui.nav.language}>
-      {options.map((option, i) => (
-        <span key={option.code} className="lang-option">
-          {i > 0 && (
-            <span className="lang-divider" aria-hidden="true">
-              |
-            </span>
-          )}
-          <button
-            lang={option.code}
-            aria-label={option.name}
-            aria-pressed={lang === option.code}
-            onClick={() => setLang(option.code)}
-          >
-            {option.label}
-            {lang === option.code && (
-              <motion.span
-                className="lang-underline"
-                layoutId={`lang-underline-${id}`}
-                transition={{ type: "spring", bounce: 0, duration: 0.3 }}
-              />
-            )}
-          </button>
-        </span>
-      ))}
-    </div>
-  );
 }
 
 export function Navigation() {
