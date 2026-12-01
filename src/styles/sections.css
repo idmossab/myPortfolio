@@ -1,0 +1,99 @@
+/* Shared section header (overline, rule) and the measuring-scale stats row. */
+
+.section-overline {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-number {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.section-rule {
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+.is-in-view .section-rule,
+.section-overline.is-in-view .section-rule {
+  animation: rule-draw 0.6s 0.1s ease-out both;
+}
+
+.section-reading {
+  color: var(--secondary);
+}
+
+@media (max-width: 700px) {
+  .section-overline {
+      font-size: 12px;
+    }
+}
+
+/* Measuring scale: the one recurring device (stats, section rules, path). */
+.stats-row {
+  padding-block: 8px 44px;
+}
+
+.stats-row dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-block: 0;
+  padding-top: 22px;
+  background:
+    linear-gradient(var(--line), var(--line)) top / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 16px)
+      top / 100% 7px no-repeat;
+}
+
+.stats-row dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-right: 20px;
+}
+
+.stats-row dd {
+  margin: 0;
+  font-size: clamp(40px, 4.2vw, 64px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-row dd small {
+  margin-left: 4px;
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.stats-row dt {
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+@media (max-width: 800px) {
+  .stats-row dl {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+  .stats-row {
+      padding-bottom: 32px;
+    }
+}

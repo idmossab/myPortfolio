@@ -1,0 +1,576 @@
+/* Zone01 projects carousel. */
+
+/* Zone01 projects: one horizontal carousel after the product switcher. */
+.zone01 {
+  margin-top: 110px;
+  --z-gap: 24px;
+  --z-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.z-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.z-head .section-number {
+  font-family: var(--z-mono);
+  font-size: clamp(18px, 1.8vw, 26px);
+}
+
+.z-head h3 {
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.z-ruler {
+  flex: 1;
+  min-width: 40px;
+  height: 14px;
+  background:
+    linear-gradient(var(--line), var(--line)) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 9px) bottom / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, rgba(244, 241, 235, 0.5) 0 1px, transparent 1px 45px) bottom / 100% 13px no-repeat;
+}
+
+.z-reading {
+  font-family: var(--z-mono);
+  font-size: 15px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+.z-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.z-arrows button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.z-arrows button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.z-arrows button:disabled {
+  opacity: 0.35;
+}
+
+.z-track {
+  list-style: none;
+  display: flex;
+  gap: var(--z-gap);
+  margin: -18px 0 -40px;
+  padding: 18px 0 40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.z-track::-webkit-scrollbar {
+  display: none;
+}
+
+.z-track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.z-card {
+  position: relative;
+  flex: 0 0 calc((100% - 3 * var(--z-gap)) / 3.25);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  transform: translateY(var(--lift, 0)) perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.z-track:not(.is-entered) .z-card {
+  opacity: 0;
+}
+
+.z-track.is-entered .z-card {
+  animation: z-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.z-card:hover,
+.z-card:focus-within {
+  --lift: -6px;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px rgba(255, 91, 53, 0.45),
+    0 0 42px -6px rgba(255, 91, 53, 0.45);
+}
+
+/* Image area: a browser, terminal or phone frame around the real screenshot. */
+.z-shot {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 26px 26px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(255, 91, 53, 0.16), transparent 70%),
+    #121212;
+}
+
+.z-shot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(transparent, var(--surface));
+  pointer-events: none;
+}
+
+/* Branded preview that already contains its own frame: show it whole. */
+.z-shot.is-bare {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  background: #121212;
+}
+
+.z-shot.is-bare::after {
+  content: none;
+}
+
+.z-shot.is-bare img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.z-card:hover .z-shot.is-bare img {
+  transform: scale(1.04);
+}
+
+.z-window {
+  width: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.z-card:hover .z-window {
+  transform: scale(1.04);
+}
+
+.z-window {
+  height: 92%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #3a3a3a;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  background: #0d0d0d;
+  box-shadow: 0 -10px 40px -18px #000;
+}
+
+.z-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  background: #232323;
+  border-bottom: 1px solid #2f2f2f;
+}
+
+.z-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a4947;
+}
+
+.z-bar i:first-child {
+  background: var(--accent);
+}
+
+.z-url {
+  flex: 1;
+  height: 12px;
+  margin: 0 14% 0 10px;
+  border-radius: 6px;
+  background: #2f2f2f;
+}
+
+.is-terminal .z-window {
+  background: #0a0a0a;
+}
+
+.z-screen {
+  flex: 1;
+  min-height: 0;
+}
+
+.z-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.z-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #4a4947;
+}
+
+.is-terminal .z-placeholder {
+  font-family: var(--z-mono);
+  font-weight: 400;
+}
+
+.z-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 26px 24px;
+}
+
+.z-titlebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+
+.z-number {
+  font-family: var(--z-mono);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.z-titlebar h4 {
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.z-open {
+  padding: 0;
+  text-align: left;
+}
+
+.z-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.z-open:focus-visible {
+  outline: none;
+}
+
+.z-card:has(.z-open:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.z-team {
+  padding: 5px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.z-category {
+  margin-top: 10px;
+  font-size: 19px;
+  color: var(--accent);
+}
+
+.z-line {
+  margin: 14px 0 22px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d6d4d0;
+}
+
+.z-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 74px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.z-tech {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Logo tiles: plain labels (no hover state), full-color logo on a surface a step lighter than the card. */
+.z-tile {
+  position: relative;
+  z-index: 1; /* above the card's click area, so the tooltip shows; not focusable */
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(244, 241, 235, 0.12);
+  border-radius: 12px;
+  background: #222;
+}
+
+.z-tile img,
+.z-tile svg {
+  width: 26px;
+  height: 26px;
+}
+
+.z-tile.is-text {
+  font-family: var(--z-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(244, 241, 235, 0.85);
+}
+
+.z-github,
+.z-play {
+  position: relative;
+  z-index: 1;
+}
+
+.z-github {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    border-color 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+
+/* Vertical divider before the GitHub button. */
+.z-github::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+.z-github svg:last-child {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  color: var(--accent);
+}
+
+.z-card:hover .z-github,
+.z-card:focus-within .z-github {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #151515;
+}
+
+.z-card:hover .z-github svg:last-child,
+.z-card:focus-within .z-github svg:last-child {
+  color: #151515;
+}
+
+.z-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.z-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.z-dots {
+  display: flex;
+  align-items: center;
+}
+
+.z-dots button {
+  width: 30px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.z-dots button::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #555;
+  transition: width 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+.z-dots button[aria-current]::after {
+  width: 28px;
+  background: var(--accent);
+}
+
+.z-dots button[aria-current] {
+  width: 46px;
+}
+
+.z-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.z-more svg {
+  transition: transform 0.25s ease-out;
+}
+
+.z-more:hover svg {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .z-card {
+      transform: none;
+    }
+  .z-card:hover .z-window,
+    .z-card:hover .z-shot.is-bare img {
+      transform: none;
+    }
+  .z-track:not(.is-entered) .z-card {
+      opacity: 1;
+    }
+}
+
+@media (max-width: 1100px) {
+  .zone01 {
+      --z-gap: 20px;
+    }
+  .z-card {
+      flex-basis: calc((100% - 2 * var(--z-gap)) / 2.2);
+    }
+}
+
+@media (max-width: 700px) {
+  .zone01 {
+      margin-top: 72px;
+      --z-gap: 14px;
+    }
+  .z-head {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+  .z-ruler {
+      order: 5;
+      flex-basis: 100%;
+    }
+  .z-reading {
+      order: 6;
+      font-size: 13px;
+    }
+  .z-arrows {
+      margin-left: auto;
+    }
+  .z-arrows button {
+      width: 44px;
+      height: 44px;
+    }
+  .z-card {
+      flex-basis: 84%;
+    }
+  .z-body {
+      padding: 4px 18px 18px;
+    }
+  .z-tile {
+      width: 40px;
+      height: 40px;
+    }
+  .z-tile img,
+    .z-tile svg {
+      width: 24px;
+      height: 24px;
+    }
+  .z-foot {
+      gap: 12px;
+    }
+  .z-github {
+      width: 48px;
+      height: 48px;
+    }
+  .z-github::before {
+      left: -7px;
+    }
+  .z-shot {
+      padding: 18px 18px 0;
+    }
+  .z-shot.is-bare {
+      padding: 0;
+    }
+  .z-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+  .z-more {
+      align-self: flex-end;
+    }
+}

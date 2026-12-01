@@ -1,2 +1,17 @@
 @import './fonts.css';
-@import './portfolio.css';
+/* Same order as the original portfolio.css: later files may override earlier ones. */
+@import './tokens.css';
+@import './base.css';
+@import './hero.css';
+@import './sections.css';
+@import './about.css';
+@import './dialogs.css';
+@import './animations.css';
+@import './projects.css';
+@import './project-frames.css';
+@import './project-stage.css';
+@import './swipe-cards.css';
+@import './journey.css';
+@import './navbar.css';
+@import './panel-content.css';
+@import './zone01.css';

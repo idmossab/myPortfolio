@@ -1,0 +1,646 @@
+/* Hero: name, headline, ribbon sculpture, labels and process strip. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  min-height: 570px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  padding-top: 65px;
+  padding-bottom: 50px;
+  width: 65%;
+  pointer-events: none;
+}
+
+.hero-copy a {
+  pointer-events: auto;
+}
+
+.hero-overline {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 23px;
+}
+
+.hero-overline > span {
+  height: 2px;
+  width: 34px;
+  background: var(--accent);
+}
+
+#hero-title {
+  font-size: clamp(56px, 7vw, 112px);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  font-weight: 900;
+}
+
+.hero-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-introduction {
+  font-size: 21px;
+  line-height: 1.5;
+  max-width: 550px;
+  margin-top: 25px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 29px;
+}
+
+.hero-process {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  max-width: 570px;
+  margin-top: 58px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.hero-process li {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.hero-process li:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: var(--line);
+}
+
+.hero-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-curve path {
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  fill: none;
+}
+
+.ribbon-scene {
+  position: absolute;
+  right: -2%;
+  top: -3px;
+  width: 47%;
+  height: 100%;
+  z-index: 2;
+  --pointer-tilt: 0deg;
+}
+
+.ribbon-pointer {
+  position: absolute;
+  inset: 22px -8px 35px -8px;
+  transform: rotate(var(--pointer-tilt));
+  transition: transform 0.6s ease;
+}
+
+.ribbon-float {
+  width: 100%;
+  height: 100%;
+  animation: ribbon-drift 10s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.is-running .ribbon-float {
+  animation-play-state: running;
+}
+
+.ribbon-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 12px #0005);
+}
+
+.ribbon-label {
+  position: absolute;
+  z-index: 3;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.ribbon-label svg {
+  position: absolute;
+  width: 100px;
+  height: 70px;
+  fill: var(--foreground);
+}
+
+.ribbon-label path {
+  stroke: var(--foreground);
+  stroke-width: 0.7;
+  fill: none;
+}
+
+.label-people {
+  top: 7%;
+  left: -1%;
+}
+
+.label-people svg {
+  top: 2px;
+  left: calc(100% + 12px); /* follows the label's length in either language */
+}
+
+.label-purpose {
+  top: 32%;
+  right: 0;
+}
+
+.label-purpose svg {
+  right: 72px;
+  top: 1px;
+}
+
+.label-product {
+  bottom: 8%;
+  right: 24%;
+}
+
+.label-product svg {
+  right: 70px;
+  bottom: 0;
+}
+
+.motion-control {
+  position: absolute;
+  bottom: 24px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--secondary);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+}
+
+.motion-control:disabled {
+  opacity: 0.6;
+}
+
+.process-strip {
+  background: var(--foreground);
+  color: #111;
+  padding-block: 48px 50px;
+}
+
+.process-strip ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.process-strip li {
+  padding-right: 42px;
+}
+
+.process-strip li + li {
+  border-left: 1px solid #15151530;
+  padding-left: 52px;
+}
+
+.step-number {
+  color: var(--accent-on-light);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.process-strip h2 {
+  font-size: 32px;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin: 10px 0 14px;
+}
+
+.process-strip p {
+  color: var(--on-light-secondary);
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 390px;
+}
+
+@media (min-width: 1700px) {
+  .hero-inner {
+      min-height: 680px;
+    }
+  .hero-copy {
+      padding-top: 90px;
+    }
+  .ribbon-scene {
+      width: 49%;
+    }
+  .hero-process {
+      margin-top: 80px;
+    }
+}
+
+@media (max-width: 1100px) {
+  .hero-inner {
+      min-height: 580px;
+    }
+  .hero-copy {
+      width: 70%;
+      padding-top: 60px;
+    }
+  #hero-title {
+      font-size: 7.1vw;
+    }
+  .hero-introduction {
+      max-width: 450px;
+      font-size: 19px;
+    }
+  .hero-process {
+      gap: 14px;
+      font-size: 12px;
+    }
+  .hero-process li {
+      gap: 14px;
+    }
+  .hero-process li:not(:last-child):after {
+      width: 32px;
+    }
+  .ribbon-scene {
+      width: 46%;
+      right: -5%;
+      top: 50px;
+    }
+  .ribbon-label {
+      font-size: 13px;
+    }
+  .label-people {
+      left: 2%;
+      top: 9%;
+    }
+  .label-purpose {
+      right: 4%;
+      top: 37%;
+    }
+  .label-product {
+      bottom: 11%;
+      right: 25%;
+    }
+  .ribbon-label svg {
+      width: 70px;
+    }
+  .label-people svg {
+      left: calc(100% + 8px);
+    }
+  .label-purpose svg {
+      right: 55px;
+    }
+  .label-product svg {
+      right: 52px;
+    }
+  .process-strip li + li {
+      padding-left: 28px;
+    }
+  .process-strip li {
+      padding-right: 24px;
+    }
+  .process-strip h2 {
+      font-size: 26px;
+    }
+  .process-strip p {
+      font-size: 17px;
+    }
+}
+
+@media (max-width: 800px) {
+  .hero-inner {
+      min-height: 0;
+    }
+  .hero-copy {
+      width: 100%;
+      padding-bottom: 10px;
+      padding-top: 45px;
+    }
+  #hero-title {
+      font-size: 9.7vw;
+    }
+  .hero-introduction {
+      max-width: 580px;
+      font-size: 21px;
+    }
+  .hero-process {
+      font-size: 14px;
+      margin-top: 32px;
+      max-width: 580px;
+      justify-content: space-between;
+    }
+  .hero-process li:not(:last-child):after {
+      width: 50px;
+    }
+  .ribbon-scene {
+      position: relative;
+      right: auto;
+      top: auto;
+      margin: 0 auto;
+      width: 80%;
+      height: 490px;
+    }
+  .ribbon-pointer {
+      inset: 0 25px 25px;
+    }
+  .label-people {
+      top: 8%;
+      left: 8%;
+    }
+  .label-purpose {
+      right: 0;
+      top: 30%;
+    }
+  .label-product {
+      bottom: 8%;
+      right: 20%;
+    }
+  .motion-control {
+      bottom: 20px;
+      right: 0;
+    }
+  .hero-curve {
+      opacity: 0.6;
+    }
+  .process-strip {
+      padding-block: 35px;
+    }
+  .process-strip li + li {
+      padding-left: 23px;
+    }
+  .process-strip h2 {
+      font-size: 24px;
+    }
+  .process-strip p {
+      font-size: 16px;
+    }
+  .process-strip ol {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 32px;
+    }
+  .process-strip li:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+}
+
+@media (max-width: 700px) {
+  .hero-copy {
+      padding-top: 35px;
+    }
+  .hero-overline {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      gap: 15px;
+      margin-bottom: 21px;
+    }
+  .hero-overline > span {
+      width: 28px;
+    }
+  #hero-title {
+      font-size: 9.4vw;
+      line-height: 1.04;
+    }
+  .hero-introduction {
+      font-size: 18px;
+      line-height: 1.55;
+      margin-top: 22px;
+      max-width: 520px;
+    }
+  .hero-actions {
+      gap: 12px;
+      margin-top: 23px;
+    }
+  .hero-process {
+      margin-top: 35px;
+      font-size: 12px;
+      gap: 10px;
+    }
+  .hero-process li {
+      gap: 10px;
+    }
+  .hero-process li:not(:last-child):after {
+      width: 20px;
+    }
+  .ribbon-scene {
+      height: 390px;
+      width: 100%;
+      margin-top: 5px;
+    }
+  .ribbon-pointer {
+      inset: 13px 15px 28px;
+    }
+  .ribbon-label {
+      font-size: 13px;
+    }
+  .label-people {
+      left: 0;
+      top: 7%;
+    }
+  .label-purpose {
+      top: 31%;
+      right: 0;
+    }
+  .label-product {
+      bottom: 11%;
+      right: 23%;
+    }
+  .motion-control {
+      bottom: 12px;
+    }
+  .process-strip {
+      padding-block: 30px;
+    }
+  .process-strip ol {
+      grid-template-columns: 1fr;
+    }
+  .process-strip li,
+    .process-strip li + li {
+      padding: 25px 0;
+      border: 0;
+    }
+  .process-strip li:first-child {
+      padding-top: 0;
+    }
+  .process-strip li:last-child {
+      padding-bottom: 0;
+    }
+  .process-strip li + li {
+      border-top: 1px solid #15151526;
+    }
+  .step-number {
+      font-size: 25px;
+    }
+  .process-strip h2 {
+      font-size: 28px;
+      margin: 8px 0 10px;
+    }
+  .process-strip p {
+      font-size: 18px;
+      max-width: 500px;
+    }
+}
+
+@media (max-width: 380px) {
+  .hero-overline {
+      font-size: 9px;
+      gap: 10px;
+    }
+  .hero-overline > span {
+      width: 22px;
+    }
+  .hero-process {
+      font-size: 11px;
+      gap: 6px;
+    }
+  .hero-process li {
+      gap: 6px;
+    }
+  .hero-process li:not(:last-child):after {
+      width: 13px;
+    }
+  .hero-actions {
+      gap: 10px;
+    }
+  .ribbon-scene {
+      height: 335px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-pointer {
+      transform: none;
+    }
+}
+
+/* Hero name written by a signal line; the line stays as a thin underline. */
+.signal-name {
+  position: relative;
+  width: fit-content;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.signal-line {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 12px);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.signal-line g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.signal-line path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Headline "wave → network → product": one SVG layer over the real h1 text. */
+.headline-field {
+  position: relative;
+}
+
+.headline-field h1 {
+  pointer-events: auto;
+}
+
+.particle-source {
+  color: transparent;
+}
+
+.headline-field [data-index] {
+  transition: opacity 0.3s ease-out;
+}
+
+.headline-field .is-network {
+  opacity: 0.2;
+}
+
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fx-layer path {
+  fill: none;
+}
+
+.sg-path path {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 6;
+  opacity: 0.75;
+}
+
+.sg-head {
+  fill: #ffd2bd;
+}
+
+.wv-arc path {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.pt-core {
+  fill: #fff1e8;
+}
+
+.nw-line {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.9;
+}
+
+.nw-line.is-spill {
+  opacity: 0.25;
+}
+
+.nw-node circle {
+  fill: #ffd2bd;
+  animation: node-pulse 2.8s ease-in-out infinite;
+}
+
+.nw-node circle.is-spill {
+  fill: var(--accent);
+  animation: none;
+  opacity: 0.4;
+}

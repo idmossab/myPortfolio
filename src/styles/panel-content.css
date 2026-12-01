@@ -1,0 +1,240 @@
+/* Side-panel content shared by Engineering and Case Study. */
+
+/* Shared side-panel content */
+.command-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.command-grid li {
+  padding: 7px 0;
+  border: 1px solid rgba(244, 241, 235, 0.14);
+  border-radius: 8px;
+  background: #222;
+  text-align: center;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--foreground);
+}
+
+.panel-block .command-note {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.panel-block.is-gallery .screenshot-gallery {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 700px) {
+  .panel-block.is-gallery .screenshot-gallery {
+      grid-template-columns: 1fr;
+    }
+}
+
+.side-panel .project-dialog-inner {
+  padding: 28px 36px 56px;
+}
+
+.panel-block {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.panel-block h3 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.panel-block p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d6d4d0;
+}
+
+.panel-block p + p {
+  margin-top: 10px;
+}
+
+.panel-subhead {
+  margin: 24px 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.arch-diagram {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+}
+
+.arch-diagram li {
+  display: flex;
+  align-items: center;
+}
+
+.arch-diagram li::before {
+  content: "→";
+  margin: 0 8px;
+  color: var(--accent);
+}
+
+.arch-diagram li:first-child::before {
+  content: none;
+}
+
+.arch-diagram span {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel-doc {
+  margin-top: 18px;
+  border-radius: 10px;
+  background: #efede8;
+}
+
+.cs-persona {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cs-persona img {
+  border-radius: 12px;
+}
+
+.cs-persona h4 {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.cs-persona ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #d6d4d0;
+}
+
+.cs-numbered {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+  display: grid;
+  gap: 12px;
+}
+
+.cs-numbered li {
+  counter-increment: item;
+  position: relative;
+  padding: 14px 16px 14px 52px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #d6d4d0;
+}
+
+.cs-numbered li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cs-numbered strong {
+  color: var(--foreground);
+}
+
+.cs-change em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cs-hmw {
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.cs-screens {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.cs-screens img {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.side-panel .project-links {
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .side-panel .project-dialog-inner {
+      padding: 20px 20px 48px;
+    }
+  .cs-persona {
+      grid-template-columns: 1fr;
+    }
+  .cs-persona img {
+      max-width: 220px;
+    }
+  .cs-screens {
+      grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.tag-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-list li {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d6d4d0;
+}
+
+.tag-list li.is-team {
+  border-color: var(--accent);
+  color: var(--accent);
+}

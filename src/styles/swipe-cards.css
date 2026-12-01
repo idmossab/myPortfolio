@@ -1,0 +1,105 @@
+/* Projects under 900px: swipe cards with scroll-snap. */
+
+/* Under 900px: swipe cards with scroll-snap. */
+.swipe-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.swipe-track::-webkit-scrollbar {
+  display: none;
+}
+
+.swipe-card {
+  flex: 0 0 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px 12px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  scroll-snap-align: start;
+}
+
+.swipe-stage {
+  display: grid;
+  place-items: center;
+  padding: 32px 12px;
+  border-radius: 14px;
+}
+
+.swipe-stage.is-phone {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 500px;
+  padding: 16px;
+}
+
+.swipe-card .project-copy {
+  padding-inline: 6px;
+}
+
+.swipe-card .project-copy h3 {
+  font-size: 32px;
+}
+
+.chips.is-row {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-inline: 6px;
+  pointer-events: auto;
+}
+
+.chips.is-row .chip {
+  position: static;
+}
+
+.chips.is-row .chip-float {
+  animation: none;
+  white-space: normal;
+  box-shadow: none;
+}
+
+.swipe-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.swipe-dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 40px;
+}
+
+.swipe-dots button::after {
+  content: "";
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: width 0.25s ease-out, background-color 0.25s ease-out;
+}
+
+.swipe-dots button[aria-current]::after {
+  width: 24px;
+  background: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .swipe-card {
+      flex-basis: 90%;
+    }
+  .swipe-stage.is-phone {
+      height: 460px;
+    }
+}
