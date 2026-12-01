@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MotionConfig } from "motion/react";
 import { Navigation } from "./components/Navigation";
 import { Hero } from "./components/Hero";
-import { Projects } from "./components/Projects";
+import { Projects } from "./components/projects/Projects";
 import { About } from "./components/about/About";
 import { Contact } from "./components/Contact";
 import { ProjectDialog } from "./components/ProjectDialog";
