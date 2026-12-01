@@ -164,48 +164,48 @@ a:focus-visible {
 
 @media (max-width: 700px) {
   .page-width {
-      width: calc(100% - 40px);
-    }
+    width: calc(100% - 40px);
+  }
   .button {
-      font-size: 15px;
-      min-height: 50px;
-      padding-inline: 20px;
-    }
+    font-size: 15px;
+    min-height: 50px;
+    padding-inline: 20px;
+  }
   .button-light {
-      padding-right: 7px;
-      gap: 16px;
-    }
+    padding-right: 7px;
+    gap: 16px;
+  }
   .button-outline {
-      min-width: 125px;
-    }
+    min-width: 125px;
+  }
   .button-arrow {
-      width: 36px;
-      height: 36px;
-    }
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (max-width: 380px) {
   .page-width {
-      width: calc(100% - 32px);
-    }
+    width: calc(100% - 32px);
+  }
   .button {
-      padding-inline: 17px;
-      font-size: 14px;
-    }
+    padding-inline: 17px;
+    font-size: 14px;
+  }
   .button-light {
-      padding-right: 7px;
-      gap: 13px;
-    }
+    padding-right: 7px;
+    gap: 13px;
+  }
   .button-outline {
-      min-width: 110px;
-    }
+    min-width: 110px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
-    *:before,
-    *:after {
-      animation: none !important;
-      transition: none !important;
-    }
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

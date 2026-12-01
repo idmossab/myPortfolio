@@ -1,5 +1,13 @@
 /* Keyframes and the entrance states they animate. */
 
+.hero-overline,
+.hero-line,
+.hero-introduction,
+.hero-actions,
+.hero-process {
+  animation: entrance 0.6s both ease-out;
+}
+
 .hero-line {
   animation-delay: 0.06s;
 }
@@ -67,8 +75,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .is-in-view {
-      opacity: 1;
-    }
+    opacity: 1;
+  }
 }
 
 @keyframes chip-float {

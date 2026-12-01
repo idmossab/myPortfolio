@@ -101,41 +101,41 @@
 
 @media (max-width: 1000px) {
   .about-identity-panel {
-      padding-inline: 18px;
-    }
+    padding-inline: 18px;
+  }
 }
 
 @media (min-width: 701px) and (max-width: 850px) {
   .about-composition {
-      grid-template-columns: 250px minmax(0, 1fr);
-      gap: 28px;
-    }
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 28px;
+  }
 }
 
 @media (max-width: 700px) {
   .about-section {
-      padding-block: 40px 55px;
-    }
+    padding-block: 40px 55px;
+  }
   .about-composition {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-    }
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
   .about-identity-card {
-      width: min(100%, 310px);
-      justify-self: center;
-    }
+    width: min(100%, 310px);
+    justify-self: center;
+  }
   .about-portrait {
-      aspect-ratio: 4 / 4.5;
-    }
+    aspect-ratio: 4 / 4.5;
+  }
   .about-identity-panel h3 {
-      font-size: 25px;
-    }
+    font-size: 25px;
+  }
   .about-content {
-      padding-top: 0;
-    }
+    padding-top: 0;
+  }
   .about-title {
-      font-size: clamp(28px, 7.8vw, 44px);
-    }
+    font-size: clamp(28px, 7.8vw, 44px);
+  }
 }
 
 .location {
@@ -157,60 +157,6 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-}
-
-.with-labels {
-  gap: 50px;
-  margin-top: 40px;
-  justify-content: flex-start;
-}
-
-.with-labels a {
-  font-size: 21px;
-  justify-content: flex-start;
-  border-bottom: 1px solid var(--secondary);
-  padding: 0 0 10px;
-}
-
-.with-labels a + a {
-  position: relative;
-}
-
-.with-labels a + a:before {
-  content: "";
-  position: absolute;
-  left: -25px;
-  top: 0;
-  height: 36px;
-  width: 1px;
-  background: var(--line);
-}
-
-.project-dialog,
-.image-dialog {
-  background: #1c1c1c;
-  color: var(--foreground);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 0;
-  max-width: 960px;
-  width: calc(100% - 40px);
-  max-height: calc(100dvh - 48px);
-  overscroll-behavior: contain;
-}
-
-@media (max-width: 700px) {
-  .with-labels {
-      gap: 45px;
-      margin-top: 30px;
-    }
-  .with-labels a {
-      font-size: 18px;
-      gap: 10px;
-    }
-  .with-labels a + a:before {
-      left: -23px;
-    }
 }
 
 /* About: short intro, a clickable path, details in a side panel. */
@@ -484,53 +430,53 @@
 
 @media (min-width: 701px) {
   .about-identity-card {
-      position: sticky;
-      top: 112px;
-    }
+    position: sticky;
+    top: 112px;
+  }
 }
 
 @media (max-width: 700px) {
   .path-stops {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
   .path-track {
-      display: none;
-    }
+    display: none;
+  }
   .path-stop {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px 6px 6px;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      scroll-snap-align: start;
-    }
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    scroll-snap-align: start;
+  }
   .path-stop[aria-selected="true"] {
-      border-color: var(--accent);
-    }
+    border-color: var(--accent);
+  }
   .path-icon {
-      width: 30px;
-      height: 30px;
-      margin: 0;
-    }
+    width: 30px;
+    height: 30px;
+    margin: 0;
+  }
   .path-stop.is-now .path-icon {
-      width: 34px;
-      height: 34px;
-      box-shadow: none;
-    }
+    width: 34px;
+    height: 34px;
+    box-shadow: none;
+  }
   .path-stop strong {
-      font-size: 15px;
-    }
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 1000px) {
   .path-track > .path-track-next {
-      left: calc(100% + 30px);
-      width: 22px;
-    }
+    left: calc(100% + 30px);
+    width: 22px;
+  }
 }

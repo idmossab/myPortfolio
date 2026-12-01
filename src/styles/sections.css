@@ -35,8 +35,8 @@
 
 @media (max-width: 700px) {
   .section-overline {
-      font-size: 12px;
-    }
+    font-size: 12px;
+  }
 }
 
 /* Measuring scale: the one recurring device (stats, section rules, path). */
@@ -87,13 +87,13 @@
 
 @media (max-width: 800px) {
   .stats-row dl {
-      grid-template-columns: repeat(2, 1fr);
-      row-gap: 24px;
-    }
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
+  }
 }
 
 @media (max-width: 700px) {
   .stats-row {
-      padding-bottom: 32px;
-    }
+    padding-bottom: 32px;
+  }
 }

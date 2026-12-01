@@ -218,19 +218,19 @@
 
 @media (hover: none) {
   .carousel-arrow:not(.carousel-pause) {
-      display: none;
-    }
+    display: none;
+  }
 }
 
 @media (max-width: 700px) {
   .phone {
-      width: min(260px, 70vw);
-      border-radius: 40px;
-    }
+    width: min(260px, 70vw);
+    border-radius: 40px;
+  }
   .phone-track {
-      border-radius: 31px;
-    }
+    border-radius: 31px;
+  }
   .browser-tabs button {
-      padding: 9px 12px;
-    }
+    padding: 9px 12px;
+  }
 }

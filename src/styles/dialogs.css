@@ -1,5 +1,18 @@
 /* Dialogs and side panels: image viewer, project panel, screenshot gallery. */
 
+.project-dialog,
+.image-dialog {
+  background: #1c1c1c;
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  max-width: 960px;
+  width: calc(100% - 40px);
+  max-height: calc(100dvh - 48px);
+  overscroll-behavior: contain;
+}
+
 .project-dialog::backdrop,
 .image-dialog::backdrop {
   background: #000b;
@@ -89,37 +102,29 @@
   height: auto;
 }
 
-.hero-overline,
-.hero-line,
-.hero-introduction,
-.hero-actions,
-.hero-process {
-  animation: entrance 0.6s both ease-out;
-}
-
 @media (max-width: 700px) {
   .project-dialog,
-    .image-dialog {
-      width: calc(100% - 24px);
-      max-height: calc(100dvh - 24px);
-      border-radius: 13px;
-    }
+  .image-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 13px;
+  }
   .project-dialog-inner {
-      padding: 20px;
-    }
+    padding: 20px;
+  }
   .project-dialog h2 {
-      font-size: 35px;
-    }
+    font-size: 35px;
+  }
   .screenshot-gallery {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .dialog-toolbar {
-      padding: 8px 12px;
-    }
+    padding: 8px 12px;
+  }
   .dialog-toolbar p {
-      font-size: 12px;
-    }
+    font-size: 12px;
+  }
 }
 
 .project-panel,
@@ -223,16 +228,16 @@
   .project-panel,
   .journey-panel,
   .side-panel {
-      width: 100%;
-      max-height: 100dvh;
-      border-radius: 0;
-      border: 0;
-    }
+    width: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
   .project-panel .project-dialog-inner,
   .journey-panel .project-dialog-inner {
-      padding: 20px 20px 48px;
-    }
+    padding: 20px 20px 48px;
+  }
   .screenshot-evidence.is-portrait .screenshot-gallery {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

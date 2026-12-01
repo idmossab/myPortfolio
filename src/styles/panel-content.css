@@ -32,8 +32,8 @@
 
 @media (max-width: 700px) {
   .panel-block.is-gallery .screenshot-gallery {
-      grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+  }
 }
 
 .side-panel .project-dialog-inner {
@@ -203,17 +203,17 @@
 
 @media (max-width: 700px) {
   .side-panel .project-dialog-inner {
-      padding: 20px 20px 48px;
-    }
+    padding: 20px 20px 48px;
+  }
   .cs-persona {
-      grid-template-columns: 1fr;
-    }
+    grid-template-columns: 1fr;
+  }
   .cs-persona img {
-      max-width: 220px;
-    }
+    max-width: 220px;
+  }
   .cs-screens {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .tag-list {

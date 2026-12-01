@@ -3,12 +3,12 @@
 /* Let the longer wordmark share the row with navigation on narrow tablets. */
 @media (min-width: 701px) and (max-width: 800px) {
   .navigation {
-      position: static;
-      transform: none;
-    }
+    position: static;
+    transform: none;
+  }
   .navigation a {
-      padding-inline: 12px;
-    }
+    padding-inline: 12px;
+  }
 }
 
 /* Navbar: numbered links on a baseline; an orange marker scrubs along it with the scroll. */
@@ -314,125 +314,125 @@
 
 @media (max-width: 1100px) {
   .site-header {
-      height: 82px;
-    }
+    height: 82px;
+  }
   .header-contact {
-      gap: 10px;
-    }
+    gap: 10px;
+  }
 }
 
 @media (max-width: 1000px) {
   .navigation a {
-      padding-inline: 9px;
-      font-size: 15px;
-    }
+    padding-inline: 9px;
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 767px) {
   .site-header {
-      height: 76px;
-      padding-inline: 20px;
-    }
+    height: 76px;
+    padding-inline: 20px;
+  }
   .brand-box {
-      width: 40px;
-      height: 40px;
-    }
+    width: 40px;
+    height: 40px;
+  }
   .header-actions {
-      display: none;
-    }
+    display: none;
+  }
   .menu-toggle {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 44px;
-      padding: 8px 0 8px 12px;
-      font-size: 15px;
-    }
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 0 8px 12px;
+    font-size: 15px;
+  }
   .navigation {
-      left: 0;
-      right: 0;
-      top: calc(100% - 10px);
-      flex-direction: column;
-      gap: 0;
-      padding: 8px 20px 18px;
-      border-bottom: 1px solid var(--line);
-      background: var(--background);
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 0.2s ease-out, transform 0.25s ease-out, visibility 0s linear 0.25s;
-    }
+    left: 0;
+    right: 0;
+    top: calc(100% - 10px);
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--background);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease-out, transform 0.25s ease-out, visibility 0s linear 0.25s;
+  }
   .navigation.is-open {
-      visibility: visible;
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.2s ease-out, transform 0.25s ease-out, visibility 0s;
-    }
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease-out, transform 0.25s ease-out, visibility 0s;
+  }
   .navigation a {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 54px;
-      padding: 14px 0 14px 24px;
-      border-bottom: 1px solid var(--line);
-      font-size: 18px;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: color 0.2s ease-out, opacity 0.2s ease-out, transform 0.2s ease-out;
-    }
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 14px 0 14px 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: color 0.2s ease-out, opacity 0.2s ease-out, transform 0.2s ease-out;
+  }
   .navigation.is-open a {
-      opacity: 1;
-      transform: none;
-      transition-delay: calc(var(--i) * 40ms + 60ms);
-    }
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 40ms + 60ms);
+  }
   /* Active link: a small black hole dot (black disc, orange ring). */
   .navigation a[aria-current]::before {
-      content: "";
-      position: absolute;
-      left: 3px;
-      top: 50%;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #000;
-      box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px rgba(255, 91, 53, 0.6);
-      transform: translateY(-50%);
-    }
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px rgba(255, 91, 53, 0.6);
+    transform: translateY(-50%);
+  }
   .nav-track {
-      display: none;
-    }
+    display: none;
+  }
   .nav-lang-mobile {
-      display: flex;
-      padding-top: 14px;
-      opacity: 0;
-      transition: opacity 0.2s ease-out;
-    }
+    display: flex;
+    padding-top: 14px;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
   .navigation.is-open .nav-lang-mobile {
-      opacity: 1;
-      transition-delay: 0.22s;
-    }
+    opacity: 1;
+    transition-delay: 0.22s;
+  }
   .nav-lang-mobile .lang-toggle {
-      font-size: 16px;
-    }
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 380px) {
   .site-header {
-      padding-inline: 16px;
-    }
+    padding-inline: 16px;
+  }
   .navigation {
-      padding-inline: 16px;
-    }
+    padding-inline: 16px;
+  }
 }
 
 /* Not enough room for links, language switch and the label: keep the label for screen readers only. */
 @media (max-width: 1180px) {
   .header-contact > span:first-child {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

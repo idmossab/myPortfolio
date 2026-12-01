@@ -153,9 +153,9 @@
 /* Very narrow screens: the three journey tabs fit without their icons (German labels are long). */
 @media (max-width: 420px) {
   .journey-tabs button {
-      padding-inline: 10px;
-    }
+    padding-inline: 10px;
+  }
   .journey-tabs button svg {
-      display: none;
-    }
+    display: none;
+  }
 }

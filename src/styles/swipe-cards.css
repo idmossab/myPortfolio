@@ -97,9 +97,9 @@
 
 @media (max-width: 700px) {
   .swipe-card {
-      flex-basis: 90%;
-    }
+    flex-basis: 90%;
+  }
   .swipe-stage.is-phone {
-      height: 460px;
-    }
+    height: 460px;
+  }
 }
