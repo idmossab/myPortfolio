@@ -361,7 +361,11 @@ export const en = {
     tech: { "User research": "User research", "Usability testing": "Usability testing" } as Record<string, string>,
     cards: {
       social: { category: "Full stack · Real-time", line: "Social network with groups, events, real-time chat and notifications." },
-      "01blog": { category: "Full stack · Java", line: "Blogging platform with JWT auth, roles and an admin moderation panel." },
+      "01blog": {
+        category: "Full stack · Java",
+        line: "Blogging platform with JWT auth, media posts, follows, notifications, reports and an admin dashboard.",
+        alt: "Cover illustration of the 01Blog feed and admin dashboard",
+      },
       seamstress: {
         category: "UX design · Case study",
         line: "Smart order form for a one-person swimwear business: research, persona, user flow, prototype and a usability test with 5 participants.",
@@ -373,7 +377,7 @@ export const en = {
         category: "Algorithms · Go",
         line: "Moves a colony of ants through a graph in as few turns as possible, from small maps to 23,200 rooms.",
       },
-    } as Record<Zone01Id, { category: string; line: string }>,
+    } as Record<Zone01Id, { category: string; line: string; alt?: string }>,
   },
   caseStudy: {
     title: "Seamstress",
@@ -490,15 +494,18 @@ export const en = {
         },
       },
       "01blog": {
+        overview:
+          "The frontend uses Angular with Bootstrap 5 and Bootstrap Icons; the backend uses Spring Boot, Spring Security and JPA on PostgreSQL.",
         architecture:
           "An Angular single-page app talks to a Spring Boot REST API. A JWT filter authenticates each request, and Angular route guards protect the user and admin pages. Controllers call services, services use Spring Data JPA repositories on PostgreSQL, and uploaded media is stored on disk.",
         diagram: ["Angular SPA", "JWT filter", "REST controllers", "Services", "JPA · PostgreSQL"],
         features: [
           "Register and log in with JWT; user and admin roles",
-          "Posts with image and video uploads, likes and comments",
-          "Follow users, with notifications for likes, comments, follows and new posts",
+          "Posts with up to 5 images or videos, likes and comments",
+          "Profile pictures",
+          "Follow users, with read/unread notifications",
           "Report posts and users",
-          "Admin dashboard: ban users, hide posts, change roles, review reports",
+          "Admin dashboard to moderate users, posts and reports",
         ],
       },
       "0-shell": {

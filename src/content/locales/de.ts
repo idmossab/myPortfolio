@@ -340,7 +340,11 @@ export const de: Dictionary = {
     tech: { "User research": "Nutzerforschung", "Usability testing": "Usability-Tests" },
     cards: {
       social: { category: "Full Stack · Echtzeit", line: "Soziales Netzwerk mit Gruppen, Events, Echtzeit-Chat und Benachrichtigungen." },
-      "01blog": { category: "Full Stack · Java", line: "Blogplattform mit JWT-Login, Rollen und einem Admin-Bereich zur Moderation." },
+      "01blog": {
+        category: "Full Stack · Java",
+        line: "Blogplattform mit JWT-Login, Medien-Beiträgen, Folgen, Benachrichtigungen, Meldungen und Admin-Dashboard.",
+        alt: "Titelillustration des 01Blog-Feeds und des Admin-Dashboards",
+      },
       seamstress: {
         category: "UX-Design · Fallstudie",
         line: "Smartes Bestellformular für ein Ein-Personen-Bademodenlabel: Recherche, Persona, User Flow, Prototyp und ein Usability-Test mit 5 Teilnehmerinnen.",
@@ -469,15 +473,18 @@ export const de: Dictionary = {
         },
       },
       "01blog": {
+        overview:
+          "Das Frontend nutzt Angular mit Bootstrap 5 und Bootstrap Icons; das Backend nutzt Spring Boot, Spring Security und JPA auf PostgreSQL.",
         architecture:
           "Eine Angular-Single-Page-App spricht mit einer Spring-Boot-REST-API. Ein JWT-Filter authentifiziert jede Anfrage, Angular-Route-Guards schützen Nutzer- und Admin-Seiten. Controller rufen Services auf, Services nutzen Spring-Data-JPA-Repositories auf PostgreSQL, hochgeladene Medien liegen auf der Festplatte.",
         diagram: ["Angular-SPA", "JWT-Filter", "REST-Controller", "Services", "JPA · PostgreSQL"],
         features: [
           "Registrierung und Login mit JWT; Nutzer- und Admin-Rolle",
-          "Beiträge mit Bild- und Video-Uploads, Likes und Kommentaren",
-          "Nutzern folgen, mit Benachrichtigungen zu Likes, Kommentaren, Followern und neuen Beiträgen",
+          "Beiträge mit bis zu 5 Bildern oder Videos, Likes und Kommentaren",
+          "Profilbilder",
+          "Nutzern folgen, mit Benachrichtigungen (gelesen/ungelesen)",
           "Beiträge und Nutzer melden",
-          "Admin-Dashboard: Nutzer sperren, Beiträge ausblenden, Rollen ändern, Meldungen prüfen",
+          "Admin-Dashboard zur Moderation von Nutzern, Beiträgen und Meldungen",
         ],
       },
       "0-shell": {

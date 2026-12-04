@@ -115,6 +115,7 @@ const allZone01: Zone01Project[] = [
     repo: "https://github.com/idmossab/01blog",
     stack: ["Spring Boot", "Angular", "PostgreSQL", "JWT"],
     logos: ["Spring Boot", "Angular", "PostgreSQL", "Java"],
+    cover: "01blog/cover.webp", // branded preview: has its own window frame
     team: false,
   },
   {

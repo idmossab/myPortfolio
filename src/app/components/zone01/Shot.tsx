@@ -3,11 +3,12 @@ import { useI18n } from "../../i18n";
 import { CaseImg } from "../CaseStudy";
 
 // Projects whose screenshot already contains its own frame: it is shown whole, without a browser around it.
-const bareIds = new Set<Zone01Id>(["seamstress", "make-your-game", "lem-in", "0-shell", "java-localserver"]);
+const bareIds = new Set<Zone01Id>(["seamstress", "make-your-game", "lem-in", "0-shell", "java-localserver", "01blog"]);
 
 // The card's picture: the real screenshot in a browser frame (or bare), or the initials until one exists.
 export function Shot({ project }: { project: Zone01Project }) {
-  const alt = useI18n().t.caseStudy.alts.card;
+  const { t } = useI18n();
+  const alt = t.caseStudy.alts.card;
 
   // Seamstress lives with its case-study images in /media/ux/seamstress/.
   if (project.id === "seamstress") {
@@ -23,7 +24,7 @@ export function Shot({ project }: { project: Zone01Project }) {
   if (frame === "bare" && src) {
     return (
       <div className="z-shot is-bare">
-        <img src={src} alt="" width={1672} height={941} loading="lazy" decoding="async" draggable={false} />
+        <img src={src} alt={t.zone01.cards[project.id].alt ?? ""} width={1672} height={941} loading="lazy" decoding="async" draggable={false} />
       </div>
     );
   }
