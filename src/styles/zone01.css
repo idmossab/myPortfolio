@@ -42,28 +42,60 @@
   white-space: nowrap;
 }
 
-.z-arrows {
-  display: flex;
-  gap: 10px;
+/* Holds the track and the two side arrows, which are centred on the cards. */
+.z-stage {
+  position: relative;
 }
 
-.z-arrows button {
+.z-side {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 88px;
+  display: flex;
+  align-items: center;
+  pointer-events: none; /* only the button is clickable; drag and clicks pass through the gradient */
+  transition: opacity 0.25s ease-out;
+}
+
+.z-side.is-prev {
+  left: -24px;
+  justify-content: flex-start;
+  background: linear-gradient(90deg, var(--background) 20%, transparent);
+}
+
+.z-side.is-next {
+  right: -24px;
+  justify-content: flex-end;
+  background: linear-gradient(270deg, var(--background) 20%, transparent);
+}
+
+.z-side:has(button:disabled) {
+  opacity: 0;
+}
+
+.z-side button {
+  pointer-events: auto;
   width: 48px;
   height: 48px;
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
+  background: rgba(21, 21, 21, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: border-color 0.2s ease-out, color 0.2s ease-out;
 }
 
-.z-arrows button:hover:not(:disabled) {
+.z-side button:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.z-arrows button:disabled {
-  opacity: 0.35;
+.z-side button:disabled {
+  pointer-events: none;
 }
 
 .z-track {
@@ -499,6 +531,17 @@
   .z-track:not(.is-entered) .z-card {
     opacity: 1;
   }
+  .z-side,
+  .z-side button {
+    transition: none;
+  }
+}
+
+/* Touch screens and phones swipe: no side arrows, the dots stay. */
+@media (hover: none), (max-width: 700px) {
+  .z-side {
+    display: none;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -526,13 +569,6 @@
   .z-reading {
     order: 6;
     font-size: 13px;
-  }
-  .z-arrows {
-    margin-left: auto;
-  }
-  .z-arrows button {
-    width: 44px;
-    height: 44px;
   }
   .z-card {
     flex-basis: 84%;

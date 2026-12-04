@@ -96,36 +96,41 @@ export function Zone01({ number }: { number: string }) {
         <h3 id="zone01-title">{ui.title}</h3>
         <span className="z-ruler" aria-hidden="true" />
         <span className="z-reading">{ui.reading}</span>
-        <div className="z-arrows">
-          <button aria-label={ui.prev} aria-controls="zone01-track" disabled={index === 0} onClick={() => go(nearest() - 1)}>
-            <ArrowLeft size={20} aria-hidden="true" />
-          </button>
-          <button aria-label={ui.next} aria-controls="zone01-track" disabled={index === cardCount - 1} onClick={() => go(nearest() + 1)}>
-            <ArrowRight size={20} aria-hidden="true" />
-          </button>
-        </div>
       </div>
       <div className="z-carousel" role="region" aria-roledescription="carousel" aria-labelledby="zone01-title">
-        <ul
-          ref={track}
-          id="zone01-track"
-          className={inView ? "z-track is-entered" : "z-track"}
-          onScroll={onScroll}
-          onKeyDown={onKeyDown}
-          {...drag.handlers}
-        >
-          {zone01.map((project, i) => (
-            <li
-              key={project.id}
-              className="z-card"
-              style={{ "--i": i } as CSSProperties}
-              onPointerMove={tilt}
-              onPointerLeave={untilt}
-            >
-              <CardContent project={project} index={i} onOpen={() => setOpenId(project.id)} />
-            </li>
-          ))}
-        </ul>
+        <div className="z-stage">
+          {/* Side arrows over the track edges; the gradient behind them softens the cut-off cards. */}
+          <div className="z-side is-prev">
+            <button aria-label={ui.prev} aria-controls="zone01-track" disabled={index === 0} onClick={() => go(nearest() - 1)}>
+              <ArrowLeft size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="z-side is-next">
+            <button aria-label={ui.next} aria-controls="zone01-track" disabled={index === cardCount - 1} onClick={() => go(nearest() + 1)}>
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <ul
+            ref={track}
+            id="zone01-track"
+            className={inView ? "z-track is-entered" : "z-track"}
+            onScroll={onScroll}
+            onKeyDown={onKeyDown}
+            {...drag.handlers}
+          >
+            {zone01.map((project, i) => (
+              <li
+                key={project.id}
+                className="z-card"
+                style={{ "--i": i } as CSSProperties}
+                onPointerMove={tilt}
+                onPointerLeave={untilt}
+              >
+                <CardContent project={project} index={i} onOpen={() => setOpenId(project.id)} />
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="z-bottom">
           <div className="z-dots" role="group" aria-label={ui.dots}>
             {zone01.map((project, i) => (
