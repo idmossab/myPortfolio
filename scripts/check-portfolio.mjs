@@ -1228,7 +1228,7 @@ try {
         document.getElementById(region.getAttribute("aria-labelledby")).textContent === "Zone01 projects" &&
         head.includes("02.5") &&
         head.includes("Built at Zone01 Oujda") &&
-        [...document.querySelectorAll(".z-arrows button")].map((b) => b.getAttribute("aria-label")).join() ===
+        [...document.querySelectorAll(".z-side button")].map((b) => b.getAttribute("aria-label")).join() ===
           "Previous project,Next project" &&
         cards.map(title).join() === "Social Network,01Blog,Seamstress,LocalServer,0-shell,Make Your Game,lem-in" &&
         cards.map((c) => c.querySelector(".z-number").textContent).join() === "2.1,2.2,2.3,2.4,2.5,2.6,2.7" &&
@@ -1244,7 +1244,7 @@ try {
         document.querySelector(".z-more").href === "https://github.com/idmossab" &&
         document.querySelectorAll(".z-dots button").length === 7 &&
         document.querySelector(".z-dots [aria-current]") === document.querySelector(".z-dots button") &&
-        document.querySelector(".z-arrows button").disabled &&
+        document.querySelector(".z-side.is-prev button").disabled &&
         document.querySelector(".z-track").classList.contains("is-entered") &&
         cards.slice(0, 3).every((c) => getComputedStyle(c).opacity === "1")
       );
@@ -1311,7 +1311,7 @@ try {
       })(),
       dot: [...document.querySelectorAll(".z-dots button")].findIndex((b) => b.hasAttribute("aria-current")),
     }));
-  await click(zSub, ".z-arrows button:last-child");
+  await click(zSub, ".z-side.is-next button");
   await sleep(900);
   let zPos = await zPosition();
   check(Math.abs(zPos.left - zPos.step) <= 2 && zPos.dot === 1, "Next arrow scrolls one card and moves the dot");
@@ -1323,7 +1323,7 @@ try {
       return (
         t.scrollLeft >= t.scrollWidth - t.clientWidth - 2 &&
         [...document.querySelectorAll(".z-dots button")].at(-1).getAttribute("aria-current") === "true" &&
-        document.querySelector(".z-arrows button:last-child").disabled
+        document.querySelector(".z-side.is-next button").disabled
       );
     }),
     "Last dot scrolls to the end; next arrow disables",
@@ -1547,7 +1547,7 @@ try {
   await zCalmZone.goto(url, { settleMs: 800 });
   await zCalmZone.eval(() => document.querySelector(".zone01").scrollIntoView({ behavior: "instant" }));
   await sleep(600);
-  await zCalmZone.eval(() => document.querySelector(".z-arrows button:last-child").click());
+  await zCalmZone.eval(() => document.querySelector(".z-side.is-next button").click());
   const zInstant = await zCalmZone.eval(() => {
     const c = document.querySelectorAll(".z-card");
     return Math.abs(document.querySelector(".z-track").scrollLeft - (c[1].offsetLeft - c[0].offsetLeft)) <= 2;
