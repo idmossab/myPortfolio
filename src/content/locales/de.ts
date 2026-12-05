@@ -339,7 +339,11 @@ export const de: Dictionary = {
     github: (title) => `${title} auf GitHub`,
     tech: { "User research": "Nutzerforschung", "Usability testing": "Usability-Tests" },
     cards: {
-      social: { category: "Full Stack · Echtzeit", line: "Soziales Netzwerk mit Gruppen, Events, Echtzeit-Chat und Benachrichtigungen." },
+      social: {
+        category: "Full Stack · Echtzeit",
+        line: "Soziales Netzwerk im Stil von Facebook mit Gruppen, Events, Echtzeit-Chat und Live-Benachrichtigungen.",
+        alt: "Titelbild des Social-Network-Projekts: Feed, Chat und Benachrichtigungen",
+      },
       "01blog": {
         category: "Full Stack · Java",
         line: "Blogplattform mit JWT-Login, Medien-Beiträgen, Folgen, Benachrichtigungen, Meldungen und Admin-Dashboard.",
@@ -550,15 +554,27 @@ export const de: Dictionary = {
           "Laut README, gemessen auf einem Intel Core i5-13420H, drei Läufe pro Karte als kompiliertes Programm: die 600k-Karte (23.200 Räume, 511.305 Links, 4.000 Ameisen) braucht 1,8 bis 2,1 s und endet nach 137 Zügen; die 1k_400-Karte (289 Räume, 696 Links, 400 Ameisen) braucht 7 bis 18 ms und 48 Züge. Beide nutzen die BFS-Suche.",
       },
       social: {
+        labels: { challenges: "Sicherheit" },
+        overview:
+          "Ein soziales Netzwerk im Stil von Facebook, als Teamprojekt gebaut: ein Go-Backend, SQLite mit Migrationen und ein Next.js-Frontend. Der Login läuft über Sessions und Cookies.",
         architecture:
-          "Ein Go-Backend auf SQLite mit Schema-Migrationen über golang-migrate und ein separates Frontend, jeweils in einem eigenen Docker-Image. Der Login läuft über Sessions und Cookies; Privat- und Gruppenchat laufen über Gorilla WebSocket.",
-        diagram: ["Frontend (Docker)", "Go-Backend (Docker)", "Gorilla WebSocket", "SQLite · golang-migrate"],
+          "Das Go-Backend folgt einer hexagonalen Architektur (Ports und Adapter). HTTP- und WebSocket-Handler rufen die Services auf, die die Geschäftsregeln und jede Zugriffsprüfung enthalten. Die Services erreichen SQLite über Repository-Ports und senden Chatnachrichten und Benachrichtigungen über einen Realtime-Port an einen WebSocket-Hub.",
+        diagram: ["Next.js", "HTTP-/WebSocket-Handler", "Services (Zugriffsregeln)", "Ports", "SQLite-Repositories · WebSocket-Hub"],
         features: [
-          "Registrierung und Login mit Sessions und Cookies",
-          "Follower mit Folgeanfragen; öffentliche und private Profile",
-          "Beiträge mit Bildern und drei Sichtbarkeitsstufen",
-          "Gruppen mit Einladungen und Events (dabei / nicht dabei)",
-          "Privat- und Gruppenchat über WebSockets sowie Benachrichtigungen",
+          "Öffentliche und private Profile mit Folgeanfragen",
+          "Beiträge mit drei Sichtbarkeitsstufen und einem Bild oder GIF",
+          "Kommentare mit Text, Bild oder beidem",
+          "Gruppen mit Einladungen und Beitrittsanfragen",
+          "Gruppen-Events mit Zusage oder Absage (Going / Not going)",
+          "Privat- und Gruppenchat mit Emojis und Online-Status",
+          "Live-Benachrichtigungen über WebSockets",
+        ],
+        challenges: [
+          "Zugriffsprüfungen liegen in den Services, nicht in den Handlern oder im SQL",
+          "Passwörter werden mit bcrypt gehasht",
+          "Jede SQL-Abfrage nutzt Prepared Statements",
+          "CORS und der WebSocket akzeptieren nur die Origin des Frontends",
+          "Hochgeladene Bilder werden am Inhalt geprüft: nur JPEG, PNG oder GIF",
         ],
         // TODO: Rolle – was du bei Social Network gebaut hast (wird angezeigt, sobald ausgefüllt).
       },

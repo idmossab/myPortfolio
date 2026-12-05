@@ -106,6 +106,7 @@ const allZone01: Zone01Project[] = [
     logos: ["Go", "SQLite", "Docker"], // TODO: add the JS framework logo once known
     // TODO: team size (number of people) — not stated yet.
     // TODO: your role on Social Network — add it as `role` in i18n.ts (engineering.items.social, EN + DE).
+    cover: "social/cover.webp", // branded preview: has its own window frame
     team: true,
   },
   {

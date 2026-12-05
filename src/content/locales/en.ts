@@ -360,7 +360,11 @@ export const en = {
     // Badge names that are words, not product names.
     tech: { "User research": "User research", "Usability testing": "Usability testing" } as Record<string, string>,
     cards: {
-      social: { category: "Full stack · Real-time", line: "Social network with groups, events, real-time chat and notifications." },
+      social: {
+        category: "Full stack · Real-time",
+        line: "Facebook-like social network with groups, events, real-time chat and live notifications.",
+        alt: "Cover of the Social Network project: feed, chat and notifications",
+      },
       "01blog": {
         category: "Full stack · Java",
         line: "Blogging platform with JWT auth, media posts, follows, notifications, reports and an admin dashboard.",
@@ -571,15 +575,27 @@ export const en = {
           "From the README, measured on an Intel Core i5-13420H, three runs per map as a compiled binary: the 600k map (23,200 rooms, 511,305 links, 4,000 ants) takes 1.8 to 2.1 s and finishes in 137 turns; the 1k_400 map (289 rooms, 696 links, 400 ants) takes 7 to 18 ms and 48 turns. Both use the BFS search.",
       },
       social: {
+        labels: { challenges: "Security" },
+        overview:
+          "A Facebook-like social network, built as a team project: a Go backend, SQLite with migrations and a Next.js frontend. Login uses sessions and cookies.",
         architecture:
-          "A Go backend on SQLite, with schema migrations through golang-migrate, and a separate frontend. Each runs in its own Docker image. Login uses sessions and cookies; private and group chat run over Gorilla WebSocket.",
-        diagram: ["Frontend (Docker)", "Go backend (Docker)", "Gorilla WebSocket", "SQLite · golang-migrate"],
+          "The Go backend follows a hexagonal architecture (ports and adapters). HTTP and WebSocket handlers call the services, which hold the business rules and every access check. The services reach SQLite through repository ports and push chat messages and notifications through a realtime port to a WebSocket hub.",
+        diagram: ["Next.js", "HTTP / WebSocket handlers", "Services (access rules)", "Ports", "SQLite repositories · WebSocket hub"],
         features: [
-          "Register and log in with sessions and cookies",
-          "Followers with follow requests; public and private profiles",
-          "Posts with images and three privacy levels",
-          "Groups with invitations, and events (going / not going)",
-          "Private and group chat over WebSockets, and notifications",
+          "Public and private profiles, with follow requests",
+          "Posts with three privacy levels and an image or GIF",
+          "Comments with text, an image or both",
+          "Groups with invitations and join requests",
+          "Group events with Going / Not going",
+          "Private and group chat with emojis and online status",
+          "Live notifications over WebSockets",
+        ],
+        challenges: [
+          "Access checks live in the services, not in the handlers or SQL",
+          "Passwords are hashed with bcrypt",
+          "Every SQL query uses prepared statements",
+          "CORS and the WebSocket only accept the frontend's origin",
+          "Uploaded images are checked by their content: JPEG, PNG or GIF only",
         ],
         // TODO: role — what you built on Social Network (shown once filled in).
       },
