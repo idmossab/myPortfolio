@@ -35,7 +35,7 @@ export type Project = {
   icon: string;
   category: string;
   group: "products" | "marketing";
-  visual: "phone" | "browser" | "stats" | "funnel";
+  visual: "phone" | "browser" | "stats" | "soon";
   summary: string;
   metric?: string;
   chips: Chip[];
@@ -154,11 +154,6 @@ const allZone01: Zone01Project[] = [
     repo: "https://github.com/idmossab/make-your-game",
     // TODO: hosted URL of the game once it is on GitHub Pages — enables the Play button.
     cover: "make-your-game/home.webp", // branded preview: has its own window frame
-    gallery: [
-      { file: "make-your-game/gameplay.webp", width: 726, height: 706 },
-      { file: "make-your-game/game-over.webp", width: 792, height: 801 },
-      { file: "make-your-game/how-to-play.webp", width: 780, height: 788 },
-    ],
     stack: ["JavaScript", "DOM", "CSS"],
     logos: ["JavaScript", "HTML5", "CSS3"],
     team: false,

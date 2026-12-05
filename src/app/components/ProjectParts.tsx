@@ -7,15 +7,19 @@ export function EntryFacts({ entry }: { entry: ProjectEntry }) {
   return (
     <div className="entry-facts">
       <p className="entry-problem">{entry.problem}</p>
-      <h4>{ui.built}</h4>
-      <ul className="entry-built">
-        {entry.built.map((item) => (
-          <li key={item}>
-            <Check size={15} aria-hidden="true" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      {entry.built.length > 0 && (
+        <>
+          <h4>{ui.built}</h4>
+          <ul className="entry-built">
+            {entry.built.map((item) => (
+              <li key={item}>
+                <Check size={15} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {entry.result && (
         <>
           <h4>{ui.result}</h4>

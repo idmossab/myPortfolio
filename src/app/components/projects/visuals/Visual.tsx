@@ -1,10 +1,10 @@
 import type { Project } from "../../../../content/portfolio";
 import { BrowserFrame } from "./BrowserFrame";
-import { FunnelVisual } from "./FunnelVisual";
 import { PhoneFrame } from "./PhoneFrame";
+import { SoonVisual } from "./SoonVisual";
 import { StatsVisual } from "./StatsVisual";
 
-// Picks the right visual for a project: phone, browser, stats or funnel.
+// Picks the right visual for a project: phone, browser, stats or a coming-soon card.
 // `entry`/`onEntry`: which extension tab the browser shows (ignored by the others).
 export function Visual({
   project,
@@ -23,6 +23,6 @@ export function Visual({
     case "stats":
       return <StatsVisual />;
     default:
-      return <FunnelVisual />;
+      return <SoonVisual project={project} />;
   }
 }

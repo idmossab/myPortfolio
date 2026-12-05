@@ -3,7 +3,7 @@ import { useI18n } from "../../i18n";
 import { CaseImg } from "../CaseStudy";
 
 // Projects whose screenshot already contains its own frame: it is shown whole, without a browser around it.
-const bareIds = new Set<Zone01Id>(["seamstress", "make-your-game", "lem-in", "0-shell", "java-localserver", "01blog"]);
+const bareIds = new Set<Zone01Id>(["seamstress", "make-your-game", "lem-in", "0-shell", "java-localserver", "01blog", "social"]);
 
 // The card's picture: the real screenshot in a browser frame (or bare), or the initials until one exists.
 export function Shot({ project }: { project: Zone01Project }) {

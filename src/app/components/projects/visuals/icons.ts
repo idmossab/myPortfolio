@@ -1,15 +1,13 @@
 import {
-  Banknote,
   Clapperboard,
   Copy,
   Eye,
+  Globe,
   GraduationCap,
   Languages,
   Layers,
-  Megaphone,
   Puzzle,
   Share2,
-  ShoppingBag,
   Smartphone,
   Sparkles,
   Store,
@@ -22,7 +20,7 @@ const icons = {
   smartphone: Smartphone,
   puzzle: Puzzle,
   clapperboard: Clapperboard,
-  bag: ShoppingBag,
+  globe: Globe,
   levels: GraduationCap,
   offline: WifiOff,
   languages: Languages,
@@ -33,8 +31,6 @@ const icons = {
   views: Eye,
   share: Share2,
   sparkles: Sparkles,
-  cash: Banknote,
-  megaphone: Megaphone,
 } as const;
 
 // Unknown names fall back to the sparkles icon.

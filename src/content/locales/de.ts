@@ -73,12 +73,6 @@ export const de: Dictionary = {
       statsValue: "Über 2 Millionen",
       statsUnit: "Mio.+",
       statsFoot: "KI-Video + Audio · YouTube Ads · DistroKid",
-      funnel: "Kampagnenablauf: Anzeige, Nachricht, Bestellung",
-      funnelSteps: [
-        { name: "Anzeige", note: "Facebook · Instagram · WhatsApp" },
-        { name: "Nachricht", note: "Kunde meldet sich" },
-        { name: "Bestellung", note: "Zahlung bei Lieferung" },
-      ],
       gallery: "Originale Screenshots aus den Store-Einträgen. Zum Vergrößern auswählen.",
       enlarge: (alt) => `Screenshot vergrößern: ${alt}`,
       enlarged: "Vergrößerter Produkt-Screenshot",
@@ -152,10 +146,10 @@ export const de: Dictionary = {
   projects: [
     {
       id: "wortsuche",
-      title: "Wortsuche",
-      tab: "Wortsuche",
+      title: "Mobile Apps",
+      tab: "Mobile Apps",
       icon: "smartphone",
-      category: "Android-App, Flutter",
+      category: "Wortsuche · Flutter, Android",
       group: "products",
       visual: "phone",
       chips: [
@@ -296,27 +290,20 @@ export const de: Dictionary = {
       ],
     },
     {
-      id: "ecommerce",
-      title: "E-Commerce-Kampagnen",
-      tab: "E-Commerce",
-      icon: "bag",
-      category: "Paid Social",
-      group: "marketing",
-      visual: "funnel",
-      chips: [
-        { icon: "cash", label: "COD-Kampagnen" },
-        { icon: "megaphone", label: "Anzeigen auf Facebook · Instagram · WhatsApp" },
-      ],
-      summary: "Kampagnen mit Zahlung bei Lieferung (COD) über Anzeigen auf Facebook, Instagram und WhatsApp.",
+      id: "websites",
+      title: "Websites",
+      tab: "Websites",
+      icon: "globe",
+      category: "Demnächst",
+      group: "products",
+      visual: "soon",
+      chips: [],
+      summary: "Websites, die ich für Kunden und für meine eigenen Produkte baue.",
       entries: [
         {
-          name: "E-Commerce-Kampagnen",
-          problem: "Produkte mit Zahlung bei Lieferung müssen Kunden auf den Kanälen erreichen, die sie ohnehin nutzen.",
-          built: [
-            "Kampagnen mit Zahlung bei Lieferung (COD).",
-            "Anzeigen auf Facebook und Instagram.",
-            "Anzeigen auf WhatsApp.",
-          ],
+          name: "Websites",
+          problem: "Websites, die ich für Kunden und für meine eigenen Produkte baue. Die ersten Projekte folgen bald.",
+          built: [],
           links: [],
           shots: [],
         },
@@ -366,74 +353,22 @@ export const de: Dictionary = {
     title: "Seamstress",
     close: "Fallstudie schließen",
     meta: ["Soloprojekt", "4 Tage", "UX-Modul, Zone01 Oujda"],
-    hmw: "Wie könnten wir Elsa helfen, weniger Zeit mit Bestellkommunikation zu verbringen, und dabei sicherstellen, dass Kundinnen ihre Badeanzüge leicht anpassen können?",
     alts: {
-      interviews: "Interviewnotizen von fünf Kundinnen, A bis E",
-      persona: "Persona-Foto: Elsa, 28, Schneiderin",
-      ideation: "Ideation-Board: schlechteste Ideen und die guten Ideen daraus (Englisch)",
-      userFlow: "User Flow vom Start über das Formular bis zur bestätigten Bestellung (Englisch)",
       card: "Titelillustration zum Konzept des Seamstress-Bestellformulars",
     },
-    sections: {
-      context: "Kontext",
-      persona: "Persona",
-      insights: "Wichtigste Erkenntnisse aus den Interviews",
-      problem: "Problemstellung",
-      ideation: "Ideenfindung",
-      solution: "Lösung",
-      test: "Usability-Test",
-      learnings: "Wichtigste Erkenntnisse",
-      change: "Änderung",
-    },
-    context:
-      "Elsa verkauft maßgeschneiderte Badeanzüge auf Instagram. Jede Bestellung bedeutet ein langes DM-Gespräch, um Schnitt, Größe, Farben und Liefertermin zu klären, und oft fehlt eine dieser Angaben. Ich habe fünf ihrer Kundinnen interviewt, um zu verstehen, wo die Zeit verloren geht.",
-    persona: {
-      about:
-        "Elsa ist eine 28-jährige Schneiderin, die maßgeschneiderte Badeanzüge herstellt und auf Instagram verkauft. Sie verliert Zeit in langen DM-Gesprächen, um Schnitt, Größe, Farbe und Lieferdetails zu sammeln, und wünscht sich einen geordneteren, schnelleren Weg, Bestellungen anzunehmen.",
-      lists: [
-        { title: "Ziele", items: ["Beim Bestellprozess Zeit sparen.", "Einen klaren Überblick über anstehende Bestellungen und Liefertermine haben."] },
-        { title: "Frustrationen", items: ["Kein zentrales System, um Bestellungen zu verfolgen oder zusammenzufassen.", "Verliert viel Zeit, weil sie jeder neuen Kundin dieselben Fragen stellt: Schnitt, Größe, Farbe, Liefertermin."] },
-        { title: "Verhalten", items: ["Nutzt Instagram als wichtigsten Kanal für Kommunikation und Verkauf.", "Macht Notizen im Handy oder Notizbuch, vergisst aber oft Details."] },
-        { title: "Bedürfnisse", items: ["Weniger Hin und Her mit Kundinnen.", "Ein strukturiertes Formular, das Größe, Schnitt, Farben und Liefererwartungen abfragt.", "Ein einfacher Weg, Kundendaten automatisch zu sammeln."] },
-      ],
-    },
-    insights: [
-      { title: "Die Kommunikation ist langsam und wiederholt sich", text: "Elsa erklärt jeder Kundin dieselben Dinge." },
-      { title: "Kundinnen wissen nicht, welche Angaben nötig sind", text: "Schnitt, Größe, Farben, Liefertermin: Die meisten vergessen mindestens eine Angabe." },
-      { title: "Die Lieferzeit ist unklar", text: "Kundinnen wissen nicht, dass jedes Stück 6 Stunden Arbeit braucht." },
+    sections: { overview: "Überblick", flow: "User Flow", features: "Wichtigste Funktionen", test: "Usability-Test" },
+    overview:
+      "Elsa verkauft maßgeschneiderte Badeanzüge auf Instagram, und jede Bestellung bedeutet ein langes DM-Gespräch, um Schnitt, Größe, Farben und Liefertermin zu klären. Ich habe fünf ihrer Kundinnen interviewt und dann ein mobiles Bestellformular entworfen, das alles auf einmal abfragt.",
+    flow: ["Willkommen", "Badeanzug-Details", "Maße", "Lieferung & Kontakt", "Zusammenfassung", "Bestätigung"],
+    features: [
+      "Erreichbar über den Link in der Instagram-Bio, mobile first",
+      "Visuelle Auswahl von Schnitt, Farben und Stil",
+      "Kalender mit Elsas Verfügbarkeit",
+      "Liefertermin aus der Anzahl der Teile berechnet (je 6 Stunden)",
+      "Zusammenfassung vor dem Bestätigen, Bestätigung in Elsas DMs",
     ],
-    ideation: {
-      text: "Zwei Techniken: zuerst die schlechtesten Ideen, jede ins Gute gedreht; dann Brainwriting 6-3-5. Die Ideen wurden zu Themen geclustert und per Punktabstimmung bewertet.",
-      concept: "Gewähltes Konzept: Elsas smartes Bestellformular",
-      features: [
-        "Erreichbar über den Link in der Instagram-Bio, mobile first",
-        "Visuelle Auswahl von Schnitt, Farben und Stil",
-        "Kalender mit Elsas Verfügbarkeit",
-        "Liefertermin aus der Anzahl der Teile berechnet (je 6 Stunden)",
-        "Zusammenfassung vor dem Bestätigen, Bestätigung in Elsas DMs",
-      ],
-    },
-    solution: {
-      flow: ["Willkommen", "Badeanzug-Details", "Maße", "Lieferung & Kontakt", "Zusammenfassung", "Bestätigung"],
-      text: "Ein mobiler Mid-Fidelity-Prototyp in Schwarz, Weiß und Grau, damit der Fokus auf Navigation, Inhalt und Usability liegt.",
-      screens: [
-        { n: 2, alt: "Badeanzug-Details: Modell, Schnitt und Farben (Englisch)" },
-        { n: 3, alt: "Maße: Brust, Taille, Hüfte, Größe und optional ein Foto (Englisch)" },
-        { n: 4, alt: "Lieferung und Kontakt: Produktionszeit und Kalender (Englisch)" },
-        { n: 5, alt: "Bestellübersicht mit Bearbeiten und Bestätigen (Englisch)" },
-      ],
-    },
-    test: {
-      text: "Test des mobilen Prototyps mit 5 Teilnehmerinnen. Aufgabe: einen maßgeschneiderten Badeanzug bestellen, vom Willkommens-Screen bis zur Bestätigung.",
-      result: "5 von 5 Teilnehmerinnen haben die Bestellung abgeschlossen.",
-      learnings: [
-        { title: "Die Haupt-Buttons müssen sichtbarer sein", text: "Einige zögerten, bevor sie auf Weiter oder Bestätigen tippten.", change: "Größere Buttons, mehr Abstand, stärkerer Kontrast." },
-        { title: "Einige Maßfelder brauchen Erklärungen", text: "Begriffe wie Brust, Oberweite oder Torso verwirrten manche.", change: "Tooltips oder eine bebilderte Anleitung zum Messen." },
-        { title: "Der Kalender ist besonders wertvoll", text: "Alle sagten, der Lieferkalender habe den Ablauf beruhigender gemacht." },
-        { title: "Die Zusammenfassung schafft Vertrauen", text: "Die Teilnehmerinnen prüften ihre Auswahl gern vor dem Bestätigen.", change: "Wichtige Informationen zuerst zeigen und Zusammengehöriges gruppieren." },
-        { title: "Microcopy nimmt Stress", text: "Einige hatten Angst, Maße falsch einzugeben; beruhigende Hinweise machten einen großen Unterschied." },
-      ],
-    },
+    test: "Mobiler Mid-Fidelity-Prototyp, getestet mit 5 Teilnehmerinnen: einen maßgeschneiderten Badeanzug bestellen, vom Willkommens-Screen bis zur Bestätigung.",
+    result: "5 von 5 Teilnehmerinnen haben die Bestellung abgeschlossen.",
     links: { github: "GitHub", figjam: "User Flow (FigJam)" },
   },
   engineering: {
@@ -452,29 +387,18 @@ export const de: Dictionary = {
     items: {
       "make-your-game": {
         overview:
-          "Ein Brick-Breaker-Spiel für die Zone01-Aufgabe: nur reines JavaScript und DOM-Elemente, ohne Canvas und ohne Framework, mit der Tastatur gespielt und mit dem Ziel von 60 FPS. Ball, Schläger und die 15 Steine sind <div>-Elemente, die der Code bewegt und entfernt.",
+          "Ein Brick-Breaker-Spiel aus reinem JavaScript und DOM-Elementen: ohne Canvas, ohne Framework, mit der Tastatur gespielt und mit dem Ziel von 60 FPS.",
         architecture:
-          "Fünf Skripte, der Reihe nach geladen. game.js hält den gemeinsamen Zustand (Punkte, Herzen, Zeit, Pause- und Game-over-Flags) in globalen Variablen, erzeugt den GameManager und hört auf die Tastatur. GameManager baut das 5 × 3 Steine große Raster, startet, pausiert, setzt fort und startet neu und lässt den Countdown in einem 100-ms-Intervall laufen. Es gibt keine einzelne Spielschleife: Ball hat eine eigene requestAnimationFrame-Schleife, die den Ball bewegt, Wände, Schläger und Steine mit getBoundingClientRect() prüft und Punkte und Herzen aktualisiert; Paddle hat eine zweite Schleife, die nur läuft, solange eine Pfeiltaste gedrückt ist. Positionen werden in style.left und style.top geschrieben.",
-        diagram: ["Tastatur (Leertaste, ← →)", "GameManager", "Ball- und Schläger-Schleife (requestAnimationFrame)", "Kollisionen (getBoundingClientRect)", "DOM (left / top)", "Anzeige · Pausenmenü"],
+          "Fünf Skripte, der Reihe nach geladen. Ein GameManager baut das 5 × 3 Steine große Raster, lässt den Countdown laufen und steuert Pause und Neustart. Ball und Schläger haben je eine eigene requestAnimationFrame-Schleife; Kollisionen nutzen getBoundingClientRect(), und Positionen werden in style.left und style.top geschrieben.",
+        diagram: ["Tastatur (Leertaste, ← →)", "GameManager", "Ball- · Schläger-Schleife", "Kollisionen", "DOM"],
         features: [
-          "Ballphysik: konstante Geschwindigkeit, der Abprallwinkel hängt davon ab, wo der Ball den Schläger trifft (bis ±45°)",
-          "Flüssige Steuerung bei gehaltener Taste: der Schläger bewegt sich jeden Frame, bis die Taste losgelassen wird",
+          "Der Abprallwinkel hängt davon ab, wo der Ball den Schläger trifft (bis ±45°), bei konstanter Geschwindigkeit",
+          "Flüssige Schlägerbewegung, solange eine Pfeiltaste gedrückt ist",
           "Punkte (100 XP pro Stein), 3 Herzen und ein 3-Minuten-Countdown",
-          "Pause mit der Leertaste oder beim Öffnen von „How to Play“; das Pausenmenü bietet Fortsetzen und Neustart",
-          "Responsives Layout: das Spielfeld skaliert mit dem Viewport, mit Breakpoints bei 768 px und 480 px",
-        ],
-        challenges: [
-          "Zwei Animationsschleifen mit requestAnimationFrame: die des Balls läuft während des Spiels, die des Schlägers nur bei gedrückter Taste, und eine gehaltene Taste startet keine zweite Schleife.",
-          "Pause hält alles an: der Animation-Frame wird abgebrochen und das Timer-Intervall gelöscht, beim Fortsetzen startet beides neu – die Uhr läuft also weder in der Pause noch nach einem verlorenen Herz.",
-          "Konstante Ballgeschwindigkeit: nach einem Schlägertreffer ergibt sich die neue Richtung aus Sinus und Kosinus des Aufprallwinkels, die Geschwindigkeit bleibt per Pythagoras gleich.",
+          "Pausenmenü mit Fortsetzen und Neustart; die Pause hält auch die Uhr an",
         ],
         performance:
-          "Gemessen in Chrome (headless, Version 149) auf einem Linux-Desktop, in zwei Durchläufen mit je etwa 30 Sekunden Spielzeit: durchschnittlich 59,5 FPS, Median der Frame-Zeit 16,7 ms, und 1–2 von etwa 1.700 Frames dauerten länger als 20 ms. Nächster Schritt: Elemente mit transform bewegen und Größen zwischenspeichern, statt das Layout in jedem Frame zu lesen.",
-        gallery: {
-          "make-your-game/gameplay.webp": "Spielszene: Steine, Ball und Schläger, darüber Zeit, XP und Herzen (Englisch)",
-          "make-your-game/game-over.webp": "Game-over-Bildschirm mit Restart-Button (Englisch)",
-          "make-your-game/how-to-play.webp": "„How to Play“-Fenster mit der Steuerung (Englisch)",
-        },
+          "Gemessen in Chrome (headless) auf einem Linux-Desktop, etwa 30 Sekunden Spielzeit: durchschnittlich 59,5 FPS, Median der Frame-Zeit 16,7 ms.",
       },
       "01blog": {
         overview:

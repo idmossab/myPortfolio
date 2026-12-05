@@ -18,7 +18,7 @@ export function CaseImg({ name, alt, className }: { name: string; alt: string; c
   );
 }
 
-// Seamstress UX case study: the full story, shown in the Zone01 side panel.
+// Seamstress UX case study: a short summary, shown in the Zone01 side panel.
 export function CaseStudyDetails({ titleId }: { titleId: string }) {
   const { t } = useI18n();
   const cs = t.caseStudy;
@@ -38,96 +38,37 @@ export function CaseStudyDetails({ titleId }: { titleId: string }) {
       <ProjectLinks links={links} />
 
       <section className="panel-block">
-        <h3>{cs.sections.context}</h3>
-        <p>{cs.context}</p>
-        <CaseImg name="interviews" alt={cs.alts.interviews} className="panel-doc" />
+        <h3>{cs.sections.overview}</h3>
+        <p>{cs.overview}</p>
       </section>
 
       <section className="panel-block">
-        <h3>{cs.sections.persona}</h3>
-        <div className="cs-persona">
-          <CaseImg name="persona" alt={cs.alts.persona} />
-          <div>
-            <p>{cs.persona.about}</p>
-            {cs.persona.lists.map((list) => (
-              <div key={list.title}>
-                <h4>{list.title}</h4>
-                <ul>
-                  {list.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <h4 className="panel-subhead">{cs.sections.insights}</h4>
-        <ol className="cs-numbered">
-          {cs.insights.map((insight) => (
-            <li key={insight.title}>
-              <strong>{insight.title}</strong>
-              <span>{insight.text}</span>
+        <h3>{cs.sections.flow}</h3>
+        <ol className="arch-diagram is-flow">
+          {cs.flow.map((screen) => (
+            <li key={screen}>
+              <span>{screen}</span>
             </li>
           ))}
         </ol>
       </section>
 
       <section className="panel-block">
-        <h3>{cs.sections.problem}</h3>
-        <blockquote className="cs-hmw">{cs.hmw}</blockquote>
-      </section>
-
-      <section className="panel-block">
-        <h3>{cs.sections.ideation}</h3>
-        <p>{cs.ideation.text}</p>
-        <h4 className="panel-subhead">{cs.ideation.concept}</h4>
+        <h3>{cs.sections.features}</h3>
         <ul className="entry-built">
-          {cs.ideation.features.map((feature) => (
+          {cs.features.map((feature) => (
             <li key={feature}>
               <Check size={15} aria-hidden="true" />
               {feature}
             </li>
           ))}
         </ul>
-        <CaseImg name="ideation" alt={cs.alts.ideation} className="panel-doc" />
-      </section>
-
-      <section className="panel-block">
-        <h3>{cs.sections.solution}</h3>
-        <ol className="arch-diagram is-flow">
-          {cs.solution.flow.map((screen) => (
-            <li key={screen}>
-              <span>{screen}</span>
-            </li>
-          ))}
-        </ol>
-        <p>{cs.solution.text}</p>
-        <CaseImg name="user-flow" alt={cs.alts.userFlow} className="panel-doc" />
-        <div className="cs-screens">
-          {cs.solution.screens.map((screen) => (
-            <CaseImg key={screen.n} name={`screen-${screen.n}`} alt={screen.alt} />
-          ))}
-        </div>
       </section>
 
       <section className="panel-block">
         <h3>{cs.sections.test}</h3>
-        <p>{cs.test.text}</p>
-        <p className="entry-result">{cs.test.result}</p>
-        <h4 className="panel-subhead">{cs.sections.learnings}</h4>
-        <ol className="cs-numbered">
-          {cs.test.learnings.map((learning) => (
-            <li key={learning.title}>
-              <strong>{learning.title}</strong>
-              <span>{learning.text}</span>
-              {learning.change && (
-                <span className="cs-change">
-                  <em>{cs.sections.change}:</em> {learning.change}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+        <p>{cs.test}</p>
+        <p className="entry-result">{cs.result}</p>
       </section>
     </>
   );

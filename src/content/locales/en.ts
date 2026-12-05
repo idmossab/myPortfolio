@@ -96,12 +96,6 @@ export const en = {
       statsValue: "Over 2 million",
       statsUnit: "M+",
       statsFoot: "AI video + audio · YouTube Ads · DistroKid",
-      funnel: "Campaign flow: Ad, Message, Order",
-      funnelSteps: [
-        { name: "Ad", note: "Facebook · Instagram · WhatsApp" },
-        { name: "Message", note: "Buyer gets in touch" },
-        { name: "Order", note: "Cash on delivery" },
-      ],
       gallery: "Actual screenshots from the store listings. Select to enlarge.",
       enlarge: (alt: string) => `Enlarge screenshot: ${alt}`,
       enlarged: "Enlarged product screenshot",
@@ -175,11 +169,12 @@ export const en = {
   // Facts and links only, never invented outcomes. Screenshots are real listing images.
   projects: [
     {
+      // Mobile apps: one entry per app; a second app shows its name above the facts.
       id: "wortsuche",
-      title: "Wortsuche",
-      tab: "Wortsuche",
+      title: "Mobile apps",
+      tab: "Mobile apps",
       icon: "smartphone",
-      category: "Android app, Flutter",
+      category: "Wortsuche · Flutter, Android",
       group: "products",
       visual: "phone",
       chips: [
@@ -319,24 +314,20 @@ export const en = {
       ],
     },
     {
-      id: "ecommerce",
-      title: "E-commerce campaigns",
-      tab: "E-commerce",
-      icon: "bag",
-      category: "Paid social",
-      group: "marketing",
-      visual: "funnel",
-      chips: [
-        { icon: "cash", label: "COD campaigns" },
-        { icon: "megaphone", label: "Facebook · Instagram · WhatsApp ads" },
-      ],
-      summary: "Cash-on-delivery campaigns with Facebook, Instagram, and WhatsApp ads.",
-      // TODO: start year, e.g. "Since 20XX", and a metric only if you have a real number.
+      id: "websites",
+      title: "Websites",
+      tab: "Websites",
+      icon: "globe",
+      category: "Coming soon",
+      group: "products",
+      visual: "soon",
+      chips: [],
+      summary: "Websites I build for clients and my own products.",
       entries: [
         {
-          name: "E-commerce campaigns",
-          problem: "Cash-on-delivery products have to reach buyers on the channels they already use.",
-          built: ["Cash-on-delivery (COD) campaigns.", "Ads on Facebook and Instagram.", "Ads on WhatsApp."],
+          name: "Websites",
+          problem: "Websites I build for clients and my own products. The first projects are coming soon.",
+          built: [],
           links: [],
           shots: [],
         },
@@ -387,74 +378,22 @@ export const en = {
     title: "Seamstress",
     close: "Close case study",
     meta: ["Solo project", "4 days", "UX module, Zone01 Oujda"],
-    hmw: "How might we help Elsa reduce the time spent on order communication while ensuring that clients can easily customize their swimsuits?",
     alts: {
-      interviews: "Interview notes from five customers, A to E",
-      persona: "Persona photo: Elsa, 28, seamstress",
-      ideation: "Ideation board: worst ideas and the good ideas they were flipped into",
-      userFlow: "User flow from start through the form to order confirmed",
       card: "Cover illustration of the Seamstress order form concept",
     },
-    sections: {
-      context: "Context",
-      persona: "Persona",
-      insights: "Key insights from the interviews",
-      problem: "Problem statement",
-      ideation: "Ideation",
-      solution: "Solution",
-      test: "Usability test",
-      learnings: "Key learnings",
-      change: "Change",
-    },
-    context:
-      "Elsa sells custom swimsuits on Instagram. Every order means a long DM conversation to collect the shape, size, colors and delivery date, and customers often forget one of them. I interviewed five of her customers to understand where the time goes.",
-    persona: {
-      about:
-        "Elsa is a 28-year-old seamstress who makes custom swimsuits and sells them on Instagram. She loses time in long DM conversations collecting shape, size, color and delivery details, and wants a more organized, faster way to take orders.",
-      lists: [
-        { title: "Goals", items: ["Save time during the ordering process.", "Have a clear overview of upcoming orders and delivery deadlines."] },
-        { title: "Frustrations", items: ["No centralized system to track or summarize orders.", "Loses a lot of time asking every new customer the same questions: shape, size, color, delivery date."] },
-        { title: "Behaviors", items: ["Uses Instagram as her main channel for communication and sales.", "Keeps notes in her phone or notebook but often forgets details."] },
-        { title: "Needs", items: ["Less back-and-forth communication with customers.", "A structured form that gathers size, shape, colors and delivery expectations.", "A simple way to collect customer details automatically."] },
-      ],
-    },
-    insights: [
-      { title: "Communication is slow and repetitive", text: "Elsa explains the same things to every customer." },
-      { title: "Customers don't know what to provide", text: "Shape, size, colors, delivery date: most customers forget at least one." },
-      { title: "Delivery expectations are unclear", text: "Clients don't know that each piece takes 6 hours to make." },
+    sections: { overview: "Overview", flow: "User flow", features: "Key features", test: "Usability test" },
+    overview:
+      "Elsa sells custom swimsuits on Instagram, and every order means a long DM conversation to collect the shape, size, colors and delivery date. I interviewed five of her customers, then designed a mobile order form that collects everything in one go.",
+    flow: ["Welcome", "Swimsuit Details", "Measurements", "Delivery & Contact", "Summary", "Confirmation"],
+    features: [
+      "Opens from the Instagram bio link, built mobile-first",
+      "Visual choice of shape, colors and style",
+      "Calendar with Elsa's availability",
+      "Delivery date calculated from the number of pieces (6 hours each)",
+      "Order summary before confirming, confirmation in Elsa's DMs",
     ],
-    ideation: {
-      text: "Two techniques: first the worst possible ideas, each flipped into a good one; then brainwriting 6-3-5. The ideas were clustered into themes and dot-voted.",
-      concept: "Chosen concept: Elsa's Smart Order Form",
-      features: [
-        "Opens from the Instagram bio link, built mobile-first",
-        "Visual choice of shape, colors and style",
-        "Calendar with Elsa's availability",
-        "Delivery date calculated from the number of pieces (6 hours each)",
-        "Order summary before confirming, confirmation in Elsa's DMs",
-      ],
-    },
-    solution: {
-      flow: ["Welcome", "Swimsuit Details", "Measurements", "Delivery & Contact", "Summary", "Confirmation"],
-      text: "A mid-fidelity mobile prototype in black, white and grey, to focus on navigation, content and usability.",
-      screens: [
-        { n: 2, alt: "Swimsuit details: type, shape and colors" },
-        { n: 3, alt: "Measurements: bust, waist, hips, height and an optional photo" },
-        { n: 4, alt: "Delivery and contact: production time and a calendar" },
-        { n: 5, alt: "Order summary with Edit and Confirm" },
-      ],
-    },
-    test: {
-      text: "Test of the mobile prototype with 5 participants. Task: order a custom swimsuit, from the welcome screen to the confirmation.",
-      result: "5 of 5 participants completed the order.",
-      learnings: [
-        { title: "The main action buttons need to be more visible", text: "Some users hesitated before pressing Next or Confirm.", change: "Larger buttons, more spacing, stronger contrast." },
-        { title: "Some measurement fields need clarification", text: "Words like Bust, Chest or Torso confused some users.", change: "Tooltips or a \"How to measure\" visual guide." },
-        { title: "The calendar is a highly valued feature", text: "Every participant said the delivery calendar made the process feel more reassuring." },
-        { title: "The summary screen builds trust", text: "Users liked reviewing their choices before confirming.", change: "Prioritize the important information and group related details." },
-        { title: "Microcopy reduces stress", text: "A few users were afraid of entering measurements wrong; reassuring messages made a big difference." },
-      ],
-    },
+    test: "Mid-fidelity mobile prototype, tested with 5 participants: order a custom swimsuit, from the welcome screen to the confirmation.",
+    result: "5 of 5 participants completed the order.",
     links: { github: "GitHub", figjam: "User flow (FigJam)" },
   },
   engineering: {
@@ -473,29 +412,18 @@ export const en = {
     items: {
       "make-your-game": {
         overview:
-          "A Brick Breaker game for the Zone01 brief: plain JavaScript and DOM elements only, with no canvas and no framework, played with the keyboard and aiming for 60 FPS. The ball, the paddle and the 15 bricks are <div> elements that the code moves and removes.",
+          "A Brick Breaker game in plain JavaScript and DOM elements: no canvas, no framework, played with the keyboard and aiming for 60 FPS.",
         architecture:
-          "Five scripts, loaded in order. game.js keeps the shared state (score, hearts, time, pause and game-over flags) in global variables, creates the GameManager and listens to the keyboard. GameManager builds the 5 × 3 brick grid, starts, pauses, resumes and restarts the game, and runs the countdown on a 100 ms interval. There is no single game loop: Ball runs its own requestAnimationFrame loop that moves the ball, checks walls, paddle and bricks with getBoundingClientRect() and updates score and hearts, while Paddle runs a second loop only while an arrow key is held. Positions are written to style.left and style.top.",
-        diagram: ["Keyboard (Space, ← →)", "GameManager", "Ball loop · Paddle loop (requestAnimationFrame)", "Collisions (getBoundingClientRect)", "DOM (left / top)", "HUD · Pause menu"],
+          "Five scripts, loaded in order. A GameManager builds the 5 × 3 brick grid, runs the countdown and handles pause and restart. The ball and the paddle each run their own requestAnimationFrame loop; collisions use getBoundingClientRect(), and positions are written to style.left and style.top.",
+        diagram: ["Keyboard (Space, ← →)", "GameManager", "Ball · Paddle loops", "Collisions", "DOM"],
         features: [
-          "Ball physics: constant speed, with a bounce angle that depends on where the ball hits the paddle (up to ±45°)",
-          "Smooth held-key controls: holding an arrow key moves the paddle every frame until the key is released",
+          "Bounce angle depends on where the ball hits the paddle (up to ±45°), at a constant speed",
+          "Smooth paddle movement while an arrow key is held",
           "Score (100 XP per brick), 3 hearts and a 3-minute countdown",
-          "Pause with Space or by opening How to Play; the pause menu offers Resume and Restart",
-          "Responsive layout: the game area scales with the viewport, with breakpoints at 768 px and 480 px",
-        ],
-        challenges: [
-          "Two animation loops on requestAnimationFrame: the ball's runs during play, the paddle's only while a key is held, and holding the key does not start a second loop.",
-          "Pausing stops everything: it cancels the animation frame and clears the timer interval, and resuming restarts both, so the clock never runs while paused or after a lost heart.",
-          "Constant ball speed: after a paddle hit, the new direction comes from sin and cos of the impact angle, and the speed is kept with Pythagoras.",
+          "Pause menu with Resume and Restart; pausing also stops the clock",
         ],
         performance:
-          "Measured in Chrome (headless, version 149) on a Linux desktop, in two runs of about 30 seconds of play: 59.5 FPS on average, median frame time 16.7 ms, and 1–2 of about 1,700 frames longer than 20 ms. Next step: move elements with transform and cache sizes instead of reading the layout every frame.",
-        gallery: {
-          "make-your-game/gameplay.webp": "Gameplay: bricks, ball and paddle, with time, XP and hearts above",
-          "make-your-game/game-over.webp": "Game over screen with a Restart button",
-          "make-your-game/how-to-play.webp": "How to Play window listing the controls",
-        },
+          "Measured in headless Chrome on a Linux desktop, about 30 seconds of play: 59.5 FPS on average, median frame time 16.7 ms.",
       },
       "01blog": {
         overview:
