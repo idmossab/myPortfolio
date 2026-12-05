@@ -101,9 +101,8 @@ const allZone01: Zone01Project[] = [
     title: "Social Network",
     initials: "SN",
     // Repo is private: no GitHub link until it is public.
-    // TODO: add the frontend framework (Next.js / Vue / Svelte…) to the stack.
-    stack: ["Go", "SQLite", "WebSockets", "Docker"],
-    logos: ["Go", "SQLite", "Docker"], // TODO: add the JS framework logo once known
+    stack: ["Go", "SQLite", "Next.js", "TypeScript", "WebSockets"],
+    logos: ["Go", "SQLite", "Next.js", "TypeScript"],
     // TODO: team size (number of people) — not stated yet.
     // TODO: your role on Social Network — add it as `role` in i18n.ts (engineering.items.social, EN + DE).
     cover: "social/cover.webp", // branded preview: has its own window frame
