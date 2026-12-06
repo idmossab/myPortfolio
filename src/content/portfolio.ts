@@ -98,7 +98,7 @@ const allZone01: Zone01Project[] = [
     id: "social",
     title: "Social Network",
     initials: "SN",
-    // Repo is private: no GitHub link until it is public.
+    repo: "https://github.com/idmossab/social",
     stack: ["Go", "SQLite", "Next.js", "TypeScript", "WebSockets"],
     logos: ["Go", "SQLite", "Next.js", "TypeScript"],
     // TODO: team size (number of people) — not stated yet.
