@@ -312,11 +312,11 @@ try {
         document.querySelector(".switcher.is-pinned") &&
         [...document.querySelectorAll(".switcher-tabs [role=tab]")]
           .map((t) => t.querySelector("strong").textContent)
-          .join() === "Wortsuche,Chrome extensions,AI content production,E-commerce" &&
+          .join() === "Mobile apps,Chrome extensions,AI content production,Websites" &&
         document.querySelector("[role=tablist]").getAttribute("aria-orientation") === "vertical" &&
         document.getElementById("project-tabpanel").getAttribute("aria-labelledby") ===
           document.querySelector("[role=tab][aria-selected=true]").id &&
-        !/TODO|limitation/i.test(document.getElementById("projects").textContent),
+        !/\bTODO\b|limitation/i.test(document.getElementById("projects").textContent),
     ),
     "Pinned switcher has four ARIA tabs and a labelled tabpanel",
   );
@@ -333,7 +333,7 @@ try {
     seen.push(await tabSelected());
   }
   check(
-    seen.join() === "Wortsuche,Chrome extensions,AI content production,E-commerce",
+    seen.join() === "Mobile apps,Chrome extensions,AI content production,Websites",
     "Scrolling through the section switches projects one by one",
   );
   check(
@@ -346,10 +346,10 @@ try {
   check(
     await page.eval(
       () =>
-        document.querySelectorAll(".funnel-visual li").length === 3 &&
-        document.querySelectorAll(".switcher-stage .chip").length === 2,
+        document.querySelector(".switcher-stage .soon-visual-text")?.textContent === "Coming soon" &&
+        !document.querySelector(".switcher-stage img, .switcher-stage .chip"),
     ),
-    "E-commerce shows the Ad, Message, Order funnel and its two chips",
+    "Websites shows an honest coming-soon card: no screenshots, no chips",
   );
   await click(page, ".switcher-tab:nth-child(3)");
   await sleep(1800);
@@ -1103,7 +1103,7 @@ try {
       document.querySelectorAll(".switcher-tab")[3].click();
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       return (
-        document.querySelector(".switcher-copy h3").textContent === "E-commerce campaigns" &&
+        document.querySelector(".switcher-copy h3").textContent === "Websites" &&
         document.getAnimations().filter((a) => a.playState === "running").length === 0
       );
     }),
@@ -1230,19 +1230,18 @@ try {
         head.includes("Built at Zone01 Oujda") &&
         [...document.querySelectorAll(".z-side button")].map((b) => b.getAttribute("aria-label")).join() ===
           "Previous project,Next project" &&
-        cards.map(title).join() === "Social Network,01Blog,Seamstress,LocalServer,0-shell,Make Your Game,lem-in" &&
-        cards.map((c) => c.querySelector(".z-number").textContent).join() === "2.1,2.2,2.3,2.4,2.5,2.6,2.7" &&
+        cards.map(title).join() === "Social Network,01Blog,Seamstress,LocalServer,0-shell,Make Your Game,Mini Framework,lem-in" &&
+        cards.map((c) => c.querySelector(".z-number").textContent).join() === "2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8" &&
         cards.map((c) => c.querySelector(".z-category").textContent).join("|") ===
-          "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game|Algorithms · Go" &&
+          "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game|Front end · JavaScript|Algorithms · Go" &&
         cards.every((c) => c.querySelector(".z-open").getAttribute("aria-label") === "Details: " + title(c)) &&
         team.join() === "Social Network,LocalServer,0-shell" &&
-        cards.filter((c) => c.querySelector(".z-github")).length === 6 &&
-        !cards[0].querySelector(".z-github") &&
+        cards.filter((c) => c.querySelector(".z-github")).length === 8 &&
         cards[2].querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/ux/seamstress/cover.webp" &&
         cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&
         !/fork|execve|pipes?\b/i.test(text) &&
         document.querySelector(".z-more").href === "https://github.com/idmossab" &&
-        document.querySelectorAll(".z-dots button").length === 7 &&
+        document.querySelectorAll(".z-dots button").length === 8 &&
         document.querySelector(".z-dots [aria-current]") === document.querySelector(".z-dots button") &&
         document.querySelector(".z-side.is-prev button").disabled &&
         document.querySelector(".z-track").classList.contains("is-entered") &&
@@ -1259,7 +1258,7 @@ try {
       const tiles = [...document.querySelectorAll(".z-tile")];
       return (
         rows.join(" | ") ===
-          "Go SQLite Docker | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust | JavaScript HTML5 CSS3 | Go" &&
+          "Go SQLite Next.js TypeScript | Spring Boot Angular PostgreSQL Java | Figma Miro | Java [NIO] [HTTP] | Rust | JavaScript HTML5 CSS3 | JavaScript HTML5 CSS3 | Go" &&
         tiles.every((li) => li.title && li.getBoundingClientRect().width === 44 && getComputedStyle(li).borderRadius === "12px") &&
         [...document.querySelectorAll(".z-tile img, .z-tile svg")].every((el) => el.getBoundingClientRect().width === 26) &&
         [...document.querySelectorAll(".z-tile img")].every((img) => img.complete && img.naturalWidth) &&
@@ -1444,18 +1443,16 @@ try {
       const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
       return (
         panel.open &&
-        heads.join() === "Context,Persona,Problem statement,Ideation,Solution,Usability test" &&
-        [...document.querySelectorAll(".zone01-panel img, .z-card img")].every((i) => i.complete && i.naturalWidth) &&
-        panel.querySelectorAll(".cs-screens img").length === 4 &&
-        panel.querySelectorAll(".panel-block:last-child .cs-numbered li").length === 5 &&
+        heads.join() === "Overview,User flow,Key features,Usability test" &&
+        [...document.querySelectorAll(".z-card img")].every((i) => i.complete && i.naturalWidth) &&
+        !panel.querySelector("img") &&
         text.includes("5 of 5 participants completed the order.") &&
-        text.includes("Key learnings") &&
         !/students learned|Sarah|marketing specialist|Idbenkellal/i.test(text + document.querySelector(".zone01").textContent) &&
         links.join() ===
           "https://github.com/idmossab/seamstress,https://www.figma.com/board/59LKDF1IrCMnfB3WnQnCkQ/Untitled?node-id=1-2&t=A2wa5m72gJfTVxXJ-1"
       );
     }),
-    "Seamstress card opens the full case study: images load, 4 screens, 5 learnings, no Sarah/student wording/file names",
+    "Seamstress card opens the short case study: no photos, test result, links, no Sarah/student wording/file names",
   );
   await escape(zSub);
   await sleep(450);
@@ -1488,18 +1485,16 @@ try {
       const panel = document.querySelector(".zone01-panel");
       const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
       const text = panel.textContent;
-      const shots = [...panel.querySelectorAll(".screenshot-gallery img")];
       return (
-        heads.join() === "Overview,Architecture,Tech stack,Key features,Technical challenges,Performance,Screenshots,Links" &&
-        panel.querySelectorAll(".arch-diagram li").length === 6 &&
-        shots.length === 3 &&
-        shots.every((i) => i.complete && i.naturalWidth && i.alt) &&
+        heads.join() === "Overview,Architecture,Tech stack,Key features,Performance,Links" &&
+        panel.querySelectorAll(".arch-diagram li").length === 5 &&
+        !panel.querySelector("img") &&
         text.includes("59.5 FPS") &&
         !text.includes("store listings") &&
         !/transform instead|layout thrashing|canvas-based/i.test(text)
       );
     }),
-    "Make Your Game panel: overview, architecture + diagram, features, challenges, measured performance, 3 screenshots, links",
+    "Make Your Game panel: overview, architecture + diagram, features, measured performance, links, no screenshots",
   );
   await escape(zSub);
   await sleep(450);

@@ -78,7 +78,7 @@ export const links = {
 export const portrait = { src: "/media/profile.png", width: 1254, height: 1254 };
 
 // Zone01 Oujda projects, in carousel order. Texts per language live in i18n.ts (zone01, engineering, caseStudy).
-export type Zone01Id = "social" | "01blog" | "seamstress" | "java-localserver" | "0-shell" | "make-your-game" | "lem-in";
+export type Zone01Id = "social" | "01blog" | "seamstress" | "java-localserver" | "0-shell" | "make-your-game" | "mini-framework" | "lem-in";
 export type EngineeringId = Exclude<Zone01Id, "seamstress">;
 export type Zone01Project = {
   id: Zone01Id;
@@ -154,6 +154,16 @@ const allZone01: Zone01Project[] = [
     cover: "make-your-game/home.webp", // branded preview: has its own window frame
     stack: ["JavaScript", "DOM", "CSS"],
     logos: ["JavaScript", "HTML5", "CSS3"],
+    team: false,
+  },
+  {
+    id: "mini-framework",
+    title: "Mini Framework",
+    initials: "MF",
+    repo: "https://github.com/idmossab/-mini-framework",
+    stack: ["JavaScript", "Virtual DOM", "Router", "State"],
+    logos: ["JavaScript", "HTML5", "CSS3"],
+    cover: "mini-framework/cover.webp", // branded preview: has its own window frame
     team: false,
   },
   {

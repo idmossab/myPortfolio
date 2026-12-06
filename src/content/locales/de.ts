@@ -341,6 +341,11 @@ export const de: Dictionary = {
       "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server von Grund auf, nur mit java.nio: ein Thread, Sessions und CGI." },
       "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen, Behandlung von Anführungszeichen und Pfaderweiterung." },
       "make-your-game": { category: "Frontend · Spiel", line: "Brick-Breaker-Spiel in reinem JavaScript und DOM, ohne Canvas oder Frameworks." },
+      "mini-framework": {
+        category: "Frontend · JavaScript",
+        line: "Mein eigenes JavaScript-Framework mit virtuellem DOM, Routing, State und Events, dazu eine damit gebaute TodoMVC.",
+        alt: "Cover des Projekts Mini Framework mit seiner TodoMVC",
+      },
       "lem-in": {
         category: "Algorithmen · Go",
         line: "Bringt eine Ameisenkolonie in möglichst wenigen Zügen durch einen Graphen, von kleinen Karten bis zu 23.200 Räumen.",
@@ -383,6 +388,21 @@ export const de: Dictionary = {
     gallery: "Screenshots",
     galleryNote: "Screenshots des Spiels. Zum Vergrößern auswählen.",
     items: {
+      "mini-framework": {
+        overview:
+          "Ein kleines Framework, von Grund auf in reinem JavaScript geschrieben, ohne Bibliotheken. Die App beschreibt die Seite als Objekte, und das Framework aktualisiert das echte DOM.",
+        architecture:
+          "Vier Teile, jeder in einer eigenen Datei. VNode beschreibt ein Element als Objekt: Tag, Attribute und Kinder. VDOMManager hält den einen App-State; jedes setState rendert die App neu, und ein Diff ändert im echten DOM nur, was sich geändert hat. Router führt für jede Hash-Route (#/, #/active, ...) eine Funktion aus. EventRegistry ruft Funktionen über eine ID auf: ein Element trägt data-on<event>=\"<id>\", und ein Handler pro Event-Typ auf document findet es.",
+        diagram: ["App(state)", "VNode-Baum", "Diff", "Echtes DOM"],
+        features: [
+          "Elemente, Attribute und Verschachtelung als Objekte beschrieben",
+          "Diff, der nur ändert, was sich geändert hat, sodass ein Eingabefeld beim Tippen den Fokus behält",
+          "Ein globaler State; setState rendert die App neu",
+          "Hash-Routing mit Zurück/Vor und einer 404-Seite",
+          "Events über IDs (Klick, Doppelklick, Tasten, Eingabe, Blur, Scroll), ohne addEventListener in der App",
+          "TodoMVC mit demselben Verhalten und denselben Klassen wie die offizielle, gespeichert in localStorage",
+        ],
+      },
       "make-your-game": {
         overview:
           "Ein Brick-Breaker-Spiel aus reinem JavaScript und DOM-Elementen: ohne Canvas, ohne Framework, mit der Tastatur gespielt und mit dem Ziel von 60 FPS.",

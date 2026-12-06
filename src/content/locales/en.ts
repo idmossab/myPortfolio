@@ -366,6 +366,11 @@ export const en = {
       "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server written from scratch with java.nio only: one thread, sessions and CGI." },
       "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands, quote handling and path expansion." },
       "make-your-game": { category: "Front end · Game", line: "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." },
+      "mini-framework": {
+        category: "Front end · JavaScript",
+        line: "My own JavaScript framework with a virtual DOM, routing, state and events, plus a TodoMVC built with it.",
+        alt: "Cover of the Mini Framework project with its TodoMVC",
+      },
       "lem-in": {
         category: "Algorithms · Go",
         line: "Moves a colony of ants through a graph in as few turns as possible, from small maps to 23,200 rooms.",
@@ -408,6 +413,21 @@ export const en = {
     gallery: "Screenshots",
     galleryNote: "Screenshots of the game. Select to enlarge.",
     items: {
+      "mini-framework": {
+        overview:
+          "A small framework written from scratch in plain JavaScript, with no libraries. The app describes the page as objects, and the framework updates the real DOM.",
+        architecture:
+          "Four parts, each in its own file. VNode describes an element as an object: tag, attributes and children. VDOMManager holds the one app state; every setState renders the app again, and a diff updates only what changed in the real DOM. Router runs a function for each hash route (#/, #/active, ...). EventRegistry calls functions by id: an element carries data-on<event>=\"<id>\", and one handler per event type on document finds it.",
+        diagram: ["App(state)", "VNode tree", "Diff", "Real DOM"],
+        features: [
+          "Elements, attributes and nesting described as objects",
+          "Diff that touches only what changed, so typing in an input keeps its focus",
+          "One global state; setState renders the app again",
+          "Hash routing with Back/Forward and a 404 page",
+          "Events by id (click, double-click, keys, input, blur, scroll), without addEventListener in the app",
+          "TodoMVC with the same behavior and classes as the official one, saved in localStorage",
+        ],
+      },
       "make-your-game": {
         overview:
           "A Brick Breaker game in plain JavaScript and DOM elements: no canvas, no framework, played with the keyboard and aiming for 60 FPS.",
