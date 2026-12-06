@@ -68,14 +68,12 @@ export type Language = { name: string; level: string; bar: number };
 // Language-neutral facts shared by both translations (see i18n.ts).
 export const links = {
   play: "https://play.google.com/store/apps/details?id=com.idmossab.wortsuche",
-  wortsuchePrivacy: "https://github.com/idmossab/wortsuche-privacy",
   inspectorStore: "https://chromewebstore.google.com/detail/smart-error-inspector/moogpbllhkfjegcnhnjidbijgjgahaod",
   inspectorGithub: "https://github.com/idmossab/Smart-Error-Inspector",
   radioStore: "https://chromewebstore.google.com/detail/auto-radio-button/mgcpdmfbjnfhaglmghdehpdlndcihkjo",
   radioGithub: "https://github.com/idmossab/Auto-Radio-Button",
   prayerStore: "https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne",
   prayerGithub: "https://github.com/idmossab/Prayer-Location",
-  prayerPrivacy: "https://github.com/idmossab/prayer-timer-privacy",
 };
 export const portrait = { src: "/media/profile.png", width: 1254, height: 1254 };
 

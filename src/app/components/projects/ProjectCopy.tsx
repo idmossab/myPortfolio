@@ -54,10 +54,13 @@ export function ProjectCopy({
       <motion.div variants={line}>
         <ProjectLinks links={current.links} />
       </motion.div>
-      <motion.button className="case-details" variants={line} onClick={() => onOpen(project)}>
-        {ui.details}
-        <ArrowRight size={18} aria-hidden="true" />
-      </motion.button>
+      {/* No details button for a placeholder with nothing more to show (Websites, for now). */}
+      {project.entries.some((e) => e.built.length || e.shots.length) && (
+        <motion.button className="case-details" variants={line} onClick={() => onOpen(project)}>
+          {ui.details}
+          <ArrowRight size={18} aria-hidden="true" />
+        </motion.button>
+      )}
     </motion.div>
   );
 }

@@ -196,7 +196,6 @@ export const en = {
           result: "Released on Google Play. GEO optimization ongoing.",
           links: [
             { label: "Get it on Google Play", href: links.play, kind: "play" },
-            { label: "Privacy policy", href: links.wortsuchePrivacy },
           ],
           shots: [
             phone(2, "Wortsuche home screen with the level choice, A1 to B2"),
@@ -271,7 +270,6 @@ export const en = {
           links: [
             { label: "Chrome Web Store", href: links.prayerStore, kind: "store" },
             { label: "GitHub", href: links.prayerGithub, kind: "github" },
-            { label: "Privacy policy", href: links.prayerPrivacy },
           ],
           shots: [
             browser("prayer-timer/screen-1.webp", "Prayer Timer popup with today's prayer times in Arabic for Oujda, Morocco"),

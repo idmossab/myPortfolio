@@ -172,7 +172,6 @@ export const de: Dictionary = {
           links: [
             // The badge image itself is Google's English badge, so its alt text stays English.
             { label: "Get it on Google Play", href: links.play, kind: "play" },
-            { label: "Datenschutzerklärung", href: links.wortsuchePrivacy },
           ],
           shots: [
             phone(2, "Startbildschirm von Wortsuche mit der Niveauauswahl A1 bis B2"),
@@ -247,7 +246,6 @@ export const de: Dictionary = {
           links: [
             { label: "Chrome Web Store", href: links.prayerStore, kind: "store" },
             { label: "GitHub", href: links.prayerGithub, kind: "github" },
-            { label: "Datenschutzerklärung", href: links.prayerPrivacy },
           ],
           shots: [
             browser("prayer-timer/screen-1.webp", "Pop-up von Prayer Timer mit den heutigen Gebetszeiten auf Arabisch für Oujda, Marokko"),
