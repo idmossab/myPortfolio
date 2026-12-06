@@ -1235,7 +1235,7 @@ try {
         cards.map((c) => c.querySelector(".z-category").textContent).join("|") ===
           "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game|Front end · JavaScript|Algorithms · Go" &&
         cards.every((c) => c.querySelector(".z-open").getAttribute("aria-label") === "Details: " + title(c)) &&
-        team.join() === "Social Network,LocalServer,0-shell" &&
+        team.join() === "Social Network,LocalServer,0-shell,Mini Framework" &&
         cards.filter((c) => c.querySelector(".z-github")).length === 8 &&
         cards[2].querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/ux/seamstress/cover.webp" &&
         cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&

@@ -164,7 +164,7 @@ const allZone01: Zone01Project[] = [
     stack: ["JavaScript", "Virtual DOM", "Router", "State"],
     logos: ["JavaScript", "HTML5", "CSS3"],
     cover: "mini-framework/cover.webp", // branded preview: has its own window frame
-    team: false,
+    team: true,
   },
   {
     id: "lem-in",
