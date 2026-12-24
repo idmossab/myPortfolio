@@ -341,7 +341,7 @@ export const de: Dictionary = {
         category: "UX-Design · Fallstudie",
         line: "Smartes Bestellformular für ein Ein-Personen-Bademodenlabel: Recherche, Persona, User Flow, Prototyp und ein Usability-Test mit 5 Teilnehmerinnen.",
       },
-      "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server von Grund auf, nur mit java.nio: ein Thread, Sessions und CGI." },
+      "java-localserver": { category: "Backend · Netzwerk", line: "HTTP/1.1-Server von Grund auf, nur mit java.nio: ein Thread, Sessions und CGI.", alt: "Titelbild des Projekts LocalServer: eine curl-Anfrage, beantwortet von einem Python-CGI-Skript, daneben die Event-Loop mit einem Thread" },
       "0-shell": { category: "Systeme · Rust", line: "Unix-ähnliche Shell in Rust mit eigenen eingebauten Befehlen, Behandlung von Anführungszeichen und Pfaderweiterung." },
       "make-your-game": { category: "Frontend · Spiel", line: "Brick-Breaker-Spiel in reinem JavaScript und DOM, ohne Canvas oder Frameworks." },
       "mini-framework": {

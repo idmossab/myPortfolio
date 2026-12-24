@@ -27,6 +27,8 @@ export function About() {
           <img
             className="about-portrait"
             src={portrait.src}
+            srcSet={portrait.srcSet}
+            sizes="(max-width: 767px) 110px, 40vw"
             alt={about.portraitAlt}
             width={portrait.width}
             height={portrait.height}

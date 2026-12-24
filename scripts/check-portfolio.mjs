@@ -132,7 +132,9 @@ try {
       ).length,
       longHeadings: [...document.querySelectorAll("h1,h2")]
         .filter(
+          // Phone step rows are tall tap targets, not wrapped text.
           (e) =>
+            !e.querySelector("button") &&
             e.getBoundingClientRect().height >
             parseFloat(getComputedStyle(e).lineHeight) * 2.15,
         )
@@ -232,7 +234,7 @@ try {
       );
       check(
         state.brokenImages.length === 0,
-        `Visible image assets load in ${id} at ${width}px`,
+        `Visible image assets load in ${id} at ${width}px: ${state.brokenImages.join().slice(0, 200)}`,
       );
       await page.screenshot({ path: `${output}/${width}-${id}.jpg` });
     }
@@ -534,9 +536,7 @@ try {
   );
   check(
     await page.eval(() => {
-      const values = [...document.querySelectorAll(".stats-row dd")].map((d) =>
-        d.getAttribute("aria-label"),
-      );
+      const values = [...document.querySelectorAll(".stats-row dd .contact-sr-only")].map((d) => d.textContent);
       return values.join() === "2 M+,3,1,2 yrs";
     }),
     "Stats row settles on the real numbers",
@@ -816,10 +816,11 @@ try {
     await aboutPage.eval(
       () =>
         getComputedStyle(document.querySelector(".about-identity-card")).position === "static" &&
-        getComputedStyle(document.querySelector(".path-stops")).overflowX === "auto" &&
+        document.querySelectorAll(".path-timeline .path-step").length === 5 &&
+        document.querySelectorAll(".path-step[aria-expanded=true]").length === 1 &&
         document.documentElement.scrollWidth <= innerWidth,
     ),
-    "On phones the card is on top (not sticky) and the path is a scrolling chip row",
+    "On phones the card is on top (not sticky) and the path is a vertical timeline with one open step",
   );
   const bar = await browser.newPage({ width: 1440, height: 900 });
   await bar.goto(url, { settleMs: 1200 });
@@ -829,11 +830,11 @@ try {
       const header = document.querySelector(".site-header");
       return {
         x: d.left + d.width / 2,
-        links: [...document.querySelectorAll("nav a")].map((a) => {
+        links: [...document.querySelectorAll("nav > a")].map((a) => {
           const r = a.getBoundingClientRect();
           return r.left + r.width / 2;
         }),
-        active: document.querySelector("nav [aria-current]")?.textContent.trim(),
+        active: document.querySelector("nav [aria-current] .nav-label")?.firstChild.textContent,
         scrolled: header.classList.contains("is-scrolled"),
         glass: getComputedStyle(header, "::after").opacity,
         headerTop: header.getBoundingClientRect().top,
@@ -911,19 +912,19 @@ try {
   await sleep(500);
   check(
     await bar.eval(() => {
-      const links = [...document.querySelectorAll("nav a")];
+      const links = [...document.querySelectorAll("nav > a")];
       const current = document.querySelector("nav [aria-current]");
       return (
         getComputedStyle(document.querySelector("nav")).visibility === "visible" &&
         links.every((a) => a.getBoundingClientRect().width > innerWidth - 60) &&
         getComputedStyle(current, "::before").content === '""' &&
         getComputedStyle(current, "::before").borderRadius === "50%" &&
-        getComputedStyle(links[0]).fontSize === "18px" &&
-        getComputedStyle(document.querySelector(".nav-lang-mobile")).display === "flex" &&
-        getComputedStyle(document.querySelector(".menu-icon svg:last-child")).opacity === "1"
+        getComputedStyle(links[0].querySelector(".nav-label")).fontSize === "26px" &&
+        document.querySelector(".nav-talk").getBoundingClientRect().height >= 44 &&
+        document.querySelectorAll(".nav-footer a").length === 4
       );
     }),
-    "Phone menu opens full width, stacked (18px), black hole dot on the active link, language switch at the bottom",
+    "Phone menu opens full width, stacked (26px), black hole dot on the active link, Let's talk and social icons at the bottom",
   );
   const lang = await browser.newPage({ width: 1440, height: 900 });
   await lang.goto(url, { settleMs: 1000 });
@@ -931,6 +932,14 @@ try {
     await lang.eval(() => document.documentElement.lang === "en" && document.title.includes("Digital Product Builder")),
     "English is the default for an English browser",
   );
+  await lang.goto(`${url}?lang=de`, { settleMs: 800 });
+  await click(lang, '.header-actions .lang-toggle button[lang="en"]');
+  await lang.goto(await lang.eval(() => location.href), { settleMs: 800 });
+  check(
+    await lang.eval(() => document.documentElement.lang === "en"),
+    "A language chosen on a ?lang= link survives a reload",
+  );
+  await lang.goto(url, { settleMs: 800 });
   await click(lang, '.header-actions .lang-toggle button[lang="de"]');
   await sleep(600);
   check(
@@ -1057,7 +1066,7 @@ try {
   check(
     await calm.eval(
       () =>
-        [...document.querySelectorAll(".stats-row dd > span")]
+        [...document.querySelectorAll(".stats-row dd > span:not(.contact-sr-only)")]
           .map((e) => e.textContent)
           .join() === "2,3,1,2",
     ),
@@ -1087,11 +1096,10 @@ try {
     await calm.eval(
       () =>
         !document.querySelector(".switcher-scroller") &&
-        document.querySelectorAll(".swipe-card").length === 4 &&
-        document.querySelectorAll(".swipe-dots button").length === 4 &&
-        document.querySelectorAll(".swipe-card .chips.is-row").length === 4,
+        document.querySelectorAll(".mcard").length === 4 &&
+        document.querySelectorAll(".mcard .chips.is-row").length === 3, // Websites has no chips
     ),
-    "Under 900px projects are swipe cards with dots, chips in a row, no pinning",
+    "Phones show projects as swipeable cards with chips in a row, no pinning",
   );
   const calmDesktop = await browser.newPage({ width: 1440, height: 900, reducedMotion: true });
   await calmDesktop.goto(url, { settleMs: 800 });
@@ -1147,8 +1155,8 @@ try {
     ),
     "First keyboard stop exposes Skip to content",
   );
-  await press(keyboard, "Tab", "Tab", 9);
-  await press(keyboard, "Tab", "Tab", 9);
+  // Home link, EN, DE, then the menu button.
+  for (let i = 0; i < 4; i++) await press(keyboard, "Tab", "Tab", 9);
   check(
     await keyboard.eval(() =>
       document.activeElement.classList.contains("menu-toggle"),
@@ -1164,14 +1172,13 @@ try {
     ),
     "Keyboard Enter opens mobile navigation",
   );
-  await press(keyboard, "Tab", "Tab", 9, 8);
-  const lastInMenu = await keyboard.eval(() => document.activeElement.getAttribute("lang"));
-  await press(keyboard, "Tab", "Tab", 9, 8);
-  await press(keyboard, "Tab", "Tab", 9, 8);
+  await press(keyboard, "Tab", "Tab", 9);
+  const firstInMenu = await keyboard.eval(() => document.activeElement.getAttribute("href"));
+  for (let i = 0; i < 3; i++) await press(keyboard, "Tab", "Tab", 9);
   check(
-    lastInMenu === "de" &&
+    firstInMenu === "#home" &&
       (await keyboard.eval(() => document.activeElement.getAttribute("href") === "#contact")),
-    "Expanded navigation links and the language switch are reachable by keyboard",
+    "Tab goes from the menu button into the open menu and through its links",
   );
   await escape(keyboard);
   check(
@@ -1184,7 +1191,7 @@ try {
     "Keyboard Escape returns to the menu control",
   );
   await press(keyboard, "Enter", "Enter", 13);
-  for (let i = 0; i < 3; i++) await press(keyboard, "Tab", "Tab", 9, 8); // DE, EN, then Contact
+  for (let i = 0; i < 4; i++) await press(keyboard, "Tab", "Tab", 9); // Home, Projects, About, Contact
   await press(keyboard, "Enter", "Enter", 13);
   await sleep(1000);
   check(
@@ -1209,7 +1216,7 @@ try {
         at("switcher") > -1 &&
         at("switcher") < at("zone01") &&
         !document.querySelector(".case-study, .engineering, .eng-card, .cs-card") &&
-        document.querySelectorAll(".navigation a").length === 4 &&
+        document.querySelectorAll(".navigation > a").length === 4 &&
         document.querySelectorAll(".switcher-tab").length === 4
       );
     }),
@@ -1379,9 +1386,9 @@ try {
       return (
         panel.open &&
         panel.querySelector("h2").textContent === "01Blog" &&
-        heads.join() === "Architecture,Tech stack,Key features,Links" &&
+        heads.join() === "Overview,Architecture,Tech stack,Key features,Links" &&
         panel.querySelectorAll(".arch-diagram li").length >= 3 &&
-        panel.querySelectorAll(".entry-built li").length === 5 &&
+        panel.querySelectorAll(".entry-built li").length === 6 &&
         document.activeElement.className === "dialog-close"
       );
     }),
@@ -1423,9 +1430,13 @@ try {
     await zSub.eval(() => {
       const panel = document.querySelector(".zone01-panel");
       const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
-      return panel.open && heads.join() === "Architecture,Tech stack,Key features" && !panel.querySelector("a[href*=github]");
+      return (
+        panel.open &&
+        heads.join() === "Overview,Architecture,Tech stack,Key features,Security,Links" &&
+        !!panel.querySelector('a[href="https://github.com/idmossab/social"]')
+      );
     }),
-    "Social Network panel shows no role or GitHub link until they exist",
+    "Social Network panel links its repo and shows no role until one is written",
   );
   await escape(zSub);
   await sleep(450);
@@ -1503,11 +1514,11 @@ try {
       const card = [...document.querySelectorAll(".z-card")].find((c) => c.querySelector(".z-open").textContent === "lem-in");
       return (
         card.querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/engineering/lem-in/cover.webp" &&
-        card.querySelector(".z-number").textContent === "2.7" &&
+        card.querySelector(".z-number").textContent === "2.8" &&
         !card.querySelector(".z-team")
       );
     }),
-    "lem-in card: 2.7, branded 16:9 preview, solo",
+    "lem-in card: 2.8, branded 16:9 preview, solo",
   );
   await zSub.eval(() => [...document.querySelectorAll(".z-open")].find((b) => b.textContent === "lem-in").click());
   await sleep(500);
@@ -1560,7 +1571,7 @@ try {
         return (
           el.matches(":hover") &&
           getComputedStyle(el).transform === "none" &&
-          getComputedStyle(el.querySelector(".z-window")).transform === "none" &&
+          getComputedStyle(el.querySelector(".z-shot img")).transform === "none" &&
           getComputedStyle(el).opacity === "1"
         );
       })),

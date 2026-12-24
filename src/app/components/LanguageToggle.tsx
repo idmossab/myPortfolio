@@ -21,7 +21,7 @@ export function LanguageToggle() {
           )}
           <button
             lang={option.code}
-            aria-label={option.name}
+            aria-label={`${option.label} – ${option.name}`}
             aria-pressed={lang === option.code}
             onClick={() => setLang(option.code)}
           >

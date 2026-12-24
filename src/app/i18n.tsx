@@ -35,6 +35,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       /* storage blocked: the choice lasts for this visit only */
     }
+    // A shared ?lang= link would otherwise win over this choice on the next reload.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", next);
+      window.history.replaceState(null, "", url);
+    }
     // Brief crossfade of the page text (CSS; skipped with reduced motion).
     const root = document.documentElement;
     root.classList.remove("lang-switching");

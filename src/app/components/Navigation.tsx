@@ -130,6 +130,11 @@ export function Navigation() {
         setOpen(false);
         toggle.current?.focus({ preventScroll: true }); // focusing the sticky header would scroll the page
       }
+      // The button comes after the links in the page, so a plain Tab would skip the menu it just opened.
+      if (event.key === "Tab" && !event.shiftKey && document.activeElement === toggle.current) {
+        event.preventDefault();
+        navRef.current?.querySelector("a")?.focus({ preventScroll: true });
+      }
     };
     const resize = () => {
       if (innerWidth >= 768) setOpen(false);
@@ -156,7 +161,7 @@ export function Navigation() {
         </span>
         <span className="brand-name">
           {profile.name.split(" ").map((part) => (
-            <span key={part}>{part}</span>
+            <span key={part}>{part} </span>
           ))}
         </span>
       </a>

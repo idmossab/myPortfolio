@@ -2,14 +2,14 @@ import { ArrowUpRight, Check, Github } from "lucide-react";
 import type { ProjectEntry, ProjectLink } from "../../content/portfolio";
 import { useI18n } from "../i18n";
 
-export function EntryFacts({ entry }: { entry: ProjectEntry }) {
+export function EntryFacts({ entry, headingLevel = 4 }: { entry: ProjectEntry; headingLevel?: number }) {
   const ui = useI18n().t.ui.projects;
   return (
     <div className="entry-facts">
       <p className="entry-problem">{entry.problem}</p>
       {entry.built.length > 0 && (
         <>
-          <h4>{ui.built}</h4>
+          <h4 aria-level={headingLevel}>{ui.built}</h4>
           <ul className="entry-built">
             {entry.built.map((item) => (
               <li key={item}>
@@ -22,7 +22,7 @@ export function EntryFacts({ entry }: { entry: ProjectEntry }) {
       )}
       {entry.result && (
         <>
-          <h4>{ui.result}</h4>
+          <h4 aria-level={headingLevel}>{ui.result}</h4>
           <p className="entry-result">{entry.result}</p>
         </>
       )}

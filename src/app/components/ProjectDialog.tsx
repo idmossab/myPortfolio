@@ -28,7 +28,7 @@ export function ProjectDialog({
           {project.entries.map((entry) => (
             <section className="panel-entry" key={entry.name} aria-label={entry.name}>
               {project.entries.length > 1 && <h3>{entry.name}</h3>}
-              <EntryFacts entry={entry} />
+              <EntryFacts entry={entry} headingLevel={project.entries.length > 1 ? 4 : 3} />
               <ProjectLinks links={entry.links} />
               {entry.shots.length > 0 && (
                 <ProductScreenshots

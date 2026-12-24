@@ -10,6 +10,7 @@ export function Chips({ chips, still = false }: { chips: Chip[]; still?: boolean
   const v = useI18n().t.ui.visuals;
   const reduce = useReducedMotion();
   const animated = !still && !reduce;
+  if (!chips.length) return null;
   return (
     <motion.ul
       className={still ? "chips is-row" : "chips"}

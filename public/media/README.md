@@ -49,6 +49,12 @@ The Inspector preview uses a CSS crop of its original screenshot; the detail
 gallery retains the original image files.
 
 
+The page loads the WebP copies (`ribbon-sculpture.webp`, `ribbon-sculpture-800.webp`),
+made from the PNG with ImageMagick. `profile.webp` and `profile-330.webp` come from
+`profile.png` the same way. `share.jpg` is the 1200×630 link-preview image (headline
+plus ribbon) named in `index.html`. Re-export these when an original changes.
+
+
 ## Wortsuche (wortsuche/)
 
 Retrieved 18 November 2026 from Mossab's own Google Play listing, "Wortsuche –

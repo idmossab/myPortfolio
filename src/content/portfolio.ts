@@ -76,7 +76,12 @@ export const links = {
   prayerStore: "https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne",
   prayerGithub: "https://github.com/idmossab/Prayer-Location",
 };
-export const portrait = { src: "/media/profile.png", width: 1254, height: 1254 };
+export const portrait = {
+  src: "/media/profile.webp",
+  srcSet: "/media/profile-330.webp 330w, /media/profile.webp 1100w",
+  width: 1100,
+  height: 1100,
+};
 
 // Zone01 Oujda projects, in carousel order. Texts per language live in i18n.ts (zone01, engineering, caseStudy).
 export type Zone01Id = "social" | "01blog" | "seamstress" | "java-localserver" | "0-shell" | "make-your-game" | "mini-framework" | "lem-in";

@@ -76,7 +76,8 @@ export function Hero() {
           {home.stats.map((stat) => (
             <div key={stat.label}>
               <dt>{stat.label}</dt>
-              <dd aria-label={`${stat.value}${stat.unit ? ` ${stat.unit}` : ""}`}>
+              <dd>
+                <span className="contact-sr-only">{`${stat.value}${stat.unit ? ` ${stat.unit}` : ""}`}</span>
                 <CountUp value={stat.value} />
                 {stat.unit && <small aria-hidden="true">{stat.unit}</small>}
               </dd>

@@ -366,7 +366,7 @@ export const en = {
         category: "UX design · Case study",
         line: "Smart order form for a one-person swimwear business: research, persona, user flow, prototype and a usability test with 5 participants.",
       },
-      "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server written from scratch with java.nio only: one thread, sessions and CGI." },
+      "java-localserver": { category: "Backend · Networking", line: "HTTP/1.1 server written from scratch with java.nio only: one thread, sessions and CGI.", alt: "Cover of the LocalServer project: a curl request answered by a Python CGI script, next to the single-thread event loop" },
       "0-shell": { category: "Systems · Rust", line: "Unix-like shell in Rust with its own built-in commands, quote handling and path expansion." },
       "make-your-game": { category: "Front end · Game", line: "Brick Breaker game in plain JavaScript and DOM, without canvas or frameworks." },
       "mini-framework": {

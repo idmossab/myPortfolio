@@ -21,7 +21,7 @@ export function StatsVisual() {
         <Eye size={16} aria-hidden="true" />
         {v.statsLabel}
       </p>
-      <p className="stats-visual-value" aria-label={v.statsValue}>
+      <p className="stats-visual-value" role="img" aria-label={v.statsValue}>
         <CountUp value={2} />
         <small aria-hidden="true">{v.statsUnit}</small>
       </p>
