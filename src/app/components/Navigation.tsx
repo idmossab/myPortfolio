@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useSpring } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { LanguageToggle } from "./LanguageToggle";
 import { SocialLinks } from "./about/SocialLinks";
@@ -128,7 +128,7 @@ export function Navigation() {
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        toggle.current?.focus();
+        toggle.current?.focus({ preventScroll: true }); // focusing the sticky header would scroll the page
       }
     };
     const resize = () => {
@@ -182,13 +182,20 @@ export function Navigation() {
               refresh.current();
             }}
           >
-            {label}
+            {/* Phone menu only: number, short line and arrow (hidden on desktop). */}
+            <span className="nav-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span className="nav-label">
+              {label}
+              <span className="nav-hint">{labels.hints[i]}</span>
+            </span>
+            <ArrowRight className="nav-arrow" size={18} aria-hidden="true" />
           </a>
         ))}
-        {/* Phone menu only: contact at the bottom. */}
+        {/* Phone menu only: "Let's talk" and the social icons at the bottom. */}
         <div className="nav-footer">
-          <a className="nav-email" href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>
-            {profile.email}
+          <a className="nav-talk" href="#contact" onClick={() => setOpen(false)}>
+            {labels.letsTalk}
+            <ArrowUpRight size={20} aria-hidden="true" />
           </a>
           <SocialLinks />
         </div>
@@ -213,6 +220,8 @@ export function Navigation() {
           </span>
         </a>
       </div>
+      {/* Phone menu: the dimmed page below the panel; a tap closes the menu. */}
+      {open && <div className="nav-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />}
       <button
         className="menu-toggle"
         ref={toggle}

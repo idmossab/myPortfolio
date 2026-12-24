@@ -40,6 +40,7 @@ export const en = {
     skip: "Skip to content",
     nav: {
       links: ["Home", "Projects", "About", "Contact"],
+      hints: ["Start here", "Products and Zone01 work", "My path and CV", "Open to work"],
       home: (name: string) => `${name}, Home`,
       main: "Main navigation",
       open: "Open navigation",

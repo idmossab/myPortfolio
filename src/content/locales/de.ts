@@ -17,6 +17,7 @@ export const de: Dictionary = {
     skip: "Zum Inhalt springen",
     nav: {
       links: ["Start", "Projekte", "Über mich", "Kontakt"],
+      hints: ["Zum Anfang", "Produkte und Zone01-Projekte", "Mein Weg und Lebenslauf", "Verfügbar"],
       home: (name) => `${name}, Startseite`,
       main: "Hauptnavigation",
       open: "Navigation öffnen",
