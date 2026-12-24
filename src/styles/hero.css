@@ -536,6 +536,143 @@
   }
 }
 
+/* Phones: full title, a 2-line headline that fills the row, the whole ribbon with its labels, metrics 2 × 2. */
+@media (max-width: 767px) {
+  .hero-inner.page-width,
+  .stats-row .page-width {
+    width: calc(100% - 40px);
+  }
+  .hero-inner {
+    min-height: 0;
+  }
+  .hero-copy {
+    width: 100%;
+    padding-block: 24px 0;
+  }
+  .signal-name,
+  .hero-process {
+    display: none;
+  }
+  .hero-overline {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+  .hero-overline > span {
+    flex: none;
+    width: 24px;
+    margin-top: 0.8em;
+  }
+  /* Sized so the longer line ends at the right margin in either language. */
+  #hero-title {
+    font-size: min(calc((100vw - 40px) / 7), 72px);
+    line-height: 1.04;
+  }
+  #hero-title:lang(de) {
+    font-size: min(calc((100vw - 40px) / 7.85), 72px);
+  }
+  .hero-introduction {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .hero-actions {
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .hero-actions .button {
+    flex: 1 1 0;
+    gap: 8px;
+    min-width: max-content;
+    min-height: 48px;
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+  .hero-actions .button-light {
+    justify-content: space-between;
+    padding-right: 6px;
+  }
+  .ribbon-scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 480px;
+    height: min(74vw, 360px);
+    margin: 20px auto 0;
+  }
+  /* Room under and beside the ribbon, so no label sits on top of it. */
+  .ribbon-pointer {
+    inset: 0 16px 26px 0;
+  }
+  .ribbon-label {
+    font-size: 14px;
+  }
+  .ribbon-label svg {
+    width: 48px;
+    height: 34px;
+  }
+  .label-people {
+    top: 7%;
+    left: 0;
+  }
+  .label-people svg {
+    left: calc(100% + 6px);
+  }
+  .label-purpose svg,
+  .label-product svg {
+    right: calc(100% + 6px);
+  }
+  .label-purpose {
+    top: 24%;
+    right: 0;
+  }
+  .label-product {
+    right: 26%;
+    bottom: 0;
+  }
+  .motion-control {
+    right: 0;
+    bottom: 0;
+  }
+  .hero-curve {
+    opacity: 0.6;
+  }
+  .stats-row {
+    padding-block: 20px 32px;
+  }
+  .stats-row dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    padding-top: 12px;
+  }
+  .stats-row dl > div {
+    position: relative;
+    padding: 16px 0;
+  }
+  .stats-row dl > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .stats-row dl > div:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    inset: 12px auto 12px -16px;
+    width: 1px;
+    background: var(--line);
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-actions .button {
+    padding-inline: 12px;
+  }
+}
+
 /* Hero name written by a signal line; the line stays as a thin underline. */
 .signal-name {
   position: relative;

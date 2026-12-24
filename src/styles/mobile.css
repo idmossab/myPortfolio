@@ -1,0 +1,663 @@
+/* Phone layout (<768px; sections not yet rebuilt still switch at 700px) and the stacked project switcher (<900px). Loaded last; desktop rules stay as they are. */
+
+/* The collapsible toggle exists only on phones; wider screens always show the content. */
+.collapse-toggle {
+  display: none;
+}
+
+.z-show-all {
+  display: none;
+}
+
+/* Tablets and phones: the non-pinned switcher stacks (tabs, visual, text). */
+@media (max-width: 899px) {
+  .switcher,
+  .switcher:not(.is-pinned) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    min-height: 0;
+    padding-top: 0;
+  }
+  .switcher-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    border-left: 0;
+  }
+  .switcher-tabs::before,
+  .tab-indicator,
+  .tab-text small {
+    display: none;
+  }
+  .switcher-tab {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .switcher-tab[aria-selected="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #151515;
+  }
+  .switcher-tab .tab-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .tab-text strong {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .switcher-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .switcher-stage {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .stage-visual {
+    position: relative;
+    inset: auto;
+    height: clamp(240px, 60vw, 380px);
+    padding: 16px;
+  }
+  .switcher-stage.is-browser .stage-visual {
+    padding: 16px;
+  }
+  .switcher-stage .chips {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 16px 16px;
+    pointer-events: auto;
+  }
+  .switcher-stage .chip {
+    position: static;
+  }
+  .switcher-stage .chip-float {
+    animation: none;
+  }
+  .switcher-copy {
+    padding: 20px 18px 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --accent: #f05a2a;
+    scroll-padding-top: 56px;
+  }
+  body {
+    font-size: 16px;
+  }
+  .page-width {
+    width: calc(100% - 40px);
+  }
+
+  /* Header: a solid 56px bar with logo, language switch and menu button. */
+  .site-header {
+    height: 56px;
+    gap: 12px;
+    padding-inline: 20px;
+  }
+  .site-header.is-scrolled {
+    transform: none;
+  }
+  .site-header::after {
+    inset: 0;
+    background: var(--background);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 1;
+  }
+  .brand {
+    gap: 12px;
+    min-height: 44px;
+  }
+  .brand-box {
+    width: 40px;
+    height: 40px;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+  .lang-toggle button {
+    min-width: 44px;
+  }
+  .menu-toggle {
+    justify-content: flex-end;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  /* Full-screen menu under the bar. */
+  .navigation {
+    position: fixed;
+    inset: 56px 0 0;
+    padding: 16px 20px 32px;
+    border-bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .navigation > a {
+    flex-shrink: 0;
+    min-height: 76px;
+    padding-left: 28px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  /* Email and icons at the bottom of the menu. */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-top: auto;
+    padding-top: 32px;
+  }
+  .navigation .nav-footer a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--secondary);
+  }
+  .nav-footer .social-links {
+    margin: 0;
+    gap: 8px;
+  }
+  .navigation .nav-footer .social-links a {
+    width: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--foreground);
+  }
+  .navigation .nav-footer a:hover {
+    color: var(--accent);
+  }
+
+  /* Collapsibles: a bordered row with a plus that turns into a cross. */
+  .collapse-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--foreground);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .collapse-toggle small {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .collapse-toggle svg {
+    flex: none;
+    transition: transform 0.25s ease-out;
+  }
+  .collapse.is-open > .collapse-toggle svg {
+    transform: rotate(45deg);
+  }
+  .collapse:not(.is-open) > .collapse-body {
+    display: none;
+  }
+  .collapse.is-open > .collapse-body {
+    padding-top: 16px;
+  }
+
+  /* Home: role, headline over the full width, two buttons, the ribbon with its labels, metrics 2 × 2. */
+  .hero-inner {
+    min-height: 0;
+  }
+  .hero-copy {
+    width: 100%;
+    padding-block: 24px 0;
+  }
+  .signal-name,
+  .hero-process {
+    display: none;
+  }
+  /* Full title on up to two lines, next to the short orange rule. */
+  .hero-overline {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
+  }
+  .hero-overline > span:first-child {
+    flex: none;
+    width: 28px;
+    margin-top: 0.8em;
+  }
+  /* The second line fills the row in both languages. */
+  #hero-title {
+    font-size: min(calc((100vw - 40px) / 7), 72px);
+  }
+  #hero-title:lang(de) {
+    font-size: min(calc((100vw - 40px) / 7.85), 72px);
+  }
+  .hero-introduction {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .hero-actions {
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .hero-actions .button {
+    flex: 1 1 0;
+    gap: 8px;
+    min-width: max-content;
+    min-height: 48px;
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+  .hero-actions .button-light {
+    justify-content: space-between;
+    padding-right: 6px;
+  }
+  .ribbon-scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 480px;
+    height: min(74vw, 360px);
+    margin: 20px auto 0;
+  }
+  /* Room under and beside the ribbon, so no label sits on top of it. */
+  .ribbon-pointer {
+    inset: 0 16px 26px 0;
+  }
+  .ribbon-label {
+    font-size: 14px;
+  }
+  .ribbon-label svg {
+    width: 48px;
+    height: 34px;
+  }
+  .label-people svg {
+    left: calc(100% + 6px);
+  }
+  .label-purpose svg,
+  .label-product svg {
+    right: calc(100% + 6px);
+  }
+  .label-purpose {
+    top: 24%;
+  }
+  .label-product {
+    right: 26%;
+    bottom: 0;
+  }
+  .motion-control {
+    right: 0;
+    bottom: 0;
+  }
+  .stats-row {
+    padding-block: 20px 8px;
+  }
+  .stats-row dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    padding-top: 12px;
+  }
+  .stats-row dl > div {
+    position: relative;
+    padding: 16px 0;
+  }
+  .stats-row dl > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .stats-row dl > div:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    inset: 12px auto 12px -16px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  /* "How I work": dark row on the page; opened, the four steps keep their cards. */
+  .process-strip {
+    padding-block: 16px 0;
+    background: none;
+    color: var(--foreground);
+  }
+  .process-strip ol {
+    gap: 12px;
+  }
+  .process-strip li,
+  .process-strip li + li {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .process-strip li:first-child,
+  .process-strip li:last-child {
+    padding: 16px;
+  }
+  .process-strip h2 {
+    font-size: 22px;
+    margin: 4px 0 6px;
+  }
+  .process-strip p {
+    font-size: 16px;
+    color: var(--secondary);
+  }
+  .step-number {
+    font-size: 15px;
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-actions .button {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .section-overline,
+  .section-reading {
+    font-size: 13px;
+  }
+
+  /* Selected work: one card; the full facts are in the project dialog. */
+  .projects-section {
+    padding-top: 56px;
+  }
+  .projects-heading h2 {
+    font-size: clamp(30px, 9vw, 36px);
+  }
+  .projects-heading > p {
+    font-size: 16px;
+  }
+  .project-copy h3 {
+    font-size: 28px;
+  }
+  .project-copy .entry-facts h4,
+  .project-copy .entry-built,
+  .project-copy .entry-result {
+    display: none;
+  }
+  .project-copy .entry-problem {
+    font-size: 16px;
+  }
+  .switcher-stage .chip:nth-child(n + 4) {
+    display: none;
+  }
+  .project-copy .project-links,
+  .project-copy .case-details {
+    margin-top: 16px;
+  }
+  .project-copy .link-button,
+  .project-copy .case-details {
+    min-height: 44px;
+  }
+  .project-copy .play-badge img {
+    height: 44px;
+    width: auto;
+  }
+  /* Touch targets: at least 44px. */
+  .carousel-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .carousel-dots button {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Zone01: compact rows (thumb, title, text, logos, GitHub); 4 rows until "Show all". */
+  .zone01 {
+    margin-top: 56px;
+  }
+  .z-track {
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+  .z-track:not(.is-all) > li:nth-child(n + 5) {
+    display: none;
+  }
+  .z-card {
+    flex: none;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+    transform: none;
+  }
+  .z-card:hover,
+  .z-card:focus-within {
+    --lift: 0;
+  }
+  .z-shot,
+  .z-shot.is-bare {
+    aspect-ratio: 16 / 10;
+    padding: 8px 8px 0;
+    border-radius: 8px;
+  }
+  .z-shot.is-bare {
+    padding: 0;
+  }
+  .z-body {
+    padding: 0;
+    gap: 4px;
+  }
+  .z-titlebar {
+    gap: 4px 10px;
+  }
+  .z-number {
+    font-size: 13px;
+  }
+  .z-titlebar h4 {
+    font-size: 19px;
+  }
+  .z-team {
+    font-size: 13px;
+  }
+  .z-category {
+    margin: 0;
+    font-size: 13px;
+  }
+  .z-line {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .z-foot {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    padding-top: 0;
+    gap: 8px;
+  }
+  .z-tile {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .z-tile img,
+  .z-tile svg {
+    width: 20px;
+    height: 20px;
+  }
+  .z-tile.is-text {
+    width: auto;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .z-github {
+    width: 44px;
+    height: 44px;
+  }
+  .z-dots {
+    display: none;
+  }
+  .z-show-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  /* Dialogs: a full-screen sheet; the close button stays at the top while the content scrolls. */
+  .project-dialog.project-panel,
+  .project-dialog.side-panel,
+  .project-dialog.journey-panel {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+  }
+  .project-dialog .dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: -20px -20px 12px;
+    padding: 8px 12px 8px 20px;
+    background: #1c1c1c;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-dialog .dialog-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* About: an 80px portrait row, the text, the timeline folded. */
+  .about-section {
+    padding-top: 56px;
+  }
+  .about-identity-card {
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--foreground);
+  }
+  .about-portrait {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .about-identity-panel {
+    padding: 0;
+    gap: 2px;
+    background: none;
+    color: inherit;
+  }
+  .about-identity-panel h3 {
+    font-size: 20px;
+  }
+  .about-role,
+  .about-location {
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .about-title {
+    font-size: clamp(30px, 9vw, 36px);
+  }
+  .about-intro {
+    font-size: 16px;
+  }
+  .about-actions {
+    flex-wrap: wrap;
+  }
+
+  /* Contact: one visible heading; the form panel turns dark (its colours come from these two variables). */
+  .contact-section {
+    padding-top: 16px;
+  }
+  .contact-layout {
+    margin-bottom: 32px;
+  }
+  .contact-title {
+    font-size: clamp(30px, 9vw, 36px);
+  }
+  .contact-panel {
+    --background: #f4f1eb;
+    --foreground: #1c1c1c;
+    --on-light-secondary: #b8b6b0;
+    --accent-on-light: #ff7a52;
+    padding: 20px 16px 16px;
+    border: 1px solid rgba(244, 241, 235, 0.25);
+    border-radius: 16px;
+  }
+  .contact-panel .contact-eyebrow,
+  .contact-panel h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .contact-submit {
+    min-height: 52px;
+    color: #151515;
+  }
+  .contact-motif {
+    display: none;
+  }
+}

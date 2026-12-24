@@ -8,8 +8,7 @@ const options: { code: Lang; label: string; name: string }[] = [
 ];
 
 // "EN | DE" switch with a sliding underline under the current language.
-// `id` keeps the underline animation separate when the toggle appears twice (header and phone menu).
-export function LanguageToggle({ id }: { id: string }) {
+export function LanguageToggle() {
   const { lang, t, setLang } = useI18n();
   return (
     <div className="lang-toggle" role="group" aria-label={t.ui.nav.language}>
@@ -30,7 +29,7 @@ export function LanguageToggle({ id }: { id: string }) {
             {lang === option.code && (
               <motion.span
                 className="lang-underline"
-                layoutId={`lang-underline-${id}`}
+                layoutId="lang-underline"
                 transition={{ type: "spring", bounce: 0, duration: 0.3 }}
               />
             )}

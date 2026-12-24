@@ -21,8 +21,6 @@ export const de: Dictionary = {
       main: "Hauptnavigation",
       open: "Navigation öffnen",
       close: "Navigation schließen",
-      menu: "Menü",
-      closeShort: "Schließen",
       letsTalk: "Kontakt aufnehmen",
       language: "Sprache",
     },

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useSpring } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { LanguageToggle } from "./LanguageToggle";
+import { SocialLinks } from "./about/SocialLinks";
 import { profile } from "../../content/portfolio";
 import { useI18n } from "../i18n";
 const ids = ["home", "projects", "about", "contact"];
@@ -72,7 +73,7 @@ export function Navigation() {
     let placed = false;
     let boxes: number[] = [];
     const measure = () => {
-      boxes = [...(navRef.current?.querySelectorAll("a") ?? [])].map((a) => a.offsetLeft + a.offsetWidth / 2);
+      boxes = [...(navRef.current?.querySelectorAll<HTMLAnchorElement>(":scope > a") ?? [])].map((a) => a.offsetLeft + a.offsetWidth / 2);
       navWidth.current = navRef.current?.offsetWidth ?? 0;
       line.current?.setAttribute("d", linePath(markerX.get(), navWidth.current));
     };
@@ -120,6 +121,10 @@ export function Navigation() {
   }, [reduce, markerX, t]);
   useEffect(() => {
     if (!open) return;
+    // The phone menu covers the page: lock its scroll and keep focus out of it.
+    const main = document.getElementById("main");
+    main?.toggleAttribute("inert", true);
+    document.body.style.overflow = "hidden";
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -132,6 +137,8 @@ export function Navigation() {
     addEventListener("keydown", key);
     addEventListener("resize", resize);
     return () => {
+      main?.removeAttribute("inert");
+      document.body.style.overflow = "";
       removeEventListener("keydown", key);
       removeEventListener("resize", resize);
     };
@@ -178,6 +185,13 @@ export function Navigation() {
             {label}
           </a>
         ))}
+        {/* Phone menu only: contact at the bottom. */}
+        <div className="nav-footer">
+          <a className="nav-email" href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>
+            {profile.email}
+          </a>
+          <SocialLinks />
+        </div>
         <span className="nav-track" aria-hidden="true">
           <svg className="nav-line">
             <path ref={line} />
@@ -189,12 +203,9 @@ export function Navigation() {
             <span className="nav-disc" />
           </motion.span>
         </span>
-        <div className="nav-lang-mobile">
-          <LanguageToggle id="mobile" />
-        </div>
       </nav>
       <div className="header-actions">
-        <LanguageToggle id="desktop" />
+        <LanguageToggle />
         <a className="header-contact" href="#contact">
           <span>{labels.letsTalk}</span>
           <span className="talk-button">
@@ -211,10 +222,9 @@ export function Navigation() {
         onClick={() => setOpen(!open)}
       >
         <span className="menu-icon" aria-hidden="true">
-          <Menu size={22} />
-          <X size={22} />
+          <span />
+          <span />
         </span>
-        <span>{open ? labels.closeShort : labels.menu}</span>
       </button>
     </header>
   );
