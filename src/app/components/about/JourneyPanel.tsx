@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { Briefcase, GraduationCap, Languages, X } from "lucide-react";
+import { useState } from "react";
+import { Briefcase, GraduationCap, Languages } from "lucide-react";
 import { motion } from "motion/react";
 import { profile } from "../../../content/portfolio";
 import { useI18n } from "../../i18n";
 import { onTabListKeyDown } from "../../keyboard";
 import { easeOut } from "../../motion";
+import { SidePanel } from "../SidePanel";
 import { EntryRows } from "./EntryRows";
 
 const journeyTabs = [
@@ -13,44 +14,24 @@ const journeyTabs = [
   { id: "languages", Icon: Languages },
 ] as const;
 
-// Side panel with three tabs: experience, education and languages.
+// Side panel (a bottom sheet on phones) with three tabs: experience, education and languages.
 export function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
   const about = t.about;
-  const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState(0);
-
-  // Open as a modal and stop the page behind it from scrolling.
-  useEffect(() => {
-    if (!open) return dialog.current?.close();
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialog.current?.showModal();
-    return () => {
-      document.body.style.overflow = oldOverflow;
-    };
-  }, [open]);
 
   const current = journeyTabs[tab].id;
   return (
-    <dialog
-      ref={dialog}
-      className="project-dialog journey-panel"
-      aria-labelledby="journey-title"
+    <SidePanel
+      open={open}
       onClose={onClose}
-      onClick={(event) => {
-        // A click on the backdrop (the dialog itself, not its content) closes it.
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}
+      className="journey-panel"
+      labelledBy="journey-title"
+      kicker={profile.fullName}
+      closeLabel={t.ui.about.closeJourney}
     >
       {open && (
-        <div className="project-dialog-inner">
-          <div className="dialog-header">
-            <span>{profile.fullName}</span>
-            <button className="dialog-close" onClick={() => dialog.current?.close()} aria-label={t.ui.about.closeJourney} autoFocus>
-              <X size={24} />
-            </button>
-          </div>
+        <>
           <h2 id="journey-title">{t.ui.about.journeyTitle}</h2>
           <div
             className="journey-tabs"
@@ -94,8 +75,8 @@ export function JourneyPanel({ open, onClose }: { open: boolean; onClose: () => 
               <EntryRows key={current} entries={about[current]} id={current} />
             )}
           </div>
-        </div>
+        </>
       )}
-    </dialog>
+    </SidePanel>
   );
 }

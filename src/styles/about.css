@@ -480,3 +480,197 @@
     width: 22px;
   }
 }
+
+/* Phones: intro, a horizontal identity card, two buttons and a vertical timeline. */
+@media (max-width: 767px) {
+  .about-section {
+    padding-block: 40px 32px;
+  }
+  .about-composition {
+    display: block;
+  }
+  .about-content .section-overline {
+    margin-bottom: 14px;
+  }
+  .about-title {
+    font-size: min(32px, 8.4vw);
+    line-height: 1.08;
+  }
+  .about-intro {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .about-disciplines {
+    display: none;
+  }
+  .about-identity-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+  .about-portrait {
+    flex: none;
+    width: 110px;
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+    object-position: center 15%;
+  }
+  .about-identity-panel {
+    min-width: 0;
+    padding: 0;
+  }
+  .about-identity-panel h3 {
+    font-size: 21px;
+  }
+  .about-role {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .about-location {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .about-identity-panel .social-links {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 8px;
+  }
+  /* Side by side; they wrap onto two rows when the labels don't fit. */
+  .about-actions {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .about-journey-button,
+  .cv-menu {
+    flex: 1 1 auto;
+  }
+  .about-journey-button {
+    justify-content: center;
+    gap: 6px;
+    padding-inline: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .cv-menu-button {
+    justify-content: center;
+    width: 100%;
+    gap: 5px;
+    min-height: 48px;
+    padding-inline: 12px;
+    border: 1px solid var(--foreground);
+    font-size: 13px;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .path-timeline {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .path-timeline li {
+    position: relative;
+    padding-bottom: 6px;
+  }
+  /* The line runs through the icon centres (26px); after "Now" it turns into dots. */
+  .path-timeline li::after {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 47px;
+    bottom: -5px; /* into the next icon's top margin, so the line has no gaps */
+    width: 2px;
+    background: rgba(244, 241, 235, 0.32);
+  }
+  .path-timeline li.is-now::after {
+    top: 58px;
+    bottom: auto;
+    height: 44px;
+    background: radial-gradient(circle, rgba(244, 241, 235, 0.45) 1.5px, transparent 2px) 50% 0 / 2px 8px repeat-y;
+  }
+  .path-timeline li.is-now {
+    padding-bottom: 44px;
+  }
+  .path-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 52px;
+    text-align: left;
+  }
+  .path-step .path-icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    margin: 0 5px;
+  }
+  .path-timeline .is-now .path-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(255, 91, 53, 0.14), 0 0 28px rgba(255, 91, 53, 0.45);
+  }
+  .path-step[aria-expanded="true"] .path-icon {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .path-timeline .is-now .path-step .path-icon {
+    color: #fff;
+  }
+  .path-step-text {
+    display: grid;
+  }
+  .path-step-text .path-year {
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .path-timeline .is-now .path-year {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .path-step strong {
+    font-size: 18px;
+  }
+  .path-step:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  .path-step-lesson {
+    position: relative;
+    z-index: 1;
+    margin: 6px 0 8px 68px;
+    padding: 10px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--background);
+  }
+  .path-step-lesson .path-lesson-overline {
+    margin-bottom: 4px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .path-step-lesson p {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #d6d4d0;
+  }
+}
+
+/* The page margin is 16px at 380px and under; this keeps the section at 20px. */
+@media (max-width: 380px) {
+  .about-composition {
+    padding-inline: 4px;
+  }
+}

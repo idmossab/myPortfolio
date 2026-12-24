@@ -242,10 +242,9 @@
   }
 }
 
-/* Phones: the project panels open as a bottom sheet (55%, 92% when dragged up). */
+/* Phones: the project and journey panels open as a bottom sheet (55%, 92% when dragged up). */
 @media (max-width: 767px) {
-  .project-panel,
-  .project-dialog.side-panel {
+  .project-dialog.is-sheet {
     inset: 0;
     width: 100%;
     max-width: none;
@@ -261,32 +260,26 @@
       overlay 0.3s allow-discrete,
       display 0.3s allow-discrete;
   }
-  .project-panel.is-expanded,
-  .project-dialog.side-panel.is-expanded {
+  .project-dialog.is-sheet.is-expanded {
     height: 92dvh;
   }
-  .project-panel:not([open]),
-  .project-dialog.side-panel:not([open]) {
+  .project-dialog.is-sheet:not([open]) {
     transform: translateY(100%);
   }
   @starting-style {
-    .project-panel[open],
-    .project-dialog.side-panel[open] {
+    .project-dialog.is-sheet[open] {
       transform: translateY(100%);
     }
   }
-  .project-panel::backdrop,
-  .project-dialog.side-panel::backdrop {
+  .project-dialog.is-sheet::backdrop {
     background: #0009;
     backdrop-filter: blur(3px);
   }
-  .project-panel .project-dialog-inner,
-  .project-dialog.side-panel .project-dialog-inner {
+  .project-dialog.is-sheet .project-dialog-inner {
     padding: 0 20px;
   }
   /* Handle, kicker and X stay at the top while the content scrolls under them. */
-  .project-panel .dialog-header,
-  .project-dialog.side-panel .dialog-header {
+  .project-dialog.is-sheet .dialog-header {
     position: sticky;
     top: 0;
     z-index: 2;
@@ -297,8 +290,7 @@
     touch-action: none;
     cursor: grab;
   }
-  .project-panel .dialog-header::before,
-  .project-dialog.side-panel .dialog-header::before {
+  .project-dialog.is-sheet .dialog-header::before {
     content: "";
     position: absolute;
     top: 9px;
@@ -310,8 +302,7 @@
     transform: translateX(-50%);
   }
   /* Fade at the bottom while more is below; at the end it only covers the empty last 40px. */
-  .project-panel .project-dialog-inner::after,
-  .project-dialog.side-panel .project-dialog-inner::after {
+  .project-dialog.is-sheet .project-dialog-inner::after {
     content: "";
     position: sticky;
     bottom: 0;
@@ -321,13 +312,11 @@
     background: linear-gradient(#1c1c1c00, #1c1c1c);
     pointer-events: none;
   }
-  .project-panel h2,
-  .project-dialog.side-panel h2 {
+  .project-dialog.is-sheet h2 {
     margin-top: 6px;
     font-size: 28px;
   }
-  .project-panel .panel-summary,
-  .project-dialog.side-panel .panel-summary {
+  .project-dialog.is-sheet .panel-summary {
     font-size: 16px;
   }
   .project-panel .entry-problem {
@@ -336,13 +325,11 @@
   .project-panel .entry-built li {
     font-size: 15px;
   }
-  .project-panel .project-links,
-  .project-dialog.side-panel .project-links {
+  .project-dialog.is-sheet .project-links {
     flex-wrap: nowrap;
     gap: 10px;
   }
-  .project-panel .link-button,
-  .project-dialog.side-panel .link-button {
+  .project-dialog.is-sheet .link-button {
     flex: 1 1 auto; /* side by side, the longer label gets more room */
     justify-content: center;
     min-height: 48px;

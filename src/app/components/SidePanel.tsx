@@ -65,7 +65,7 @@ export function SidePanel({
   return (
     <dialog
       ref={dialog}
-      className={`project-dialog ${className}${expanded ? " is-expanded" : ""}`}
+      className={`project-dialog is-sheet ${className}${expanded ? " is-expanded" : ""}`}
       aria-labelledby={labelledBy}
       onClose={(event) => {
         if (event.target === event.currentTarget) onClose();

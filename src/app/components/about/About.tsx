@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { portrait, profile } from "../../../content/portfolio";
 import { useI18n } from "../../i18n";
 import { easeOut } from "../../motion";
+import { useMediaQuery } from "../../useMediaQuery";
 import { CvMenu } from "./CvMenu";
 import { JourneyPanel } from "./JourneyPanel";
 import { PathRuler } from "./PathRuler";
@@ -19,9 +20,9 @@ export function About() {
   const { t } = useI18n();
   const about = t.about;
   const [journeyOpen, setJourneyOpen] = useState(false);
-  return (
-    <section id="about" className="about-section page-width" aria-labelledby="about-title">
-      <div className="about-composition">
+  // Phones: the card sits under the intro instead of in its own column.
+  const phone = useMediaQuery("(max-width: 767px)");
+  const card = (
         <div className="about-identity-card">
           <img
             className="about-portrait"
@@ -42,6 +43,11 @@ export function About() {
             <SocialLinks name={profile.fullName} email={profile.email} />
           </div>
         </div>
+  );
+  return (
+    <section id="about" className="about-section page-width" aria-labelledby="about-title">
+      <div className="about-composition">
+        {!phone && card}
         <motion.div
           className="about-content"
           initial="hidden"
@@ -62,6 +68,7 @@ export function About() {
           <motion.p className="about-intro" variants={fadeUp}>
             {about.introduction}
           </motion.p>
+          {phone && card}
           <motion.p className="about-disciplines" variants={fadeUp}>
             {about.disciplines.join(" / ")}
           </motion.p>
