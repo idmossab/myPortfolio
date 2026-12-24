@@ -151,7 +151,7 @@ export function Zone01({ number }: { number: string }) {
       <SidePanel
         open={!!open}
         onClose={() => setOpenId(null)}
-        className="zone01-panel"
+        className="side-panel zone01-panel"
         labelledBy="zone01-panel-title"
         kicker={open ? ui.cards[open.id].category : ""}
         closeLabel={open?.id === "seamstress" ? t.caseStudy.close : t.engineering.close}

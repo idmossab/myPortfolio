@@ -1,8 +1,7 @@
-import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
 import type { Project } from "../../content/portfolio";
 import { ProductScreenshots } from "./ProductScreenshots";
 import { EntryFacts, ProjectLinks } from "./ProjectParts";
+import { SidePanel } from "./SidePanel";
 import { useI18n } from "../i18n";
 
 export function ProjectDialog({
@@ -13,44 +12,17 @@ export function ProjectDialog({
   onClose: () => void;
 }) {
   const ui = useI18n().t.ui.projects;
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    if (!project) {
-      dialog.current?.close();
-      return;
-    }
-    const old = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialog.current?.showModal();
-    return () => {
-      document.body.style.overflow = old;
-    };
-  }, [project]);
   return (
-    <dialog
-      ref={dialog}
-      className="project-dialog project-panel"
-      aria-labelledby="project-dialog-title"
-      onClose={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}
+    <SidePanel
+      open={!!project}
+      onClose={onClose}
+      className="project-panel"
+      labelledBy="project-dialog-title"
+      kicker={project?.category ?? ""}
+      closeLabel={ui.closeDetails}
     >
       {project && (
-        <div className="project-dialog-inner">
-          <div className="dialog-header">
-            <span>{project.category}</span>
-            <button
-              className="dialog-close"
-              onClick={() => dialog.current?.close()}
-              aria-label={ui.closeDetails}
-              autoFocus
-            >
-              <X size={24} />
-            </button>
-          </div>
+        <>
           <h2 id="project-dialog-title">{project.title}</h2>
           <p className="panel-summary">{project.summary}</p>
           {project.entries.map((entry) => (
@@ -66,8 +38,8 @@ export function ProjectDialog({
               )}
             </section>
           ))}
-        </div>
+        </>
       )}
-    </dialog>
+    </SidePanel>
   );
 }
