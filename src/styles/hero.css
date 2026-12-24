@@ -830,3 +830,17 @@
   animation: none;
   opacity: 0.4;
 }
+
+/* Small desktops and tablets: the scene starts 50px lower and hangs 5% over the edge, so keep its
+   pause button above the stats row and inside the margin, and the job title clear of "People". */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .ribbon-scene {
+    height: calc(100% - 50px);
+  }
+  .motion-control {
+    right: 11%;
+  }
+  .hero-overline {
+    max-width: 78%;
+  }
+}

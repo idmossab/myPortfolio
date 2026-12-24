@@ -51,8 +51,9 @@ gallery retains the original image files.
 
 The page loads the WebP copies (`ribbon-sculpture.webp`, `ribbon-sculpture-800.webp`),
 made from the PNG with ImageMagick. `profile.webp` and `profile-330.webp` come from
-`profile.png` the same way. `share.jpg` is the 1200×630 link-preview image (headline
-plus ribbon) named in `index.html`. Re-export these when an original changes.
+`profile.png` the same way. `share.jpg` and `share-de.jpg` are the 1200×630 link-preview images (headline
+plus ribbon) for `/` and `/de/`. The PNG originals live in `media-originals/`, outside
+the published folder. Re-export these when an original changes.
 
 
 ## Wortsuche (wortsuche/)

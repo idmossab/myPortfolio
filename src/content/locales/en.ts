@@ -270,7 +270,7 @@ export const en = {
           result: "Live on the Chrome Web Store.",
           links: [
             { label: "Chrome Web Store", href: links.prayerStore, kind: "store" },
-            { label: "GitHub", href: links.prayerGithub, kind: "github" },
+            // TODO: add the GitHub link once idmossab/Prayer-Location is public (404 today).
           ],
           shots: [
             browser("prayer-timer/screen-1.webp", "Prayer Timer popup with today's prayer times in Arabic for Oujda, Morocco"),

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { Navigation } from "./components/Navigation";
 import { Hero } from "./components/Hero";
@@ -15,6 +15,10 @@ export default function App() {
   const [projectId, setProjectId] = useState<string | null>(null);
   const project = t.projects.find((p) => p.id === projectId) ?? null;
   useSectionMotion();
+  // The browser looks for #contact before React has rendered it, so a shared section link needs a second try.
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">

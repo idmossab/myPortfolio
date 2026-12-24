@@ -28,7 +28,6 @@ export function SwipeCards({ onOpen }: { onOpen: OpenProject }) {
           <article
             key={project.id}
             className="swipe-card"
-            role="group"
             aria-roledescription="slide"
             aria-label={t.ui.projects.slide(i + 1, projectCount, project.title)}
           >

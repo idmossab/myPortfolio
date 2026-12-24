@@ -159,3 +159,10 @@
     display: none;
   }
 }
+
+@media (max-width: 359px) {
+  .journey-tabs button {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+}

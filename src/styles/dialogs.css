@@ -97,9 +97,25 @@
   min-width: 75px;
 }
 
-.image-dialog > img {
-  width: 100%;
+/* The whole screenshot at up to its real size, never stretched. */
+.image-view {
+  overflow: auto;
+}
+
+.image-view img {
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 140px);
+  margin: 0 auto;
+}
+
+/* Phones: a landscape screenshot only gets bigger if it can scroll sideways. */
+@media (max-width: 700px) {
+  .image-view .is-landscape {
+    width: 200vw;
+    max-width: none;
+  }
 }
 
 @media (max-width: 700px) {
@@ -336,5 +352,11 @@
     padding-inline: 12px;
     font-size: 14px;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .project-dialog.is-sheet .project-links {
+    flex-wrap: wrap;
   }
 }

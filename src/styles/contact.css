@@ -159,16 +159,17 @@
   transform: translateY(-50%);
   transition: transform 0.2s ease;
 }
-.contact-submit:disabled {
+.contact-submit:disabled,
+.contact-submit[aria-disabled="true"] {
   cursor: default;
 }
-.contact-submit:disabled:not([aria-describedby]) {
+.contact-submit[aria-disabled="true"] {
   opacity: 0.8;
 }
-.contact-submit:not(:disabled):hover svg {
+.contact-submit:not(:disabled, [aria-disabled="true"]):hover svg {
   transform: translate(2px, calc(-50% - 2px));
 }
-.contact-submit:not(:disabled):active {
+.contact-submit:not(:disabled, [aria-disabled="true"]):active {
   transform: translateY(1px);
 }
 .contact-availability,

@@ -138,18 +138,18 @@ export function Contact() {
               <h3 id="contact-form-title">{c.formTitle}</h3>
               <form aria-labelledby="contact-form-title" noValidate
                 onSubmit={submit} aria-busy={status === "sending"}>
-                <fieldset disabled={status === "sending"}>
+                <fieldset>
                   <legend className="contact-sr-only">{c.legend}</legend>
                   <div className="contact-field-row">
                     <div className="contact-field">
                       <label htmlFor="contact-name">{c.name}</label>
                       <input id="contact-name" name="name" autoComplete="name"
-                        placeholder={c.namePlaceholder} maxLength={200} onChange={() => edit()} />
+                        placeholder={c.namePlaceholder} maxLength={200} readOnly={status === "sending"} onChange={() => edit()} />
                     </div>
                     <div className="contact-field">
                       <label htmlFor="contact-email">{c.email}</label>
                       <input id="contact-email" name="email" type="email" autoComplete="email"
-                        placeholder={c.emailPlaceholder} required maxLength={254}
+                        placeholder={c.emailPlaceholder} required maxLength={254} readOnly={status === "sending"}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "contact-email-error" : undefined}
                         onChange={() => edit("email")} />
@@ -158,7 +158,7 @@ export function Contact() {
                   </div>
                   <div className="contact-field">
                     <label htmlFor="contact-message">{c.message}</label>
-                    <textarea id="contact-message" name="message" rows={4} required maxLength={10000}
+                    <textarea id="contact-message" name="message" rows={4} required maxLength={10000} readOnly={status === "sending"}
                       placeholder={c.messagePlaceholder}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? "contact-message-error" : undefined}
@@ -166,7 +166,9 @@ export function Contact() {
                     {errors.message && <p id="contact-message-error" className="contact-field-error" role="alert">{c[errors.message]}</p>}
                   </div>
                   <button className="contact-submit" type="submit"
-                    disabled={!contactEndpoint || status === "sending" || status === "success"}
+                    disabled={!contactEndpoint}
+                    // Not `disabled`: that would drop keyboard focus. submit() ignores repeats.
+                    aria-disabled={status === "sending" || status === "success"}
                     aria-describedby={!contactEndpoint ? "contact-unavailable" : undefined}>
                     <span>{status === "sending" ? c.sending : status === "success" ? c.sent : c.send}</span>
                     {status === "success" ? <Check size={22} aria-hidden="true" /> : <ArrowUpRight size={23} aria-hidden="true" />}
@@ -175,7 +177,7 @@ export function Contact() {
                 {!contactEndpoint && <p className="contact-availability" id="contact-unavailable">{c.unavailable}</p>}
                 <div className="contact-form-status" role="status" aria-live="polite" aria-atomic="true">
                   {status === "success" && <p>{c.success}</p>}
-                  {status === "error" && <p>{c.error}</p>}
+                  {status === "error" && <p className="contact-field-error">{c.error}</p>}
                 </div>
               </form>
               <div className="contact-email-row">

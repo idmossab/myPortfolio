@@ -74,7 +74,6 @@ export const links = {
   radioStore: "https://chromewebstore.google.com/detail/auto-radio-button/mgcpdmfbjnfhaglmghdehpdlndcihkjo",
   radioGithub: "https://github.com/idmossab/Auto-Radio-Button",
   prayerStore: "https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne",
-  prayerGithub: "https://github.com/idmossab/Prayer-Location",
 };
 export const portrait = {
   src: "/media/profile.webp",
@@ -104,7 +103,7 @@ const allZone01: Zone01Project[] = [
     id: "social",
     title: "Social Network",
     initials: "SN",
-    repo: "https://github.com/idmossab/social",
+    // TODO: https://github.com/idmossab/social is not public (404) — add it as `repo` once it is.
     stack: ["Go", "SQLite", "Next.js", "TypeScript", "WebSockets"],
     logos: ["Go", "SQLite", "Next.js", "TypeScript"],
     // TODO: team size (number of people) — not stated yet.

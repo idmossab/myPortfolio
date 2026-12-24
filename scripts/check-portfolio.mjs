@@ -408,11 +408,9 @@ try {
         [...document.querySelectorAll(".switcher-copy a")].some((a) =>
           a.href === "https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne",
         ) &&
-        [...document.querySelectorAll(".switcher-copy a")].some((a) =>
-          a.href === "https://github.com/idmossab/Prayer-Location",
-        ),
+        !document.querySelector('.switcher-copy a[href*="github.com"]'), // private repo
     ),
-    "Prayer Timer tab shows its real listing screenshot, store and GitHub links",
+    "Prayer Timer tab shows its real listing screenshot and store link, and no link to its private repo",
   );
   await click(page, ".browser-tabs [role=tab]:first-child");
   await sleep(400);
@@ -461,7 +459,7 @@ try {
     await page.eval(
       () =>
         document.querySelector(".image-dialog").open &&
-        document.querySelector(".image-dialog>img").naturalWidth === 1280,
+        document.querySelector(".image-dialog img").naturalWidth === 1280,
     ),
     "Screenshot opens at its original resolution",
   );
@@ -1046,6 +1044,83 @@ try {
   await lang.goto(`${url}?lang=en`, { settleMs: 800 });
   check(await lang.eval(() => document.documentElement.lang === "en"), "?lang=en in the URL overrides the saved choice");
   await lang.eval(() => localStorage.removeItem("portfolio-lang"));
+  await lang.goto(url, { settleMs: 500 });
+  const pages = await lang.eval(async () => {
+    const read = async (path) => new DOMParser().parseFromString(await (await fetch(path)).text(), "text/html");
+    const facts = (d) => [
+      d.documentElement.lang,
+      d.querySelector("link[rel=canonical]").href,
+      d.querySelector('meta[property="og:url"]').content,
+      d.querySelector("meta[name=description]").content,
+    ];
+    return { en: facts(await read("/")), de: facts(await read("/de/")) };
+  });
+  check(
+    pages.en.join("|") === `en|https://mossab.online/|https://mossab.online/|${dictionaries.en.meta.description}` &&
+      pages.de.join("|") === `de|https://mossab.online/de/|https://mossab.online/de/|${dictionaries.de.meta.description}`,
+    "/ and /de/ serve their own language, address and description without JavaScript",
+  );
+  await lang.goto(`${url}de/#contact`, { settleMs: 1200 });
+  check(
+    await lang.eval(
+      () =>
+        document.documentElement.lang === "de" &&
+        scrollY > 1000 &&
+        document.querySelector("nav [aria-current]").getAttribute("href") === "#contact",
+    ),
+    "/de/ opens in German, and a shared #contact link lands on Contact",
+  );
+  await lang.eval(() => localStorage.removeItem("portfolio-lang"));
+  // Tablets and phones: controls that have been covered or cut off before.
+  for (const width of [820, 1024, 1100]) {
+    await lang.setViewport({ width, height: 900 });
+    await lang.goto(`${url}?lang=de`, { settleMs: 1000 });
+    check(
+      await lang.eval(() => {
+        const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+        const pause = box(".motion-control");
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector(".hero-overline"));
+        const title = range.getBoundingClientRect();
+        return (
+          !!document.elementFromPoint(pause.x + pause.width / 2, pause.y + pause.height / 2)?.closest(".motion-control") &&
+          pause.right < innerWidth - 10 &&
+          title.right < box(".label-people").left
+        );
+      }),
+      `Pause button is clickable and the job title clears the ribbon label at ${width}px`,
+    );
+  }
+  await lang.setViewport({ width: 820, height: 1100 });
+  await sleep(500);
+  check(
+    await lang.eval(
+      () =>
+        document.querySelectorAll(".swipe-card").length === 4 &&
+        document.querySelectorAll(".swipe-dots button").length === 4 &&
+        !document.querySelector(".swipe-card[role], .switcher-scroller, .mcard"),
+    ),
+    "768–899px shows projects as swipe cards with dots, no pinning",
+  );
+  for (const width of [320, 390, 412]) {
+    await lang.setViewport({ width, height: 844, mobile: true });
+    await lang.goto(`${url}?lang=en`, { settleMs: 900 });
+    await click(lang, ".cv-menu-button");
+    await sleep(300);
+    check(
+      await lang.eval(() => {
+        const inside = (e, parent) => e.getBoundingClientRect().right <= parent.getBoundingClientRect().right;
+        return (
+          document.documentElement.scrollWidth <= innerWidth &&
+          document.querySelector(".cv-menu-list").getBoundingClientRect().left >= 0 &&
+          [...document.querySelectorAll(".z-github")].every((e) => inside(e, e.closest(".z-card"))) &&
+          [...document.querySelectorAll(".about-identity-card a")].every((e) => inside(e, e.closest(".about-identity-card")))
+        );
+      }),
+      `CV menu, GitHub buttons and contact icons stay on screen at ${width}px`,
+    );
+  }
+  await lang.eval(() => localStorage.removeItem("portfolio-lang"));
   const calm = await browser.newPage({
     width: 390,
     height: 844,
@@ -1243,7 +1318,7 @@ try {
           "Full stack · Real-time|Full stack · Java|UX design · Case study|Backend · Networking|Systems · Rust|Front end · Game|Front end · JavaScript|Algorithms · Go" &&
         cards.every((c) => c.querySelector(".z-open").getAttribute("aria-label") === "Details: " + title(c)) &&
         team.join() === "Social Network,LocalServer,0-shell,Mini Framework" &&
-        cards.filter((c) => c.querySelector(".z-github")).length === 8 &&
+        cards.filter((c) => c.querySelector(".z-github")).length === 7 &&
         cards[2].querySelector(".z-shot.is-bare > img")?.getAttribute("src") === "/media/ux/seamstress/cover.webp" &&
         cards.every((c) => c.querySelector(".z-placeholder") || c.querySelector(".z-shot img")) &&
         !/fork|execve|pipes?\b/i.test(text) &&
@@ -1432,11 +1507,11 @@ try {
       const heads = [...panel.querySelectorAll("h3")].map((h) => h.textContent);
       return (
         panel.open &&
-        heads.join() === "Overview,Architecture,Tech stack,Key features,Security,Links" &&
-        !!panel.querySelector('a[href="https://github.com/idmossab/social"]')
+        heads.join() === "Overview,Architecture,Tech stack,Key features,Security" &&
+        !panel.querySelector("a[href*=github]")
       );
     }),
-    "Social Network panel links its repo and shows no role until one is written",
+    "Social Network panel shows no role or GitHub link until they exist",
   );
   await escape(zSub);
   await sleep(450);

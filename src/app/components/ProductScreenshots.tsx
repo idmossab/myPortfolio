@@ -83,12 +83,15 @@ export function ProductScreenshots({
           </button>
         </div>
         {selected !== null && (
-          <img
-            src={images[selected].src}
-            alt={images[selected].alt}
-            width={images[selected].width}
-            height={images[selected].height}
-          />
+          <div className="image-view" tabIndex={0} role="group" aria-label={v.enlarged}>
+            <img
+              className={images[selected].width > images[selected].height ? "is-landscape" : undefined}
+              src={images[selected].src}
+              alt={images[selected].alt}
+              width={images[selected].width}
+              height={images[selected].height}
+            />
+          </div>
         )}
       </dialog>
     </div>

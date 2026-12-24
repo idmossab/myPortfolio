@@ -140,11 +140,11 @@ try {
   await waitFor(page, () => document.querySelector(".contact-submit").textContent.includes("Sending"));
   for (let i = 0; i < 40 && !fixture.held.length; i++) await sleep(50);
   check(fixture.requests.length === 1 && fixture.held.length === 1, "Pending request prevents duplicate submission");
-  check(await page.eval(() => document.querySelector("#contact form").getAttribute("aria-busy") === "true" && document.querySelector("#contact fieldset").disabled && !document.querySelector(".contact-form-status").textContent.includes("Thanks")), "Sending is accessible and never claims early success");
+  check(await page.eval(() => document.querySelector("#contact form").getAttribute("aria-busy") === "true" && document.querySelector("#contact-message").readOnly && document.querySelector(".contact-submit").ariaDisabled === "true" && !document.querySelector(".contact-form-status").textContent.includes("Thanks")), "Sending is accessible and never claims early success");
   check(fixture.requests[0].name === "" && fixture.requests[0].email === "sender@example.com", "Name is optional in the actual request payload");
   fixture.mode = "accepted"; await fixture.held.shift()();
   await waitFor(page, () => document.querySelector(".contact-form-status").textContent.includes("Thanks"));
-  check(await page.eval(() => document.querySelector(".contact-submit").disabled && document.querySelector("#contact-message").value === "A useful idea"), "Only confirmed acceptance shows success, retains draft, and blocks repeated Send");
+  check(await page.eval(() => document.querySelector(".contact-submit").ariaDisabled === "true" && document.querySelector("#contact-message").value === "A useful idea"), "Only confirmed acceptance shows success, retains draft, and blocks repeated Send");
 
   const acceptedCount = fixture.requests.length;
   await page.eval(() => document.querySelector("#contact form").requestSubmit());
@@ -157,9 +157,10 @@ try {
   for (const mode of ["rejected", "limited", "unconfirmed", "malformed", "network"]) {
     fixture.mode = mode;
     await fill(page, { name: "Retained draft", message: `Preserve after ${mode}` });
-    await page.eval(() => document.querySelector("#contact form").requestSubmit());
+    await page.eval(() => { document.querySelector(".contact-submit").focus(); document.querySelector("#contact form").requestSubmit(); });
     await waitFor(page, () => document.querySelector(".contact-form-status").textContent.includes("couldn’t"));
-    check(await page.eval(mode => document.querySelector("#contact-name").value === "Retained draft" && document.querySelector("#contact-email").value === "sender@example.com" && document.querySelector("#contact-message").value === `Preserve after ${mode}` && !document.querySelector(".contact-submit").disabled && !document.querySelector("#contact fieldset").disabled, mode), `Recoverable ${mode} error preserves every field and allows retry`);
+    check(await page.eval(() => document.activeElement.classList.contains("contact-submit")), `Keyboard focus stays on Send after a ${mode} error`);
+    check(await page.eval(mode => document.querySelector("#contact-name").value === "Retained draft" && document.querySelector("#contact-email").value === "sender@example.com" && document.querySelector("#contact-message").value === `Preserve after ${mode}` && document.querySelector(".contact-submit").ariaDisabled !== "true" && !document.querySelector("#contact-message").readOnly, mode), `Recoverable ${mode} error preserves every field and allows retry`);
   }
   fixture.mode = "accepted";
   await page.eval(() => document.querySelector("#contact form").requestSubmit());

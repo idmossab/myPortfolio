@@ -53,7 +53,7 @@ export function RibbonSculpture() {
             src="/media/ribbon-sculpture.webp"
             // Keep in step with the preload in index.html.
             srcSet="/media/ribbon-sculpture-800.webp 800w, /media/ribbon-sculpture.webp 1404w"
-            sizes="(max-width: 800px) 340px, 47vw"
+            sizes="(max-width: 700px) 340px, (max-width: 800px) 67vw, 47vw"
             width="1404"
             height="1120"
             alt={ribbon.alt}

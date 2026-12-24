@@ -4,10 +4,11 @@ import { dictionaries, type Dictionary, type Lang } from "../content/i18n";
 const STORAGE_KEY = "portfolio-lang";
 const isLang = (value: unknown): value is Lang => value === "en" || value === "de";
 
-// Order: ?lang= in the URL, then the saved choice, then the browser language.
+// Order: ?lang= in the URL, the German page (/de/), then the saved choice, then the browser language.
 function initialLang(): Lang {
   const fromUrl = new URLSearchParams(window.location.search).get("lang");
   if (isLang(fromUrl)) return fromUrl;
+  if (window.location.pathname.startsWith("/de/")) return "de";
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLang(saved)) return saved;
@@ -35,12 +36,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       /* storage blocked: the choice lasts for this visit only */
     }
-    // A shared ?lang= link would otherwise win over this choice on the next reload.
+    // The address follows the choice; otherwise /de/ or ?lang= would win over it on the next reload.
     const url = new URL(window.location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.set("lang", next);
-      window.history.replaceState(null, "", url);
-    }
+    url.searchParams.delete("lang");
+    url.pathname = next === "de" ? "/de/" : "/";
+    window.history.replaceState(null, "", url);
     // Brief crossfade of the page text (CSS; skipped with reduced motion).
     const root = document.documentElement;
     root.classList.remove("lang-switching");

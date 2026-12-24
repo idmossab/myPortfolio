@@ -246,7 +246,7 @@ export const de: Dictionary = {
           result: "Verfügbar im Chrome Web Store.",
           links: [
             { label: "Chrome Web Store", href: links.prayerStore, kind: "store" },
-            { label: "GitHub", href: links.prayerGithub, kind: "github" },
+            // TODO: add the GitHub link once idmossab/Prayer-Location is public (404 today).
           ],
           shots: [
             browser("prayer-timer/screen-1.webp", "Pop-up von Prayer Timer mit den heutigen Gebetszeiten auf Arabisch für Oujda, Marokko"),

@@ -674,3 +674,20 @@
     padding-inline: 4px;
   }
 }
+
+/* Phones: the CV button sits on the right, so its menu opens towards the left. */
+@media (max-width: 767px) {
+  .cv-menu-list {
+    left: auto;
+    right: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .about-portrait {
+    width: 84px;
+  }
+  .about-identity-panel .social-links {
+    gap: 6px;
+  }
+}
