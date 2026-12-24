@@ -88,7 +88,9 @@ try {
         disabled: document.querySelector(".contact-submit").disabled,
         email: document.querySelector(".email-action").getAttribute("href"),
         socials: [...document.querySelectorAll(".contact-socials a")].map(a => a.href),
-        motif: motif.left <= 0 && motif.right < innerWidth && getComputedStyle(document.querySelector(".contact-motif")).pointerEvents === "none",
+        // Phones: at most 160px tall, in its own space above the footer text. Wider: bleeds off the left edge.
+        motif: (innerWidth < 768 ? motif.height <= 161 && motif.bottom <= footer.top : motif.left <= 0 && motif.right < innerWidth)
+          && getComputedStyle(document.querySelector(".contact-motif")).pointerEvents === "none",
         paths: [...document.querySelectorAll(".contact-motif path")].map(p => ({ d:p.getAttribute("d"), fill:p.getAttribute("fill") })),
         labels: [...document.querySelectorAll("#contact input, #contact textarea")].every(e => !!e.labels.length && parseFloat(getComputedStyle(e).fontSize) >= 16 && e.getBoundingClientRect().height >= 44),
         required: !document.querySelector("#contact-name").required && document.querySelector("#contact-email").required && document.querySelector("#contact-message").required,

@@ -422,6 +422,115 @@
     gap: 6px;
   }
 }
+/* Phones: one column, compact card, 52px social rows, a small monogram above the footer. */
+@media (max-width: 767px) {
+  .contact-inner {
+    min-height: 0;
+    padding-top: 34px;
+  }
+  .contact-copy {
+    padding-top: 0;
+  }
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 0;
+  }
+  .contact-title {
+    margin-top: 16px;
+    font-size: min(34px, 9vw);
+  }
+  .contact-introduction {
+    margin-top: 12px;
+    max-width: 290px; /* breaks after "into a", as in the design */
+    font-size: 17px;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+  .contact-location {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .contact-location svg {
+    width: 20px;
+    height: 20px;
+  }
+  .contact-panel {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .contact-panel h3 {
+    margin-top: 4px;
+    font-size: 32px;
+  }
+  .contact-panel form {
+    margin-top: 16px;
+  }
+  .contact-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .contact-field {
+    gap: 6px;
+  }
+  .contact-field input,
+  .contact-field textarea {
+    border-color: color-mix(in srgb, var(--background) 32%, transparent);
+  }
+  .contact-field textarea {
+    height: 110px;
+    min-height: 110px;
+  }
+  .contact-field :is(input, textarea):focus-visible {
+    border-color: var(--accent-on-light);
+    outline: 1px solid var(--accent-on-light);
+    outline-offset: 0;
+  }
+  .contact-submit {
+    min-height: 48px;
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .contact-socials {
+    margin-top: 8px;
+    padding-right: 0;
+  }
+  .contact-socials a {
+    min-height: 52px;
+    gap: 18px;
+    font-size: 17px;
+  }
+  .contact-socials a > svg:first-child {
+    width: 24px;
+    height: 24px;
+  }
+  /* In its own space above the footer, so it never sits under text. */
+  .contact-motif {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    height: 160px;
+    margin: 28px 0 12px;
+  }
+  .contact-footer p {
+    font-size: 12px;
+  }
+  .contact-motif svg {
+    width: auto;
+    height: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* The page margin is 16px at 380px and under; this keeps the section at 20px. */
+@media (max-width: 380px) {
+  .contact-inner {
+    padding-inline: 4px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .contact-section *,
   .contact-section *::before,
