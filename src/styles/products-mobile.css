@@ -1,0 +1,225 @@
+/* Projects under 768px: 4 small tabs over a swipe row of compact cards. */
+
+.mproducts-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.mproducts-tabs button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 56px;
+  padding: 6px 2px 9px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--foreground);
+}
+
+/* "Erweiterungen" is the longest label: it shrinks a little to stay on one line at 360px. */
+.mproducts-tabs button:lang(de) {
+  padding-inline: 0;
+  font-size: min(13px, 3.4vw);
+}
+
+.mproducts-tabs svg {
+  flex: none;
+  color: var(--secondary);
+  transition: color 0.2s ease-out;
+}
+
+.mproducts-tabs [aria-current] svg {
+  color: var(--accent);
+}
+
+.mproducts-tabs [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.mproducts-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Cards ~78% wide so the next one peeks in; the row stretches them to the same height. */
+.mcards {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.mcards::-webkit-scrollbar {
+  display: none;
+}
+
+.mcard {
+  position: relative;
+  flex: 0 0 78vw;
+  display: flex;
+  flex-direction: column;
+  max-height: 440px;
+  padding: 10px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  scroll-snap-align: start;
+}
+
+.mcard.is-openable:has(.mcard-open:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mcard-visual {
+  display: grid;
+  place-items: center;
+  height: 230px;
+  padding: 10px;
+  border-radius: 14px;
+  background-size: 140% 90%, 32px 32px, 32px 32px;
+}
+
+/* Whole phone or screenshot, never cropped. */
+.mcard-visual .phone {
+  width: auto;
+  height: 210px; /* the 230px area minus its padding */
+  padding: 5px;
+  border-radius: 22px;
+}
+
+.mcard-visual .phone::before {
+  top: 10px;
+  width: 6px;
+  height: 6px;
+}
+
+.mcard-visual .phone img {
+  display: block;
+  width: auto;
+  height: 100%;
+  border-radius: 17px;
+}
+
+.mcard-visual .browser {
+  max-width: 300px;
+  border-radius: 10px;
+}
+
+.mcard-visual .browser-bar {
+  padding: 8px 10px;
+}
+
+.mcard-visual .browser-dots {
+  padding: 0;
+}
+
+.mcard-visual .browser-dots i {
+  width: 7px;
+  height: 7px;
+}
+
+.mcard-visual .stats-visual {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.mcard-visual .stats-visual-value {
+  margin: 2px 0 6px;
+  font-size: 42px;
+}
+
+.mcard-visual .stats-visual-platforms li {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.mcard-visual .stats-visual-label,
+.mcard-visual .stats-visual-foot {
+  font-size: 12px;
+}
+
+.mcard-visual .stats-visual-foot {
+  margin-top: 6px;
+}
+
+.mcard-visual .soon-visual-text {
+  font-size: 34px;
+}
+
+.mcard h3 {
+  margin: 10px 6px 4px;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.mcard h3 span {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.mcard-open {
+  display: block;
+  min-height: 44px;
+  margin-block: -10px;
+  padding-block: 10px;
+  text-align: left;
+}
+
+.mcard-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.mcard-open:focus-visible {
+  outline: none; /* the card shows the ring */
+}
+
+.mcard-summary {
+  margin: 0 6px 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--secondary);
+}
+
+.mcard .chips.is-row {
+  margin-top: auto;
+  gap: 6px;
+}
+
+.mcard .chip-float {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* The page margin is 16px at 380px and under; this keeps the section at 20px. */
+@media (max-width: 380px) {
+  .mproducts {
+    padding-inline: 4px;
+  }
+  /* A slightly shorter picture keeps the longest German card under 440px. */
+  .mcard-visual {
+    height: 218px;
+  }
+  .mcard-visual .phone {
+    height: 198px;
+  }
+  .mcard-visual .stats-visual-value {
+    font-size: 34px;
+  }
+}

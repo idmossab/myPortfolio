@@ -1,5 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Plus } from "lucide-react";
 import { useI18n } from "../i18n";
+import { useMediaQuery } from "../useMediaQuery";
 import { CountUp } from "./CountUp";
 import { RibbonSculpture } from "./RibbonSculpture";
 import { SignalName } from "./SignalName";
@@ -9,6 +11,9 @@ export function Hero() {
   const { lang, t } = useI18n();
   const { home } = t;
   const [first, second] = t.ui.hero.headline;
+  // Phones: the steps are closed rows; one opens at a time.
+  const phone = useMediaQuery("(max-width: 767px)");
+  const [openStep, setOpenStep] = useState<number | null>(null);
   return (
     <>
       <section id="home" className="hero" aria-labelledby="hero-title">
@@ -86,11 +91,31 @@ export function Hero() {
         <ol className="page-width">
           {home.steps.map((step, index) => (
             <li key={step.title}>
-              <span className="step-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h2>{step.title}</h2>
-              <p>{step.description}</p>
+              {phone ? (
+                <h2>
+                  <button
+                    type="button"
+                    className="step-toggle"
+                    aria-expanded={openStep === index}
+                    aria-controls={`step-text-${index}`}
+                    onClick={() => setOpenStep(openStep === index ? null : index)}
+                  >
+                    <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
+                    {step.title}
+                    <Plus size={20} aria-hidden="true" />
+                  </button>
+                </h2>
+              ) : (
+                <>
+                  <span className="step-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h2>{step.title}</h2>
+                </>
+              )}
+              <p id={`step-text-${index}`} hidden={phone && openStep !== index}>
+                {step.description}
+              </p>
             </li>
           ))}
         </ol>

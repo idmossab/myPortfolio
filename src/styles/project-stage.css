@@ -2,7 +2,8 @@
 
 /* Stage: faint measurement grid and a soft orange glow behind the visual. */
 .switcher-stage,
-.swipe-stage {
+.swipe-stage,
+.mcard-visual {
   --grid: rgba(244, 241, 235, 0.05);
   position: relative;
   min-width: 0;

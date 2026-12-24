@@ -32,6 +32,7 @@ export type Project = {
   id: string;
   title: string;
   tab: string;
+  short: string; // tab label on phones
   icon: string;
   category: string;
   group: "products" | "marketing";
