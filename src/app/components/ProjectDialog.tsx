@@ -11,7 +11,7 @@ export function ProjectDialog({
   project: Project | null;
   onClose: () => void;
 }) {
-  const ui = useI18n().t.ui.projects;
+  const { projects: ui, visuals } = useI18n().t.ui;
   return (
     <SidePanel
       open={!!project}
@@ -35,6 +35,19 @@ export function ProjectDialog({
                   shots={entry.shots}
                   portrait={project.visual === "phone"}
                 />
+              )}
+              {entry.channels && (
+                <>
+                  <div className="channel-groups">
+                    {entry.channels.map((channel) => (
+                      <div key={channel.name}>
+                        <h4 aria-level={project.entries.length > 1 ? 4 : 3}>{channel.name}</h4>
+                        <ProductScreenshots shots={channel.shots} caption="" />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="screenshot-source">{visuals.channels}</p>
+                </>
               )}
             </section>
           ))}

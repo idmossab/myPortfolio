@@ -365,6 +365,30 @@ try {
       )),
     "Clicking a tab switches; AI content counts up to the real 2M+",
   );
+  await click(page, ".switcher-copy .case-details");
+  await sleep(450);
+  check(
+    await page.eval(() => {
+      const groups = [...document.querySelectorAll(".project-panel .channel-groups > div")];
+      return (
+        groups.map((g) => g.querySelector("h4").textContent).join() === "devbashoo,voltoolab,fizzoolab,Mixora Music" &&
+        groups.every((g) => {
+          const img = g.querySelector(".screenshot-gallery img");
+          return img.loading === "lazy" && img.getAttribute("src").endsWith(".webp");
+        })
+      );
+    }),
+    "AI content panel groups the channel images by channel, lazy WebP",
+  );
+  await click(page, ".channel-groups > div:last-child button");
+  await sleep(300);
+  check(
+    await page.eval(() => document.querySelector(".image-dialog[open] img")?.naturalWidth === 1672),
+    "Channel image enlarges at its original resolution",
+  );
+  await escape(page);
+  await escape(page);
+  await sleep(450);
   await page.eval(() => document.querySelector(".switcher-tab[aria-selected=true]").focus());
   await press(page, "ArrowUp", "ArrowUp", 38);
   await sleep(1800);

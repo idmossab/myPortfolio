@@ -236,6 +236,27 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
+/* Channel images: one group per channel, two groups per row. */
+.channel-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 16px;
+  margin-top: 26px;
+}
+
+.channel-groups h4 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.channel-groups .screenshot-evidence {
+  margin-top: 10px;
+}
+
+.channel-groups .screenshot-gallery {
+  grid-template-columns: 1fr;
+}
+
 .screenshot-gallery img {
   border-radius: 8px;
 }

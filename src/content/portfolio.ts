@@ -21,6 +21,7 @@ export type ProjectEntry = {
   result?: string;
   links: ProjectLink[];
   shots: Media[];
+  channels?: { name: string; shots: Media[] }[]; // panel images grouped by channel
 };
 // Icon keys map to lucide icons in the Projects component.
 export type Chip = { icon: string; label: string };

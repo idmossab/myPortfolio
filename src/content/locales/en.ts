@@ -96,6 +96,7 @@ export const en = {
       statsUnit: "M+",
       statsFoot: "AI video + audio · YouTube Ads · DistroKid",
       gallery: "Actual screenshots from the store listings. Select to enlarge.",
+      channels: "Logos and artwork of my channels. Select to enlarge.",
       enlarge: (alt: string) => `Enlarge screenshot: ${alt}`,
       enlarged: "Enlarged product screenshot",
       closeImage: "Close ×",
@@ -308,6 +309,12 @@ export const en = {
           // TODO: channel links (YouTube, TikTok, Instagram, Facebook).
           links: [],
           shots: [],
+          channels: [
+            { name: "devbashoo", shots: [browser("channel/devbashoo.webp", "devbashoo channel logo", 1024, 1024)] },
+            { name: "voltoolab", shots: [browser("channel/voltoolab.webp", "voltoolab channel logo", 1024, 1024)] },
+            { name: "fizzoolab", shots: [browser("channel/fizzoolab.webp", "fizzoolab channel artwork", 1200, 900)] },
+            { name: "Mixora Music", shots: [browser("channel/mixora-music.webp", "Mixora Music channel artwork", 1672, 941)] },
+          ],
         },
       ],
     },
