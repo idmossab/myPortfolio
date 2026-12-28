@@ -5,7 +5,6 @@ import { portrait, profile } from "../../../content/portfolio";
 import { useI18n } from "../../i18n";
 import { easeOut } from "../../motion";
 import { useMediaQuery } from "../../useMediaQuery";
-import { CvMenu } from "./CvMenu";
 import { JourneyPanel } from "./JourneyPanel";
 import { PathRuler } from "./PathRuler";
 import { SocialLinks } from "./SocialLinks";
@@ -79,7 +78,6 @@ export function About() {
               {t.ui.about.journey}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
-            <CvMenu />
           </motion.div>
           <motion.div variants={fadeUp}>
             <PathRuler />

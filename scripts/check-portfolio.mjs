@@ -22,7 +22,7 @@ const deCorpus = Object.values(deStrings).join("\n");
 const englishOnly = [
   ...new Set(
     Object.entries(enStrings)
-      // Language names are shown in their own language on purpose (CV menu, language switch).
+      // Language names are shown in their own language on purpose (language switch).
       .filter(([path, text]) => text.length >= 4 && deStrings[path] !== text && !deCorpus.includes(text) && text !== "English")
       .map(([, text]) => text),
   ),
@@ -726,34 +726,6 @@ try {
   await aboutPage.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...software, pointerType: "mouse" });
   await sleep(400);
   check((await lesson()) === "Software", "Hovering a stop shows its lesson");
-  await click(aboutPage, ".cv-menu-button");
-  await sleep(200);
-  check(
-    await aboutPage.eval(() => {
-      const items = [...document.querySelectorAll("#cv-menu-list [role=menuitem]")];
-      return (
-        document.querySelector(".cv-menu-button").getAttribute("aria-expanded") === "true" &&
-        items.map((a) => a.textContent).join() === "EnglishPDF,DeutschPDF" &&
-        items[0].getAttribute("href") === "/media/cvEnglish.pdf" &&
-        items[1].getAttribute("href") === "/media/cvDeutsch.pdf" &&
-        document.activeElement === items[0]
-      );
-    }),
-    "Download CV opens a menu with English and Deutsch, focus on the first item",
-  );
-  await aboutPage.send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 });
-  await sleep(100);
-  check(
-    await aboutPage.eval(() => document.activeElement.textContent === "DeutschPDF"),
-    "Arrow keys move through the CV menu",
-  );
-  await escape(aboutPage);
-  check(
-    await aboutPage.eval(
-      () => !document.getElementById("cv-menu-list") && document.activeElement === document.querySelector(".cv-menu-button"),
-    ),
-    "Escape closes the CV menu and returns focus to its button",
-  );
   await aboutPage.eval(() => document.querySelector(".about-journey-button").focus());
   await click(aboutPage, ".about-journey-button");
   await sleep(500);
@@ -998,18 +970,6 @@ try {
     await sleep(250);
     await collect();
   }
-  await lang.eval(() => document.querySelector(".cv-menu-button").click());
-  await sleep(200);
-  check(
-    await lang.eval(
-      () =>
-        [...document.querySelectorAll("#cv-menu-list [role=menuitem]")].map((a) => a.textContent).join() ===
-        "DeutschPDF,EnglishPDF",
-    ),
-    "German CV menu lists Deutsch first",
-  );
-  await collect();
-  await escape(lang);
   await lang.eval(() => document.querySelector(".about-journey-button").click());
   await sleep(500);
   for (let i = 0; i < 3; i++) {
@@ -1105,19 +1065,16 @@ try {
   for (const width of [320, 390, 412]) {
     await lang.setViewport({ width, height: 844, mobile: true });
     await lang.goto(`${url}?lang=en`, { settleMs: 900 });
-    await click(lang, ".cv-menu-button");
-    await sleep(300);
     check(
       await lang.eval(() => {
         const inside = (e, parent) => e.getBoundingClientRect().right <= parent.getBoundingClientRect().right;
         return (
           document.documentElement.scrollWidth <= innerWidth &&
-          document.querySelector(".cv-menu-list").getBoundingClientRect().left >= 0 &&
           [...document.querySelectorAll(".z-github")].every((e) => inside(e, e.closest(".z-card"))) &&
           [...document.querySelectorAll(".about-identity-card a")].every((e) => inside(e, e.closest(".about-identity-card")))
         );
       }),
-      `CV menu, GitHub buttons and contact icons stay on screen at ${width}px`,
+      `GitHub buttons and contact icons stay on screen at ${width}px`,
     );
   }
   await lang.eval(() => localStorage.removeItem("portfolio-lang"));

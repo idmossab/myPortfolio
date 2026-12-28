@@ -5,10 +5,6 @@ export const profile = {
   email: "idmossab@gmail.com",
   github: "https://github.com/idmossab",
   linkedin: "https://www.linkedin.com/in/mossab-idbenkellal/",
-  cv: [
-    { href: "/media/cvEnglish.pdf", lang: "en" },
-    { href: "/media/cvDeutsch.pdf", lang: "de" },
-  ],
 };
 
 export type Media = { src: string; alt: string; width: number; height: number };

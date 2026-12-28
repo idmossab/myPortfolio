@@ -40,7 +40,7 @@ export const en = {
     skip: "Skip to content",
     nav: {
       links: ["Home", "Projects", "About", "Contact"],
-      hints: ["Start here", "Products and Zone01 work", "My path and CV", "Open to work"],
+      hints: ["Start here", "Products and Zone01 work", "My path", "Open to work"],
       home: (name: string) => `${name}, Home`,
       main: "Main navigation",
       open: "Open navigation",
@@ -103,8 +103,6 @@ export const en = {
     about: {
       present: "2017 – present",
       journey: "More about my journey",
-      cv: "Download CV",
-      cvMenu: "CV language",
       path: "My path",
       journeyTitle: "My journey",
       closeJourney: "Close my journey",

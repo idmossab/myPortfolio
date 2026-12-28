@@ -17,7 +17,7 @@ export const de: Dictionary = {
     skip: "Zum Inhalt springen",
     nav: {
       links: ["Start", "Projekte", "Über mich", "Kontakt"],
-      hints: ["Zum Anfang", "Produkte und Zone01-Projekte", "Mein Weg und Lebenslauf", "Verfügbar"],
+      hints: ["Zum Anfang", "Produkte und Zone01-Projekte", "Mein Weg", "Verfügbar"],
       home: (name) => `${name}, Startseite`,
       main: "Hauptnavigation",
       open: "Navigation öffnen",
@@ -80,8 +80,6 @@ export const de: Dictionary = {
     about: {
       present: "2017 – heute",
       journey: "Mehr über meinen Werdegang",
-      cv: "Lebenslauf herunterladen",
-      cvMenu: "Sprache des Lebenslaufs",
       path: "Mein Weg",
       journeyTitle: "Mein Werdegang",
       closeJourney: "Werdegang schließen",
