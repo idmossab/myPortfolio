@@ -1,13 +1,11 @@
 import {
   Clapperboard,
   Copy,
-  Eye,
   Globe,
   GraduationCap,
   Languages,
   Layers,
   Puzzle,
-  Share2,
   Smartphone,
   Sparkles,
   Store,
@@ -28,9 +26,6 @@ const icons = {
   terminal: Terminal,
   layers: Layers,
   copy: Copy,
-  views: Eye,
-  share: Share2,
-  sparkles: Sparkles,
 } as const;
 
 // Unknown names fall back to the sparkles icon.

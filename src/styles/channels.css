@@ -1,0 +1,491 @@
+/* AI content (2.3): the 2M+ result, the channel cards and the four steps. */
+
+.views-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 16px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--secondary);
+}
+
+.views-value {
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+
+.views-value > span:last-child {
+  color: var(--accent);
+}
+
+.views-value:lang(de) > span:last-child {
+  margin-left: 0.1em;
+  font-size: 0.6em;
+}
+
+.channels {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.channels-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.channels-toggle {
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: #292826;
+}
+
+.channels-toggle button {
+  min-height: 44px;
+  padding: 8px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--foreground);
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.channels-toggle [aria-selected="true"] {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.channels-toggle button:focus-visible {
+  outline-offset: 2px;
+}
+
+.channels-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.channel-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.channel-cards.is-music {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.channel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--background);
+}
+
+.channel-card > img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.channel-info {
+  padding: 14px 14px 8px;
+}
+
+.channel-name strong,
+.channel-name span {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.channel-name span {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.channel-links {
+  display: flex;
+  margin-left: -10px;
+}
+
+.channel-links > * {
+  flex: 0 1 40px;
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+
+.channel-links a:hover {
+  color: var(--accent);
+}
+
+.channel-links a:focus-visible,
+.channel-play:focus-visible {
+  outline-offset: -2px;
+}
+
+.channel-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* Mixora: the picture fills the card, the info floats over it. */
+.channel-card.is-mixora .channel-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+}
+
+.is-mixora .channel-links {
+  margin: 0 -8px 0 auto;
+}
+
+.is-mixora .channel-links > * {
+  flex-basis: 44px;
+}
+
+@media (min-width: 768px) {
+  .is-mixora > img {
+    position: absolute;
+    height: 100%;
+  }
+  .is-mixora .channel-info {
+    position: relative;
+    margin: auto 14px 14px;
+    border-radius: 12px;
+    background: var(--background);
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: -8px; /* the line reaches almost to the next number */
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.step-number::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.steps li:last-child .step-number {
+  margin-right: 0;
+}
+
+.step-tools {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.step-tools > span {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--foreground);
+}
+
+.step-text strong {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.step-text p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--secondary);
+}
+
+/* Desktop switcher: wider visual. */
+.switcher-stage.is-channels,
+.swipe-stage.is-channels {
+  background: #1c1b19;
+}
+
+.switcher-stage.is-channels {
+  max-height: 645px;
+  align-self: center;
+}
+
+.switcher-stage.is-channels .stage-visual {
+  padding: 26px;
+}
+
+.switcher-panel.is-channels .case-details {
+  margin-top: 24px;
+}
+
+@media (min-width: 1200px) {
+  .switcher-panel.is-channels {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  }
+  .is-channels .project-copy h3 {
+    font-size: clamp(34px, 3vw, 52px);
+  }
+}
+
+/* Short or narrow desktop windows: smaller gaps, and artwork that stays clear of the info strip. */
+@media (min-width: 900px) and (max-width: 1199px), (min-width: 900px) and (max-height: 799px) {
+  .switcher-stage.is-channels .stage-visual {
+    padding: 16px;
+  }
+  .channels,
+  .channels-body {
+    gap: 14px;
+  }
+  .is-mixora > img {
+    height: calc(100% - 50px);
+  }
+  .is-voltoolab > img {
+    object-fit: contain;
+    background: #000;
+  }
+}
+
+/* No step descriptions where they cannot fit. */
+@media (min-width: 900px) and (max-width: 1199px), (min-width: 900px) and (max-height: 699px) {
+  .step-text p {
+    display: none;
+  }
+}
+
+/* Narrow desktop: steps in two rows of two, smaller card text. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .switcher-panel.is-channels .case-details,
+  .views-result {
+    margin-top: 14px;
+  }
+  .views-result {
+    padding-top: 18px;
+  }
+  .views-value {
+    font-size: 60px;
+  }
+  .channels-head p,
+  .channel-play {
+    display: none;
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .steps li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-number {
+    margin: 0;
+  }
+  .step-number::after {
+    display: none;
+  }
+  .step-tools {
+    margin: 0;
+  }
+  .step-tools > span {
+    min-width: 32px;
+    height: 32px;
+  }
+  .step-tools svg {
+    max-width: 60px;
+    max-height: 18px;
+  }
+  .step-text {
+    flex-basis: 100%;
+  }
+  .step-text strong {
+    font-size: 14px;
+  }
+  .channel-info {
+    padding: 10px 8px 2px;
+  }
+  .channel-name strong {
+    font-size: 14px;
+  }
+  .channel-name span {
+    font-size: 12px;
+  }
+  .channel-links {
+    margin-left: -4px;
+  }
+  .channel-links svg {
+    width: 16px;
+  }
+}
+
+/* Tablet swipe card: the height comes from the content. */
+.swipe-stage.is-channels {
+  padding: 22px;
+}
+
+.swipe-stage .channel-cards {
+  grid-template-rows: 320px;
+}
+
+/* Phone: full-width card without a frame; cards and steps become rows. */
+.mcard.is-channels {
+  flex-basis: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+@media (max-width: 767px) {
+  .is-channels h3 {
+    margin: 10px 0 18px;
+    font-size: min(10vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .is-channels .entry-problem {
+    font-size: 17px;
+    line-height: 1.45;
+    color: #d6d4d0;
+  }
+  .views-result {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .views-value {
+    font-size: 64px;
+  }
+  .channels {
+    height: auto;
+    margin-top: 28px;
+  }
+  .channels-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .channels-toggle button {
+    flex: 1;
+    min-height: 48px;
+    padding-inline: 8px;
+  }
+  .channel-cards,
+  .channel-cards.is-music {
+    grid-template: none;
+    gap: 12px;
+  }
+  .channel-card {
+    flex-direction: row;
+  }
+  .channel-card > img {
+    flex: none;
+    width: 112px;
+    height: 112px;
+  }
+  .channel-card .channel-info {
+    flex: 1;
+    align-self: center;
+    padding: 10px 16px 4px;
+  }
+  .channel-links > * {
+    flex-basis: 44px;
+  }
+  .channel-card.is-mixora {
+    flex-direction: column;
+  }
+  .is-mixora > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 350 / 168;
+  }
+  .channel-card.is-mixora .channel-info {
+    flex: none;
+    align-self: stretch;
+    padding: 11px 14px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 93px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .step-number {
+    min-width: 12px;
+    margin-right: 0;
+    font-size: 16px;
+  }
+  .step-number::after {
+    display: none;
+  }
+  .step-tools {
+    order: 1;
+    flex: none;
+    margin: 0;
+  }
+  .step-text {
+    flex: 1;
+  }
+  .step-text p {
+    margin-top: 2px;
+  }
+  .is-channels .case-details {
+    align-self: flex-start;
+    margin-top: 12px;
+  }
+}

@@ -87,7 +87,7 @@ export function Switcher({ pinned, onOpen }: { pinned: boolean; onOpen: OpenProj
           );
         })}
       </div>
-      <div className="switcher-panel" id="project-tabpanel" role="tabpanel" aria-labelledby={`project-tab-${project.id}`}>
+      <div className={`switcher-panel is-${project.visual}`} id="project-tabpanel" role="tabpanel" aria-labelledby={`project-tab-${project.id}`}>
         <div className="switcher-copy">
           <AnimatePresence mode="wait" initial={false}>
             <ProjectCopy key={`${project.id}-${entry}`} project={project} entry={entry} onOpen={onOpen} animate={pinned} />

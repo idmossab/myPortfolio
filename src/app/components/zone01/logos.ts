@@ -10,8 +10,9 @@ import postgresqlLogo from "devicon/icons/postgresql/postgresql-original.svg";
 import sqliteLogo from "devicon/icons/sqlite/sqlite-original.svg";
 import typescriptLogo from "devicon/icons/typescript/typescript-original.svg";
 
+// `wordmark`: viewBox of a logo that is the brand name itself, cropped so it can be shown wide.
 // A logo is either a full-color Devicon image (`src`) or a simple-icons shape (`icon`) tinted with `color`.
-export type Logo = { color: string } & ({ src: string } | { icon: SimpleIcon });
+export type Logo = { color: string; wordmark?: string } & ({ src: string } | { icon: SimpleIcon });
 
 // Rust's and Next.js's official black marks and Miro's near-black navy use warm white so they stay visible on the dark card.
 const WARM = "#f4f1eb";

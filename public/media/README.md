@@ -106,4 +106,4 @@ same size, no other edits. Other extensions' tiles on that page were not used.
 
 - `ux/seamstress/`: pages rendered from the Seamstress UX deliverables (github.com/idmossab/seamstress) with pdftoppm, cropped, converted to WebP. The persona image is the photo only; its text is on the page, corrected.
 - `engineering/`: project screenshots supplied by Mossab (make-your-game, 01blog, 0-shell, java-localserver, social .webp). Missing files show an initials placeholder.
-- `channel/`: logos and artwork of Mossab's channels (devbashoo, voltoolab, fizzoolab, Mixora Music), supplied by Mossab, converted from the PNGs to WebP (quality 80), same size.
+- `channel/`: logos and artwork of Mossab's channels (devbashoo, voltoolab, fizzoolab, Mixora Music), supplied by Mossab, converted from the PNGs to WebP (quality 80), same size. `dj-novair.webp` is a temporary 190×216 crop from the design mockup; replace it with the original artwork.

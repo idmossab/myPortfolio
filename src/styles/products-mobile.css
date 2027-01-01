@@ -54,10 +54,15 @@
   display: flex;
   gap: 12px;
   margin-top: 16px;
-  overflow-x: auto;
+  max-height: 440px; /* the long AI content card is cut here until it is the active one */
+  overflow: auto hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+}
+
+.mcards.is-long {
+  max-height: none;
 }
 
 .mcards::-webkit-scrollbar {
@@ -136,23 +141,8 @@
   border-radius: 14px;
 }
 
-.mcard-visual .stats-visual-value {
-  margin: 2px 0 6px;
-  font-size: 42px;
-}
-
-.mcard-visual .stats-visual-platforms li {
-  padding: 4px 8px;
+.mcard-visual .stats-visual-label {
   font-size: 12px;
-}
-
-.mcard-visual .stats-visual-label,
-.mcard-visual .stats-visual-foot {
-  font-size: 12px;
-}
-
-.mcard-visual .stats-visual-foot {
-  margin-top: 6px;
 }
 
 .mcard-visual .soon-visual-text {
@@ -218,8 +208,5 @@
   }
   .mcard-visual .phone {
     height: 198px;
-  }
-  .mcard-visual .stats-visual-value {
-    font-size: 34px;
   }
 }

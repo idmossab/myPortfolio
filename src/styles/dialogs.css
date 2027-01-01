@@ -236,25 +236,48 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
-/* Channel images: one group per channel, two groups per row. */
-.channel-groups {
+/* Channels: small logo, name and topic. */
+.panel-entry .channel-heading {
+  margin: 22px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.channel-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px 16px;
-  margin-top: 26px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px 16px;
 }
 
-.channel-groups h4 {
+.channel-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.channel-list img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.channel-list strong,
+.channel-list span {
+  display: block;
   font-size: 15px;
-  font-weight: 700;
+  line-height: 1.35;
 }
 
-.channel-groups .screenshot-evidence {
-  margin-top: 10px;
-}
-
-.channel-groups .screenshot-gallery {
-  grid-template-columns: 1fr;
+.channel-list span {
+  font-size: 14px;
+  color: var(--secondary);
 }
 
 .screenshot-gallery img {

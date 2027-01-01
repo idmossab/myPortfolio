@@ -4,6 +4,7 @@ import type { Project } from "../../../content/portfolio";
 import { useI18n } from "../../i18n";
 import { easeOut } from "../../motion";
 import { EntryFacts, ProjectLinks } from "../ProjectParts";
+import { ViewsResult } from "./ViewsResult";
 import { entryNumber, type OpenProject } from "./projectOrder";
 
 // Each line slides up into place, one after another.
@@ -25,7 +26,8 @@ export function ProjectCopy({
   animate: boolean;
 }) {
   const current = project.entries[entry];
-  const ui = useI18n().t.ui.projects;
+  const { t } = useI18n();
+  const ui = t.ui.projects;
   return (
     <motion.div
       className="project-copy"
@@ -49,7 +51,14 @@ export function ProjectCopy({
         </motion.p>
       )}
       <motion.div variants={line}>
-        <EntryFacts entry={current} />
+        {project.visual === "channels" ? (
+          <>
+            <p className="entry-problem">{t.aiContent.intro}</p>
+            <ViewsResult />
+          </>
+        ) : (
+          <EntryFacts entry={current} />
+        )}
       </motion.div>
       <motion.div variants={line}>
         <ProjectLinks links={current.links} />

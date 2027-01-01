@@ -21,7 +21,6 @@ export type ProjectEntry = {
   result?: string;
   links: ProjectLink[];
   shots: Media[];
-  channels?: { name: string; shots: Media[] }[]; // panel images grouped by channel
 };
 // Icon keys map to lucide icons in the Projects component.
 export type Chip = { icon: string; label: string };
@@ -33,7 +32,7 @@ export type Project = {
   icon: string;
   category: string;
   group: "products" | "marketing";
-  visual: "phone" | "browser" | "stats" | "soon";
+  visual: "phone" | "browser" | "channels" | "soon";
   summary: string;
   metric?: string;
   chips: Chip[];
@@ -72,6 +71,45 @@ export const links = {
   radioGithub: "https://github.com/idmossab/Auto-Radio-Button",
   prayerStore: "https://chromewebstore.google.com/detail/prayer-timer/dhmckhpkidimmjfhpplhpfapedefgmne",
 };
+
+// AI content channels, in display order. Topics and step texts per language live in the locale files (aiContent).
+export type ChannelKind = "music" | "lessons";
+export type ChannelId = "mixora" | "djnovair" | "devbashoo" | "voltoolab" | "fizzoolab";
+export type Platform = "youtube" | "tiktok" | "instagram" | "facebook";
+export type Channel = {
+  id: ChannelId;
+  name: string;
+  kind: ChannelKind;
+  image: string;
+  links: Partial<Record<Platform, string>>; // one icon per platform; "" = not clickable yet
+};
+// TODO: paste the channel URLs here. An icon becomes a link as soon as its URL is set.
+export const channels: Channel[] = [
+  { id: "mixora", name: "Mixora Music", kind: "music", image: "/media/channel/mixora-music.webp", links: { youtube: "" } },
+  { id: "djnovair", name: "DJ Novair", kind: "music", image: "/media/channel/dj-novair.webp", links: { youtube: "" } },
+  {
+    id: "devbashoo",
+    name: "devbashoo",
+    kind: "lessons",
+    image: "/media/channel/devbashoo.webp",
+    links: { youtube: "", tiktok: "", instagram: "", facebook: "" },
+  },
+  {
+    id: "voltoolab",
+    name: "voltoolab",
+    kind: "lessons",
+    image: "/media/channel/voltoolab.webp",
+    links: { youtube: "", tiktok: "", instagram: "", facebook: "" },
+  },
+  {
+    id: "fizzoolab",
+    name: "fizzoolab",
+    kind: "lessons",
+    image: "/media/channel/fizzoolab.webp",
+    links: { youtube: "", tiktok: "", instagram: "", facebook: "" },
+  },
+];
+
 export const portrait = {
   src: "/media/profile.webp",
   srcSet: "/media/profile-330.webp 330w, /media/profile.webp 1100w",

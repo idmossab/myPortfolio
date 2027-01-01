@@ -1,10 +1,10 @@
 import type { Project } from "../../../../content/portfolio";
 import { BrowserFrame } from "./BrowserFrame";
+import { ChannelsVisual } from "./ChannelsVisual";
 import { PhoneFrame } from "./PhoneFrame";
 import { SoonVisual } from "./SoonVisual";
-import { StatsVisual } from "./StatsVisual";
 
-// Picks the right visual for a project: phone, browser, stats or a coming-soon card.
+// Picks the right visual for a project: phone, browser, channels or a coming-soon card.
 // `entry`/`onEntry`: which extension tab the browser shows (ignored by the others).
 export function Visual({
   project,
@@ -20,8 +20,8 @@ export function Visual({
       return <PhoneFrame project={project} />;
     case "browser":
       return <BrowserFrame project={project} active={entry} onSelect={onEntry} />;
-    case "stats":
-      return <StatsVisual />;
+    case "channels":
+      return <ChannelsVisual />;
     default:
       return <SoonVisual project={project} />;
   }

@@ -11,7 +11,7 @@ export function ProductScreenshots({
 }: {
   shots: Media[];
   portrait?: boolean;
-  caption?: string; // default: the store-listing note; "" shows none
+  caption?: string; // default: the store-listing note
 }) {
   const images = shots;
   const v = useI18n().t.ui.visuals;
@@ -48,11 +48,9 @@ export function ProductScreenshots({
           </figure>
         ))}
       </div>
-      {caption !== "" && (
-        <p className="screenshot-source">
-          {caption ?? v.gallery}
-        </p>
-      )}
+      <p className="screenshot-source">
+        {caption ?? v.gallery}
+      </p>
       <dialog
         ref={dialog}
         className="image-dialog"

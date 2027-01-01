@@ -23,7 +23,7 @@ const englishOnly = [
   ...new Set(
     Object.entries(enStrings)
       // Language names are shown in their own language on purpose (language switch).
-      .filter(([path, text]) => text.length >= 4 && deStrings[path] !== text && !deCorpus.includes(text) && text !== "English")
+      .filter(([path, text]) => text.length >= 4 && deStrings[path] !== text && !deCorpus.includes(text) && text !== "English" && text !== "Music") // "Music" is part of the name Mixora Music
       .map(([, text]) => text),
   ),
 ];
@@ -109,7 +109,7 @@ try {
       title: document.title,
       overflow: document.documentElement.scrollWidth > innerWidth
         ? [...document.querySelectorAll("body *")]
-            .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".phone-track, .swipe-track, .browser-tabs, .path-stops"))
+            .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".phone-track, .swipe-track, .browser-tabs, .path-stops, .logo-bar"))
             .slice(0, 4)
             .map((e) => `${e.tagName}.${String(e.className?.baseVal ?? e.className).slice(0, 30)}`)
             .join(" ") || "unknown"
@@ -238,6 +238,21 @@ try {
       );
       await page.screenshot({ path: `${output}/${width}-${id}.jpg` });
     }
+    await page.eval(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await sleep(200);
+    check(
+      await page.eval(() => {
+        const bar = document.querySelector(".logo-bar").getBoundingClientRect();
+        return (
+          Math.round(bar.bottom) === innerHeight &&
+          bar.width === innerWidth &&
+          bar.height === (innerWidth < 768 ? 57 : 65) &&
+          document.querySelector(".contact-footer").getBoundingClientRect().bottom <= bar.top &&
+          !document.querySelector("#projects .logo-bar")
+        );
+      }),
+      `The logo bar is the last thing on the page at ${width}px`,
+    );
     check(page.consoleErrors.length === 0, `No runtime errors at ${width}px`);
     await page
       .send("Target.closeTarget", { targetId: page.targetId })
@@ -359,34 +374,116 @@ try {
     (await tabSelected()) === "AI content production" &&
       (await page.eval(
         () =>
-          document.querySelector(".stats-visual-value span").textContent === "2" &&
-          document.querySelector(".stats-visual-value").getAttribute("aria-label") === "Over 2 million" &&
-          document.querySelectorAll(".switcher-stage .chip").length === 3,
+          document.querySelector(".views-value span").textContent === "2" &&
+          document.querySelector(".views-value").getAttribute("aria-label") === "Over 2 million" &&
+          !document.querySelector(".switcher-stage .chip"),
       )),
     "Clicking a tab switches; AI content counts up to the real 2M+",
   );
+  const cards = () =>
+    page.eval(() => [...document.querySelectorAll(".channel-card strong")].map((e) => e.textContent).join());
+  const stepLogos = () =>
+    page.eval(() =>
+      [...document.querySelectorAll(".steps li")]
+        .map((li) => [...li.querySelectorAll(".step-tools svg")].map((e) => e.getAttribute("aria-label")).join("+"))
+        .join(),
+    );
+  check(
+    (await cards()) === "Mixora Music,DJ Novair" && (await stepLogos()) === "Suno,FFmpeg,DistroKid,YouTube+YouTube Ads",
+    "AI content opens on Music: two channels and four steps with tool logos",
+  );
+  await page.eval(() => document.querySelector(".channels-toggle [aria-selected=true]").focus());
+  await press(page, "ArrowRight", "ArrowRight", 39);
+  check(
+    (await cards()) === "devbashoo,voltoolab,fizzoolab" &&
+      (await stepLogos()) === "Claude,Python+Claude Code,FFmpeg,Buffer" &&
+      (await page.eval(() => document.activeElement.id === "channels-tab-lessons")),
+    "Arrow keys switch to Short lessons: three channels and their own steps",
+  );
+  check(
+    await page.eval(() =>
+      [...document.querySelectorAll(".channel-card a")].every((a) => /^https:\/\/[^/]+\/./.test(a.getAttribute("href"))),
+    ),
+    "Channel icons are links only when they have a real URL",
+  );
+  // Logo bar: two rows at the very bottom of the page.
+  check(
+    await page.eval(() => {
+      const bar = document.querySelector(".logo-bar");
+      return bar.getBoundingClientRect().top >= innerHeight && !bar.classList.contains("is-moving");
+    }),
+    "Logo bar is out of sight and still until the visitor scrolls down to it",
+  );
+  await page.eval(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await sleep(500);
+  const barRows = () =>
+    page.eval(() => [...document.querySelectorAll(".logo-bar-row")].map((r) => r.firstElementChild.getBoundingClientRect().x));
+  // Pixels per second of each row; negative = left.
+  const barSpeed = () =>
+    page.eval(async () => {
+      const read = () => [...document.querySelectorAll(".logo-bar-row")].map((r) => r.firstElementChild.getBoundingClientRect().x);
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      const t0 = await frame();
+      const from = read();
+      let t1 = t0;
+      while (t1 - t0 < 600) t1 = await frame();
+      return read().map((x, i) => ((x - from[i]) / (t1 - t0)) * 1000);
+    });
+  const barStill = async () => {
+    const from = await barRows();
+    await sleep(300);
+    return (await barRows()).join() === from.join();
+  };
+  check(
+    await page.eval(() => {
+      const bars = document.querySelectorAll(".logo-bar");
+      const names = [...document.querySelectorAll(".logo-bar ul:not([aria-hidden]) li")].map(
+        (li) => li.textContent || li.querySelector("svg").getAttribute("aria-label"),
+      );
+      return (
+        bars.length === 1 &&
+        names.length === 24 &&
+        new Set(names).size === 24
+      );
+    }),
+    "One logo bar with 24 tools, no duplicates",
+  );
+  // A loop restart inside the measurement would look like a jump, so measure again in that case.
+  let speeds = await barSpeed();
+  if (speeds.some((v) => Math.abs(v) > 100)) speeds = await barSpeed();
+  check(
+    Math.abs(speeds[0] + 30) < 4 && Math.abs(speeds[1] - 30) < 4,
+    `Logo rows move in opposite directions at the same slow speed (${speeds.map((v) => v.toFixed(1)).join(", ")} px/s)`,
+  );
+  await page.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 300, y: 870 });
+  await sleep(100);
+  const barHovered = await barStill();
+  await page.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 200 });
+  await sleep(100);
+  const barLeft = await barStill();
+  await click(page, ".logo-bar button");
+  const barPaused = await barStill();
+  await click(page, ".logo-bar button");
+  check(barHovered && !barLeft && barPaused && !(await barStill()), "Both logo rows stop on hover and with the one pause button");
+  await click(page, ".switcher-tab:nth-child(3)");
+  await sleep(1800);
   await click(page, ".switcher-copy .case-details");
   await sleep(450);
   check(
     await page.eval(() => {
-      const groups = [...document.querySelectorAll(".project-panel .channel-groups > div")];
+      const rows = [...document.querySelectorAll(".project-panel .channel-list li")];
       return (
-        groups.map((g) => g.querySelector("h4").textContent).join() === "devbashoo,voltoolab,fizzoolab,Mixora Music" &&
-        groups.every((g) => {
-          const img = g.querySelector(".screenshot-gallery img");
-          return img.loading === "lazy" && img.getAttribute("src").endsWith(".webp");
+        rows.map((li) => li.querySelector("strong").textContent).join() ===
+          "Mixora Music,DJ Novair,devbashoo,voltoolab,fizzoolab" &&
+        rows.every((li) => {
+          const img = li.querySelector("img");
+          return img.offsetWidth === 48 && img.getAttribute("src").endsWith(".webp") && li.querySelector("span").textContent;
         })
       );
     }),
-    "AI content panel groups the channel images by channel, lazy WebP",
+    "AI content panel lists the five channels: small WebP logo, name, topic",
   );
-  await click(page, ".channel-groups > div:last-child button");
-  await sleep(300);
-  check(
-    await page.eval(() => document.querySelector(".image-dialog[open] img")?.naturalWidth === 1672),
-    "Channel image enlarges at its original resolution",
-  );
-  await escape(page);
+  await page.screenshot({ path: `${output}/1440-channels-panel.jpg` });
   await escape(page);
   await sleep(450);
   await page.eval(() => document.querySelector(".switcher-tab[aria-selected=true]").focus());
@@ -967,6 +1064,11 @@ try {
     await lang.eval((i) => document.querySelectorAll(".switcher-tab")[i].click(), i);
     await sleep(1600);
     await collect();
+    if (i === 2) {
+      await lang.eval(() => document.getElementById("channels-tab-lessons").click());
+      await sleep(200);
+      await collect();
+    }
   }
   await lang.eval(() => document.querySelector(".switcher-tab").click());
   await sleep(1600);
@@ -1115,7 +1217,9 @@ try {
         matchMedia("(prefers-reduced-motion: reduce)").matches &&
         document.getAnimations().length === 0 &&
         getComputedStyle(document.querySelector("h1")).opacity === "1" &&
-        document.querySelector(".motion-control").disabled,
+        document.querySelector(".motion-control").disabled &&
+        document.querySelectorAll(".logo-bar ul").length === 2 &&
+        !document.querySelector(".logo-bar button"),
     ),
     "Reduced motion keeps all content visible with no running animations",
   );
@@ -1153,7 +1257,8 @@ try {
       () =>
         !document.querySelector(".switcher-scroller") &&
         document.querySelectorAll(".mcard").length === 4 &&
-        document.querySelectorAll(".mcard .chips.is-row").length === 3, // Websites has no chips
+        document.querySelectorAll(".mcard .chips.is-row").length === 2 && // AI content and Websites have no chips
+        document.querySelectorAll(".mcard .channel-card").length === 2
     ),
     "Phones show projects as swipeable cards with chips in a row, no pinning",
   );

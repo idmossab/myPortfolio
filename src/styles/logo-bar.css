@@ -1,0 +1,121 @@
+/* Two thin looping rows of tool logos at the very bottom of the page. */
+
+.logo-bar {
+  --logo-row: 32px;
+  --logo-size: 16px;
+  display: flex;
+  align-items: center;
+  padding-right: 20px;
+  border-top: 1px solid var(--line);
+  background: #1b1a18;
+}
+
+.logo-bar-rows {
+  flex: 1;
+  min-width: 0;
+}
+
+.logo-bar-row {
+  display: flex;
+  align-items: center;
+  height: var(--logo-row);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 60px), transparent);
+}
+
+.logo-bar ul {
+  flex: none;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: logo-bar var(--loop, 50s) linear infinite paused;
+}
+
+.logo-bar-row:last-child ul {
+  animation-direction: reverse;
+}
+
+.logo-bar.is-moving:not(:hover) ul {
+  animation-play-state: running;
+}
+
+.logo-bar li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #d6d4d0;
+}
+
+/* Wordmarks (DistroKid) have a label and keep their own, wider size. */
+.logo-bar li img,
+.logo-bar li svg:not([aria-label]) {
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
+/* Full-color logos match the single-color ones. */
+.logo-bar img {
+  filter: grayscale(1) brightness(2);
+}
+
+.logo-bar button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+/* 44px touch target around the small button. */
+.logo-bar button::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.logo-bar button:hover {
+  border-color: var(--accent);
+}
+
+.logo-bar button:focus-visible {
+  outline-offset: 2px;
+}
+
+@keyframes logo-bar {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .logo-bar {
+    --logo-row: 28px;
+    --logo-size: 14px;
+    padding-right: 12px;
+  }
+  .logo-bar li {
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-bar {
+    padding-right: 0;
+  }
+  .logo-bar-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: none;
+  }
+}

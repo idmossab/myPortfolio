@@ -25,7 +25,7 @@ pnpm preview
 ## Update the portfolio
 
 - `src/content/portfolio.ts`: typed profile, About copy, process, stats, and projects.
-  Each project has a `visual` (`phone`, `browser`, `stats`, `funnel`), a tab label
+  Each project has a `visual` (`phone`, `browser`, `channels`, `soon`), a tab label
   and icon, floating `chips`, and `entries` (one per product: problem, three
   "built" bullets, optional result, links, real screenshots). Link `kind` `play`
   renders the official Google Play badge, `store` a primary Chrome Web Store button,
@@ -35,8 +35,12 @@ pnpm preview
   (tabs, copy, visual) pinned while the section scrolls; scroll, clicks and arrow
   keys switch projects. With reduced motion it is a plain tab panel; under 900px
   it becomes swipe cards with dots. `ProjectVisuals.tsx` holds the phone carousel,
-  browser frame, stats card, ad funnel and chips. `ProjectDialog.tsx` is the side
+  browser frame, AI channel cards and chips. `ProjectDialog.tsx` is the side
   panel; `ProductScreenshots.tsx` is its gallery with native enlargement.
+- AI content channels: names, images and URLs are in `channels` (`src/content/portfolio.ts`);
+  an empty URL shows the icon without a link. Tool logos are in `projects/aiTools.ts`.
+- `LogoBar.tsx`: the two logo rows at the very bottom of the page (AI tools from
+  `projects/aiTools.ts`, coding tools from `zone01/logos.ts`).
 - `Hero.tsx`, `About.tsx`, and `Contact.tsx` contain the fixed reference headings and
   composition. `RibbonSculpture.tsx` owns animation, pointer tilt, pause state,
   offscreen suspension, and document-visibility suspension.

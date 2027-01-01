@@ -5,6 +5,7 @@ import { Hero } from "./components/Hero";
 import { Projects } from "./components/projects/Projects";
 import { About } from "./components/about/About";
 import { Contact } from "./components/Contact";
+import { LogoBar } from "./components/LogoBar";
 import { ProjectDialog } from "./components/ProjectDialog";
 import { useSectionMotion } from "./useSectionMotion";
 import { useI18n } from "./i18n";
@@ -31,6 +32,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
+      <LogoBar />
       <ProjectDialog project={project} onClose={() => setProjectId(null)} />
     </MotionConfig>
   );

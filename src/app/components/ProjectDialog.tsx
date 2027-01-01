@@ -1,4 +1,4 @@
-import type { Project } from "../../content/portfolio";
+import { channels, type Project } from "../../content/portfolio";
 import { ProductScreenshots } from "./ProductScreenshots";
 import { EntryFacts, ProjectLinks } from "./ProjectParts";
 import { SidePanel } from "./SidePanel";
@@ -11,7 +11,8 @@ export function ProjectDialog({
   project: Project | null;
   onClose: () => void;
 }) {
-  const { projects: ui, visuals } = useI18n().t.ui;
+  const { t } = useI18n();
+  const { projects: ui, visuals } = t.ui;
   return (
     <SidePanel
       open={!!project}
@@ -36,17 +37,20 @@ export function ProjectDialog({
                   portrait={project.visual === "phone"}
                 />
               )}
-              {entry.channels && (
+              {project.visual === "channels" && (
                 <>
-                  <div className="channel-groups">
-                    {entry.channels.map((channel) => (
-                      <div key={channel.name}>
-                        <h4 aria-level={project.entries.length > 1 ? 4 : 3}>{channel.name}</h4>
-                        <ProductScreenshots shots={channel.shots} caption="" />
-                      </div>
+                  <h4 className="channel-heading" aria-level={3}>{visuals.channels}</h4>
+                  <ul className="channel-list">
+                    {channels.map((channel) => (
+                      <li key={channel.id}>
+                        <img src={channel.image} alt="" width={48} height={48} loading="lazy" decoding="async" />
+                        <div>
+                          <strong>{channel.name}</strong>
+                          <span>{t.aiContent.topics[channel.id]}</span>
+                        </div>
+                      </li>
                     ))}
-                  </div>
-                  <p className="screenshot-source">{visuals.channels}</p>
+                  </ul>
                 </>
               )}
             </section>
